@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://fonteitaparica.github.io/"><meta property="og:image" content="https://fonteitaparica.github.io/capa.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone-512.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone-app-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -349,10 +349,28 @@ input[type="date"].in,input[type="time"].in{min-height:56px;-webkit-appearance:n
 .folhinha .cx{background:#fff;border-radius:24px 24px 0 0;padding:24px 22px calc(22px + env(safe-area-inset-bottom))}
 .folhinha h3{margin:0 0 10px;font:600 19px var(--fm)}.folhinha ol{margin:0 0 18px;padding-left:20px;line-height:1.9}
 .folhinha svg{width:18px;height:18px;vertical-align:-3px;stroke:var(--azul);fill:none;stroke-width:2}
+
+/* ---- abertura: só a logo, animada ---- */
+#carregando .abre{position:relative;display:grid;justify-items:center}
+#carregando .logo{position:relative;width:138px;height:138px}
+#carregando .anel{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#carregando .anel circle{fill:none;stroke:#0B2A5B;stroke-width:3.6;stroke-linecap:round;stroke-dasharray:296;stroke-dashoffset:296;animation:aAnel .9s .1s cubic-bezier(.65,0,.35,1) forwards}
+#carregando .chama{position:absolute;inset:0;background:#0B2A5B;-webkit-mask:url(img/chama-mask.png) center/100% no-repeat;mask:url(img/chama-mask.png) center/100% no-repeat;transform-origin:50% 80%;animation:aChama .75s .55s cubic-bezier(.2,.9,.3,1.25) both,aTremula 2.4s 1.4s ease-in-out infinite}
+#carregando .brilho{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(14,155,211,.28),rgba(14,155,211,0) 65%);opacity:0;animation:aBrilho 1.6s .9s ease-out both}
+#carregando .nome{position:absolute;top:calc(100% + 24px);left:50%;width:280px;margin-left:-140px;text-align:center;color:#0B2A5B;line-height:1.05;animation:aNome .6s 1s cubic-bezier(.2,.8,.2,1) both}
+#carregando .nome small{display:block;font:500 13px var(--fm);letter-spacing:.22em}
+#carregando .nome b{display:block;font:800 30px var(--fm);letter-spacing:.04em}
+#carregando .pw{animation:aFd .6s 1.2s both}
+@keyframes aAnel{to{stroke-dashoffset:0}}
+@keyframes aChama{from{opacity:0;transform:translateY(26px) scale(.35);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes aTremula{0%,100%{transform:scale(1)}50%{transform:scale(1.04,1.06)}}
+@keyframes aBrilho{0%{opacity:0;transform:scale(.6)}40%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+@keyframes aNome{from{opacity:0;transform:translateY(12px);letter-spacing:.3em}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#carregando .anel circle{stroke-dashoffset:0}}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-16-6";window.FI_VER=V;
+(function(){var V="2026-12-16-7";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -361,7 +379,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
 </script></head>
 <body>
 <!-- ABERTURA -->
-<div id="carregando" aria-label="Carregando"><div class="marca"><span class="fl" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><span class="nm"><small>AD FONTE DE VIDA</small><b>ITAPARICA</b></span></div><div class="load" aria-hidden="true"><i></i></div><div class="pw">Tecnologia <span class="sa"><img src="shift-s.png" alt="">Shift <u>Apps</u></span></div></div>
+<div id="carregando" aria-label="Carregando"><div class="abre" aria-hidden="true"><div class="logo"><span class="brilho"></span><svg class="anel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"/></svg><span class="chama"></span></div><div class="nome"><small>AD FONTE DE VIDA</small><b>ITAPARICA</b></div></div><div class="pw">Tecnologia <span class="sa"><img src="shift-s.png" alt="">Shift <u>Apps</u></span></div></div>
 
 <!-- INÍCIO -->
 <section id="homeView" class="escura" hidden>
@@ -711,7 +729,7 @@ function mostra(id){
   document.querySelector('meta[name="theme-color"]').content=escura?"#1B2333":"#0E9BD3";
   window.scrollTo(0,0);
   const c=$("#carregando");
-  if(c&&!c.classList.contains("sai"))setTimeout(()=>{c.classList.add("sai");setTimeout(()=>c.remove(),500)},Math.max(0,1500-(Date.now()-T0)));
+  if(c&&!c.classList.contains("sai"))setTimeout(()=>{c.classList.add("sai");setTimeout(()=>c.remove(),500)},Math.max(0,2100-(Date.now()-T0)));
 }
 function falha(t,x){$("#erroTit").textContent=t;$("#erroTxt").textContent=x||"";mostra("erroView")}
 let toastT;function aviso(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),2200)}
