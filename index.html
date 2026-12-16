@@ -307,7 +307,7 @@ input[type="date"].in,input[type="time"].in{min-height:56px;-webkit-appearance:n
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-16-3";window.FI_VER=V;
+(function(){var V="2026-12-16-4";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -783,7 +783,7 @@ let eventos=[],aba="abertos",contas={pg:{},pd:{},soma:{}};
 const slugify=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30);
 async function copia(t,msg){try{await navigator.clipboard.writeText(t);aviso(msg||"Copiado")}catch(e){prompt("Copie:",t)}}
 const grupoDe=e=>e.arquivado?"arquivados":(!e.ativo||passou(e))?"encerrados":"abertos";
-function msgEvento(e){const q=quandoDe(e);return `*${e.nome}*${q?"\n"+q:""}${e.local?" · "+e.local:""}\n\nInscrições abertas! Garanta sua vaga pelo link:\n${SITE}?inscricao=${e.slug}`}
+function msgEvento(e){const q=quandoDe(e);return `*${e.nome}*${q?"\n"+q:""}${e.local?" · "+e.local:""}\n\nInscrições abertas! Garanta sua vaga pelo link:\n${SITE}${e.slug}`}
 async function admin(){
   const sb=await conecta();if(!sb)return;
   const [{data:evs,error},{data:ins},{data:cfg}]=await Promise.all([
@@ -823,7 +823,7 @@ $("#aAbas").addEventListener("click",e=>{const b=e.target.closest(".fchip");if(!
 $("#admLista").addEventListener("click",async e=>{
   const el=e.target.closest("button,a");if(!el)return;const d=el.dataset,ev_=eventos.find(x=>x.slug===(d.comp||d.edita||d.mais||d.copia||d.abre||d.arq));
   if(d.mais){const m=$("#mo-"+d.mais);m.hidden=!m.hidden;return}
-  if(d.copia)return copia(SITE+"?inscricao="+d.copia,"Link copiado");
+  if(d.copia)return copia(SITE+d.copia,"Link copiado");
   if(d.edita)return abreEditor(ev_);
   if(d.comp){const t=msgEvento(ev_);if(navigator.share){try{await navigator.share({title:ev_.nome,text:t});return}catch(x){if(x.name==="AbortError")return}}window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");return}
   if(d.abre){el.disabled=true;const {error}=await SB.from("eventos").update({ativo:!ev_.ativo}).eq("slug",ev_.slug);aviso(error?"Não foi possível salvar":ev_.ativo?"Inscrições encerradas":"Inscrições reabertas");admin();return}
