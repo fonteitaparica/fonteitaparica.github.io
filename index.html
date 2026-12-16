@@ -307,7 +307,7 @@ input[type="date"].in,input[type="time"].in{min-height:56px;-webkit-appearance:n
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-16-4";window.FI_VER=V;
+(function(){var V="2026-12-16-5";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -643,7 +643,7 @@ async function carregaEvento(){
 function pintaEvento(){
   document.title=ev.nome+" · Fonte Itaparica";
   $("#formView").setAttribute("style",cor(ev.ministerio));
-  $("#evMin").textContent=ev.ministerio||"Igreja toda";
+  $("#evMin").innerHTML=logo(ev.ministerio,"ml")+esc(ev.ministerio||"Igreja toda");
   $("#evNome").textContent=ev.nome;
   $("#evSub").textContent=ev.subtitulo||"";$("#evSub").hidden=!ev.subtitulo;
   const q=quandoDe(ev);
