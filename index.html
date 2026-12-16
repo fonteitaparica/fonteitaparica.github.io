@@ -304,10 +304,55 @@ input[type="date"].in,input[type="time"].in{min-height:56px;-webkit-appearance:n
 .min:has(img.ml)::before{display:none}
 .chip img.cl{width:20px;height:20px;border-radius:6px;object-fit:cover;margin:-3px 0 -3px -6px}
 .chip:has(img.cl)::before{display:none}
+/* ---- grade de 6 ---- */
+.grade.g3{grid-template-columns:repeat(3,1fr);gap:24px 4px}
+.grade.g3 .ico .cir{width:68px;height:68px;border-width:2.5px}
+.grade.g3 .ico .cir svg{width:28px;height:28px}
+.grade.g3 .ico>span:last-child{font-size:12px}
+.instalar{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 0;padding:11px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);color:#fff;font:700 14px var(--f);cursor:pointer}
+.instalar svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* ---- agenda ---- */
+.sub{margin:-4px 0 14px;color:var(--muted);font-size:15px}
+.agdia{margin:20px 0 8px;font:700 13px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.agdia.hoje{color:var(--azul2)}
+.agi{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:8px;border-left:4px solid var(--c)}
+.agi .hr{min-width:52px;font:700 17px var(--fm);color:var(--ink)}
+.agi .hr small{display:block;font:500 12px var(--f);color:var(--muted)}
+.agi .tx{flex:1;min-width:0}.agi .tx b{display:block;font-size:15.5px}
+.agi .tx small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.agi .tx a{color:var(--azul2);font-weight:700;font-size:13px;text-decoration:none}
+.agi .tx .min{margin-bottom:3px}
+.cal{flex:none;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 12.5px var(--f);cursor:pointer;white-space:nowrap}
+/* ---- ao vivo ---- */
+.aovivo{display:flex;align-items:center;gap:16px;padding:20px;border-radius:20px;background:linear-gradient(135deg,#E11D48,#9F1239);color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(225,29,72,.28)}
+.aovivo .tx{flex:1}.aovivo b{display:block;font:700 20px var(--fm)}.aovivo small{opacity:.9;font-size:14px}
+.aovivo>svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.4}
+.pulso{position:relative;width:18px;height:18px;flex:none}
+.pulso::before,.pulso i{content:"";position:absolute;inset:3px;border-radius:50%;background:#fff}
+.pulso i{inset:0;background:rgba(255,255,255,.5);animation:pul 1.6s ease-out infinite}
+@keyframes pul{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
+.prg{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;margin-bottom:12px}
+.prg .th{position:relative;aspect-ratio:16/9;background:#0B2A5B center/cover no-repeat;display:grid;place-items:center}
+.prg .th span{width:58px;height:58px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.prg .th svg{width:26px;height:26px;fill:#fff;margin-left:4px}
+.prg .in2{padding:12px 16px}.prg b{display:block;font:600 16px var(--fm)}.prg small{color:var(--muted);font-size:13.5px}
+/* ---- líder ---- */
+.chip.semcor::before{display:none}
+.chip.semcor[aria-pressed="true"]{border-color:var(--azul);background:var(--azul-soft);color:var(--azul2);box-shadow:0 0 0 1px var(--azul) inset}
+.adl{display:flex;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+.adl .tx{flex:1;min-width:0}.adl b{display:block;font-size:15px}.adl small{color:var(--muted);font-size:13px}
+.adl button{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font:700 13px var(--f);color:var(--ink);cursor:pointer}
+.adl button.rm{color:var(--err)}
+.linkbtn{display:block;margin:10px auto 0;border:0;background:none;color:var(--muted);font:600 14px var(--f);text-decoration:underline;cursor:pointer}
+.folhinha{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.5);display:grid;align-items:end}
+.folhinha[hidden]{display:none}
+.folhinha .cx{background:#fff;border-radius:24px 24px 0 0;padding:24px 22px calc(22px + env(safe-area-inset-bottom))}
+.folhinha h3{margin:0 0 10px;font:600 19px var(--fm)}.folhinha ol{margin:0 0 18px;padding-left:20px;line-height:1.9}
+.folhinha svg{width:18px;height:18px;vertical-align:-3px;stroke:var(--azul);fill:none;stroke-width:2}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-16-5";window.FI_VER=V;
+(function(){var V="2026-12-16-6";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -326,12 +371,15 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <div class="marca"><span class="fl" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><span class="nm"><small>AD FONTE DE VIDA</small><b>ITAPARICA</b></span></div>
       <p class="ola">Seja bem-vindo à nossa casa</p>
     </div></div>
-    <nav class="grade" aria-label="Menu">
+    <nav class="grade g3" aria-label="Menu">
       <a class="ico" href="?igreja"><span class="cir"><svg viewBox="0 0 24 24"><path d="M12 2.5v5M9.5 5h5M5 21V11.5L12 7l7 4.5V21M3 21h18M10 21v-4.5a2 2 0 0 1 4 0V21"/></svg></span><span>Igreja</span></a>
       <a class="ico" href="?ministerios"><span class="cir"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3.2 2.8-5 5.5-5s4.8 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.2.2 3.8 1.8 4.4 4.8"/></svg></span><span>Ministérios</span></a>
       <a class="ico" href="?inscricoes"><span class="cir"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8.5 14.5l2.2 2.2 4.4-4.4"/></svg><em id="qtdEventos" hidden></em></span><span>Eventos</span></a>
+      <a class="ico" href="?agenda"><span class="cir"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="1.6"/></svg></span><span>Agenda</span></a>
+      <a class="ico" href="?aovivo"><span class="cir"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span>Ao vivo</span></a>
       <a class="ico" href="?integracao"><span class="cir"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></svg></span><span>Integração</span></a>
     </nav>
+    <button class="instalar" id="instalar" type="button" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar o app</button>
     <footer class="shift"><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
   </div>
 </section>
@@ -346,7 +394,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <div class="texto"><p>Somos a Assembleia de Deus Fonte de Vida em Itaparica, uma igreja para toda a família. Venha cultuar com a gente. Será uma alegria receber você.</p></div>
     <div class="sec"><h2>Informações</h2></div>
     <div class="info">
-      <div class="inf"><span class="bol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Cultos</b><span>Às 10h e às 19h</span></div></div>
+      <div class="inf"><span class="bol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Cultos</b><span>Domingo às 10h e às 19h</span><a class="contorno" href="?agenda">Ver agenda</a></div></div>
       <div class="inf"><span class="bol"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Endereço</b><span>Av. Est. José Júlio de Souza, 3650<br>Praia de Itaparica · Vila Velha - ES</span><a class="contorno" href="https://www.google.com/maps/search/?api=1&amp;query=AD+Fonte+de+Vida+Itaparica+Av.+Estudante+Jos%C3%A9+J%C3%BAlio+de+Souza+3650+Vila+Velha" target="_blank" rel="noopener">Abrir mapa</a></div></div>
       <div class="inf"><span class="bol"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2h.01"/></svg></span><div><b>Instagram</b><span>@adfontedevidaitaparica</span><a class="contorno" href="https://instagram.com/adfontedevidaitaparica" target="_blank" rel="noopener">Seguir</a></div></div>
     </div>
@@ -456,11 +504,13 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <div class="marca"><span class="fl" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><span class="nm"><small>AD FONTE DE VIDA</small><b>ITAPARICA</b></span></div>
       <p class="ola">Área da liderança · não compartilhe este link</p>
     </div></div>
-    <nav class="grade" aria-label="Menu do líder">
+    <nav class="grade g3" aria-label="Menu do líder">
       <a class="ico" href="https://fontedevida-integracao.netlify.app/painel.html"><span class="cir"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></svg></span><span>Integração</span></a>
       <a class="ico" href="?inscricoes&amp;admin"><span class="cir"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h8M8 17h5"/></svg></span><span>Inscrições</span></a>
+      <a class="ico" href="?agenda&amp;admin"><span class="cir"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="1.6"/></svg></span><span>Agenda</span></a>
+      <a class="ico" href="?aovivo&amp;admin"><span class="cir"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span>Ao vivo</span></a>
       <a class="ico" href="https://fontedevida-integracao.netlify.app/?mesinha"><span class="cir"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10 18h4"/></svg></span><span>Mesinha</span></a>
-      <a class="ico" href="https://fontedevida-integracao.netlify.app/?mesinha&amp;jesus"><span class="cir"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 8.5h12"/></svg></span><span>Mesinha<br>Novo convertido</span></a>
+      <a class="ico" href="https://fontedevida-integracao.netlify.app/?mesinha&amp;jesus"><span class="cir"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 8.5h12"/></svg></span><span>Mesinha<br>Convertido</span></a>
     </nav>
     <footer class="shift"><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
   </div>
@@ -551,6 +601,74 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
   </div></div>
 </section>
 
+<section id="agendaView" class="pg" hidden>
+  <header class="pgh"><a href="./" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Agenda</h1></header>
+  <div class="folha"><div class="dentro">
+    <h2 class="tit">Próximos dias</h2>
+    <p class="sub">Cultos, encontros e eventos da igreja. Toque em <b>+ Calendário</b> para não esquecer.</p>
+    <div id="agLista"><div class="giro" style="margin:24px auto"></div></div>
+  </div></div>
+</section>
+<section id="aovivoView" class="pg" hidden>
+  <header class="pgh"><a href="./" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Ao vivo</h1></header>
+  <div class="folha"><div class="dentro">
+    <a class="aovivo" id="avLink" href="#" target="_blank" rel="noopener">
+      <span class="pulso" aria-hidden="true"><i></i></span>
+      <span class="tx"><b>Assistir ao vivo</b><small id="avQuando">Domingo às 10h e às 19h</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+    <div class="sec"><h2>Pregações</h2></div>
+    <div id="pregLista"><div class="giro" style="margin:24px auto"></div></div>
+  </div></div>
+</section>
+<section id="agAdminView" class="pg" hidden>
+  <header class="pgh"><a href="?lider" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Agenda</h1></header>
+  <div class="folha"><div class="dentro">
+    <div class="box" style="margin-top:0">
+      <h3 id="agFTit" style="margin:0 0 14px">Novo item na agenda</h3>
+      <div class="field"><label for="agTitulo">Título</label><input class="in" id="agTitulo" maxlength="80" placeholder="Ex.: Culto de Oração"></div>
+      <div class="field" style="margin-top:14px"><span class="lab">Repete?</span><div class="chips" id="agTipo"><button type="button" class="chip semcor" data-t="semana" aria-pressed="true">Toda semana</button><button type="button" class="chip semcor" data-t="data" aria-pressed="false">Data única</button></div></div>
+      <div class="field" id="agFDia" style="margin-top:14px"><label for="agDia">Dia da semana</label><select class="in" id="agDia"><option value="0">Domingo</option><option value="1">Segunda-feira</option><option value="2">Terça-feira</option><option value="3">Quarta-feira</option><option value="4">Quinta-feira</option><option value="5">Sexta-feira</option><option value="6">Sábado</option></select></div>
+      <div class="field" id="agFData" style="margin-top:14px" hidden><label for="agData">Data</label><input class="in" id="agData" type="date"></div>
+      <div class="grid2" style="margin-top:14px"><div class="field"><label for="agIni">Começa</label><input class="in" id="agIni" type="time"></div><div class="field"><label for="agFim">Termina <small>(opcional)</small></label><input class="in" id="agFim" type="time"></div></div>
+      <div class="field" style="margin-top:14px"><label for="agLocal">Local <small>(opcional)</small></label><input class="in" id="agLocal" maxlength="80" placeholder="Ex.: Templo"></div>
+      <div class="field" style="margin-top:14px"><label for="agMin">Ministério</label><select class="in" id="agMin"></select></div>
+      <div class="msgerr" id="agErr" role="alert" hidden style="margin-top:12px"></div>
+      <button class="send" id="agSalvar" type="button" style="margin-top:16px">Salvar na agenda</button>
+      <button class="linkbtn" id="agCancelar" type="button" hidden>Cancelar edição</button>
+    </div>
+    <div class="sec"><h2>Na agenda</h2></div>
+    <p class="dica" style="margin:-4px 0 10px">Os eventos com inscrição aparecem na agenda sozinhos.</p>
+    <div id="agAdmLista"></div>
+  </div></div>
+</section>
+<section id="pregAdminView" class="pg" hidden>
+  <header class="pgh"><a href="?lider" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Ao vivo e pregações</h1></header>
+  <div class="folha"><div class="dentro">
+    <div class="box" style="margin-top:0">
+      <h3 style="margin:0 0 6px">Link da transmissão</h3>
+      <p class="dica" style="margin:0 0 12px">Onde a igreja transmite o culto: canal do YouTube ou Instagram.</p>
+      <div class="field"><input class="in" id="avUrl" inputmode="url" autocapitalize="none" placeholder="https://youtube.com/@suaigreja/live"></div>
+      <div class="field" style="margin-top:12px"><label for="avTxt">Quando é a transmissão</label><input class="in" id="avTxt" maxlength="80" placeholder="Ex.: Domingo às 10h e às 19h"></div>
+      <button class="mini" id="avSalvar" type="button" style="margin-top:12px;width:100%">Salvar transmissão</button>
+    </div>
+    <div class="box">
+      <h3 style="margin:0 0 14px">Nova pregação</h3>
+      <div class="field"><label for="prUrl">Link do vídeo</label><input class="in" id="prUrl" inputmode="url" autocapitalize="none" placeholder="Cole o link do YouTube"></div>
+      <div class="field" style="margin-top:12px"><label for="prTit">Título</label><input class="in" id="prTit" maxlength="120" placeholder="Ex.: O poder da oração"></div>
+      <div class="grid2" style="margin-top:12px"><div class="field"><label for="prPor">Pregador <small>(opcional)</small></label><input class="in" id="prPor" maxlength="80" placeholder="Ex.: Pr. Emerson"></div><div class="field"><label for="prData">Data</label><input class="in" id="prData" type="date"></div></div>
+      <div class="msgerr" id="prErr" role="alert" hidden style="margin-top:12px"></div>
+      <button class="send" id="prSalvar" type="button" style="margin-top:16px">Publicar pregação</button>
+    </div>
+    <div class="sec"><h2>Publicadas</h2></div>
+    <div id="prAdmLista"></div>
+  </div></div>
+</section>
+<div class="folhinha" id="iosDica" hidden role="dialog" aria-modal="true" aria-labelledby="iosTit">
+  <div class="cx"><h3 id="iosTit">Instalar no iPhone</h3>
+  <ol><li>Toque no botão <b>Compartilhar</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg> do Safari.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>.</li></ol>
+  <button class="send" type="button" id="iosOk">Entendi</button></div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
@@ -585,7 +703,7 @@ function quandoDe(e){
 const passou=e=>!!(e.data&&e.data<hojeISO());
 const FILTRO_DATA=()=>`&or=(data.is.null,data.gte.${hojeISO()})`;
 let ev=null;
-const VIEWS=["erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView"];
+const VIEWS=["erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView"];
 const T0=Date.now();
 function mostra(id){
   VIEWS.forEach(x=>{$("#"+x).hidden=x!==id});
@@ -723,7 +841,7 @@ function pedeLogin(sb){
     const {error}=await sb.auth.signInWithPassword({email,password});
     b.disabled=false;b.textContent="Entrar";
     if(error)return er(/confirm/i.test(error.message)?"Seu e-mail ainda não foi confirmado.":"E-mail ou senha incorretos.");
-    SB=sb;LISTA?lista():admin();
+    location.reload();
   };
 }
 $("#lOlho").addEventListener("click",()=>{const i=$("#lSenha");i.type=i.type==="password"?"text":"password"});
@@ -902,10 +1020,171 @@ $("#edSalvar").addEventListener("click",async()=>{
   aviso(editando?"Evento atualizado":"Evento criado");aba="abertos";fechaEditor();
 });
 
+/* ---------- agenda ---------- */
+const AGENDA=P.has("agenda"),AOVIVO=P.has("aovivo");
+const DIAS=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+const MESES=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const z2=n=>String(n).padStart(2,"0");
+const isoDe=d=>`${d.getFullYear()}-${z2(d.getMonth()+1)}-${z2(d.getDate())}`;
+const ehIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function calDatas(it){ // início e fim "YYYYMMDDTHHMMSS"
+  const d=it.data,ini=(it.hora_ini||"00:00").replace(":",""),fimH=it.hora_fim||it.hora_ini;
+  let fimD=d;
+  if(it.hora_fim&&it.hora_fim<it.hora_ini){const x=new Date(d+"T12:00");x.setDate(x.getDate()+1);fimD=isoDe(x)}
+  let fim=(fimH||"00:00").replace(":","");
+  if(!it.hora_fim&&it.hora_ini){const [h,m]=it.hora_ini.split(":").map(Number);const t=new Date(2000,0,1,h+1,m);fim=z2(t.getHours())+z2(t.getMinutes());if(h>=23){const x=new Date(d+"T12:00");x.setDate(x.getDate()+1);fimD=isoDe(x)}}
+  return [d.replace(/-/g,"")+"T"+ini+"00",fimD.replace(/-/g,"")+"T"+fim+"00"];
+}
+function addCalendario(it){
+  const [a,b]=calDatas(it),rr=it.semanal?"RRULE:FREQ=WEEKLY":"";
+  const det=(it.descricao||"")+(it.link?`\n\n${it.link}`:"");
+  if(ehIOS){
+    const e=s=>String(s||"").replace(/([,;\\])/g,"\\$1").replace(/\n/g,"\\n");
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Fonte Itaparica//PT","BEGIN:VEVENT","UID:"+Date.now()+"@fonteitaparica","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z",
+      "DTSTART;TZID=America/Sao_Paulo:"+a,"DTEND;TZID=America/Sao_Paulo:"+b,rr,"SUMMARY:"+e(it.titulo),"LOCATION:"+e(it.local?it.local+" · AD Fonte de Vida Itaparica":"AD Fonte de Vida Itaparica"),"DESCRIPTION:"+e(det),"END:VEVENT","END:VCALENDAR"].filter(Boolean).join("\r\n");
+    const u=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));const l=document.createElement("a");l.href=u;l.download="evento.ics";document.body.appendChild(l);l.click();l.remove();return;
+  }
+  const q=new URLSearchParams({action:"TEMPLATE",text:it.titulo,dates:a+"/"+b,ctz:"America/Sao_Paulo",details:det,location:(it.local?it.local+", ":"")+"AD Fonte de Vida Itaparica, Av. Est. José Júlio de Souza, 3650, Vila Velha - ES"});
+  if(rr)q.set("recur",rr);
+  window.open("https://calendar.google.com/calendar/render?"+q.toString(),"_blank");
+}
+let agItens=[];
+async function agenda(){
+  mostra("agendaView");
+  const hoje=new Date();hoje.setHours(12,0,0,0);const lim=new Date(hoje);lim.setDate(lim.getDate()+35);
+  let ag=[],evs=[];
+  try{[ag,evs]=await Promise.all([rest("fonte_agenda?select=*&ativo=eq.true"),rest(`eventos?select=${CAMPOS_PUB}&ativo=eq.true&ministerio=neq.Teste&data=gte.${isoDe(hoje)}&data=lte.${isoDe(lim)}`)])}
+  catch(e){$("#agLista").innerHTML='<div class="vazio">Sem conexão agora. Tente de novo.</div>';return}
+  const it=[];
+  for(let d=new Date(hoje);d<=lim;d.setDate(d.getDate()+1)){
+    const iso=isoDe(d);
+    ag.forEach(a=>{if((a.dia_semana!=null&&a.dia_semana===d.getDay())||a.data===iso)it.push({titulo:a.titulo,data:iso,hora_ini:a.hora_ini,hora_fim:a.hora_fim,local:a.local,ministerio:a.ministerio,descricao:a.descricao,semanal:a.dia_semana!=null})});
+  }
+  evs.forEach(e=>it.push({titulo:e.nome,data:e.data,hora_ini:e.hora_ini,hora_fim:e.hora_fim,local:e.local,ministerio:e.ministerio,evento:e.slug,link:SITE+e.slug}));
+  it.sort((x,y)=>(x.data+(x.hora_ini||"")).localeCompare(y.data+(y.hora_ini||"")));
+  agItens=it;
+  if(!it.length){$("#agLista").innerHTML='<div class="vazio">Nada na agenda para os próximos dias.</div>';return}
+  let h="",dia="";const hj=isoDe(new Date()),am=isoDe(new Date(Date.now()+864e5));
+  it.forEach((x,i)=>{
+    if(x.data!==dia){dia=x.data;const d=new Date(dia+"T12:00");const nome=dia===hj?"Hoje":dia===am?"Amanhã":DIAS[d.getDay()];h+=`<div class="agdia${dia===hj?" hoje":""}">${nome} · ${d.getDate()} ${MESES[d.getMonth()]}</div>`}
+    h+=`<div class="agi" style="${cor(x.ministerio)}"><span class="hr">${x.hora_ini?hh(x.hora_ini):"—"}${x.hora_fim?`<small>até ${hh(x.hora_fim)}</small>`:""}</span><div class="tx">${x.ministerio&&x.ministerio!=="Igreja toda"?`<span class="min">${logo(x.ministerio,"ml")}${esc(x.ministerio)}</span>`:""}<b>${esc(x.titulo)}</b>${x.local?`<small>${esc(x.local)}</small>`:""}${x.evento?`<a href="?inscricao=${esc(x.evento)}">Fazer inscrição →</a>`:""}</div><button class="cal" type="button" data-cal="${i}">+ Calendário</button></div>`;
+  });
+  $("#agLista").innerHTML=h;
+}
+$("#agLista").addEventListener("click",e=>{const b=e.target.closest("[data-cal]");if(b)addCalendario(agItens[+b.dataset.cal])});
+
+/* ---------- ao vivo ---------- */
+const ytId=u=>{const m=String(u||"").match(/(?:youtu\.be\/|v=|\/shorts\/|\/live\/|\/embed\/)([\w-]{11})/);return m?m[1]:""};
+const dataBR=d=>d?new Date(d+"T12:00").toLocaleDateString("pt-BR",{day:"2-digit",month:"short",year:"numeric"}).replace(/ de /g," ").replace(".",""):"";
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>';
+async function config(){const c={};try{(await rest("fonte_config?select=chave,valor")).forEach(x=>c[x.chave]=x.valor)}catch(e){}return c}
+async function aovivo(){
+  mostra("aovivoView");
+  const [c,pr]=await Promise.all([config(),rest("fonte_pregacoes?select=*&ativo=eq.true&order=data.desc.nullslast,criado_em.desc&limit=30").catch(()=>[])]);
+  $("#avLink").href=c.aovivo_url||"https://www.instagram.com/adfontedevidaitaparica/";
+  if(c.aovivo_txt)$("#avQuando").textContent=c.aovivo_txt;
+  $("#pregLista").innerHTML=pr.length?pr.map(p=>{const id=ytId(p.url);return `<a class="prg" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="th" style="${id?`background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`:""}"><span>${PLAY}</span></div><div class="in2"><b>${esc(p.titulo)}</b><small>${[p.pregador,dataBR(p.data)].filter(Boolean).map(esc).join(" · ")}</small></div></a>`}).join(""):'<div class="vazio">As pregações vão aparecer aqui.</div>';
+}
+
+/* ---------- líder: agenda ---------- */
+let agEd=null,agTipo="semana";
+$("#agMin").innerHTML=Object.keys(MIN).filter(m=>m!=="Teste").map(m=>`<option>${esc(m)}</option>`).join("");
+$("#agTipo").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;agTipo=b.dataset.t;pintaTipo()});
+function pintaTipo(){document.querySelectorAll("#agTipo .chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===agTipo));$("#agFDia").hidden=agTipo!=="semana";$("#agFData").hidden=agTipo!=="data"}
+function agForm(a){
+  agEd=a||null;agTipo=a&&a.data?"data":"semana";pintaTipo();
+  $("#agFTit").textContent=a?"Editar item":"Novo item na agenda";$("#agCancelar").hidden=!a;$("#agErr").hidden=true;
+  $("#agTitulo").value=a?a.titulo:"";$("#agDia").value=a&&a.dia_semana!=null?a.dia_semana:0;$("#agData").value=a&&a.data||"";
+  $("#agIni").value=a&&a.hora_ini||"";$("#agFim").value=a&&a.hora_fim||"";$("#agLocal").value=a&&a.local||"";$("#agMin").value=a&&a.ministerio||"Igreja toda";
+}
+let agAdm=[];
+async function agendaAdmin(){
+  const sb=await conecta();if(!sb)return;
+  const {data,error}=await sb.from("fonte_agenda").select("*").eq("ativo",true).order("data",{nullsFirst:true}).order("dia_semana").order("hora_ini");
+  if(error){falha("Sem acesso","Só a liderança cuida da agenda.");return}
+  agAdm=data||[];
+  $("#agAdmLista").innerHTML=agAdm.length?agAdm.map(a=>`<div class="adl" style="${cor(a.ministerio)}"><div class="tx"><b>${esc(a.titulo)}</b><small>${a.data?dataBR(a.data):"Toda "+DIAS[a.dia_semana].toLowerCase()+(a.dia_semana===0||a.dia_semana===6?"":"-feira")} · ${hh(a.hora_ini)}${a.hora_fim?" às "+hh(a.hora_fim):""}${a.local?" · "+esc(a.local):""}</small></div><button type="button" data-ed="${a.id}">Editar</button><button type="button" class="rm" data-rm="${a.id}">Tirar</button></div>`).join(""):'<div class="vazio">Nada na agenda ainda.</div>';
+  if($("#agAdminView").hidden){agForm(null);mostra("agAdminView")}
+}
+$("#agCancelar").addEventListener("click",()=>agForm(null));
+$("#agAdmLista").addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.ed){agForm(agAdm.find(a=>a.id===b.dataset.ed));$("#agAdminView").scrollIntoView({behavior:"smooth"});window.scrollTo({top:0,behavior:"smooth"});return}
+  if(!b.classList.contains("conf")){b.classList.add("conf");b.textContent="Confirmar";setTimeout(()=>{if(b.isConnected){b.classList.remove("conf");b.textContent="Tirar"}},3000);return}
+  b.disabled=true;const {error}=await SB.from("fonte_agenda").update({ativo:false}).eq("id",b.dataset.rm);aviso(error?"Não foi possível tirar":"Tirado da agenda");agendaAdmin();
+});
+$("#agSalvar").addEventListener("click",async()=>{
+  const er=(m,id)=>{$("#agErr").textContent=m;$("#agErr").hidden=false;if(id)$("#"+id).focus()};
+  const d={titulo:$("#agTitulo").value.trim().replace(/\s+/g," "),dia_semana:agTipo==="semana"?+$("#agDia").value:null,data:agTipo==="data"?($("#agData").value||null):null,hora_ini:$("#agIni").value||null,hora_fim:$("#agFim").value||null,local:$("#agLocal").value.trim()||null,ministerio:$("#agMin").value};
+  if(d.titulo.length<2)return er("Digite o título.","agTitulo");
+  if(agTipo==="data"&&!d.data)return er("Escolha a data.","agData");
+  if(!d.hora_ini)return er("Escolha o horário de início.","agIni");
+  const b=$("#agSalvar");b.disabled=true;b.textContent="Salvando…";
+  const r=agEd?await SB.from("fonte_agenda").update(d).eq("id",agEd.id):await SB.from("fonte_agenda").insert(d);
+  b.disabled=false;b.textContent="Salvar na agenda";
+  if(r.error)return er("Não foi possível salvar. Tente de novo.");
+  aviso(agEd?"Agenda atualizada":"Adicionado à agenda");agForm(null);agendaAdmin();
+});
+
+/* ---------- líder: ao vivo e pregações ---------- */
+async function pregAdmin(){
+  const sb=await conecta();if(!sb)return;
+  const [c,{data,error}]=await Promise.all([config(),sb.from("fonte_pregacoes").select("*").eq("ativo",true).order("data",{ascending:false,nullsFirst:false}).limit(60)]);
+  if(error){falha("Sem acesso","Só a liderança cuida das pregações.");return}
+  $("#avUrl").value=c.aovivo_url||"";$("#avTxt").value=c.aovivo_txt||"";
+  $("#prAdmLista").innerHTML=(data||[]).length?data.map(p=>`<div class="adl"><div class="tx"><b>${esc(p.titulo)}</b><small>${[p.pregador,dataBR(p.data)].filter(Boolean).map(esc).join(" · ")}</small></div><button type="button" class="rm" data-rm="${p.id}">Tirar</button></div>`).join(""):'<div class="vazio">Nenhuma pregação publicada.</div>';
+  if(!$("#prData").value)$("#prData").value=hojeISO();
+  if($("#pregAdminView").hidden)mostra("pregAdminView");
+}
+$("#avSalvar").addEventListener("click",async()=>{
+  const u=$("#avUrl").value.trim();if(!/^https:\/\/\S+$/.test(u)){aviso("Cole um link começando com https://");return}
+  const {error}=await SB.from("fonte_config").upsert([{chave:"aovivo_url",valor:u},{chave:"aovivo_txt",valor:$("#avTxt").value.trim()||null}]);
+  aviso(error?"Não foi possível salvar":"Transmissão salva");
+});
+$("#prUrl").addEventListener("change",async()=>{
+  const id=ytId($("#prUrl").value);if(!id||$("#prTit").value)return;
+  try{const r=await fetch("https://noembed.com/embed?url="+encodeURIComponent("https://www.youtube.com/watch?v="+id));const d=await r.json();if(d.title&&!$("#prTit").value)$("#prTit").value=d.title.slice(0,120)}catch(e){}
+});
+$("#prSalvar").addEventListener("click",async()=>{
+  const er=(m,i)=>{$("#prErr").textContent=m;$("#prErr").hidden=false;if(i)$("#"+i).focus()};$("#prErr").hidden=true;
+  const url=$("#prUrl").value.trim(),titulo=$("#prTit").value.trim().replace(/\s+/g," ");
+  if(!/^https:\/\/\S+$/.test(url))return er("Cole o link do vídeo (começa com https://).","prUrl");
+  if(titulo.length<2)return er("Digite o título da pregação.","prTit");
+  const b=$("#prSalvar");b.disabled=true;b.textContent="Publicando…";
+  const {error}=await SB.from("fonte_pregacoes").insert({url,titulo,pregador:$("#prPor").value.trim()||null,data:$("#prData").value||null});
+  b.disabled=false;b.textContent="Publicar pregação";
+  if(error)return er("Não foi possível publicar. Tente de novo.");
+  ["prUrl","prTit","prPor"].forEach(i=>$("#"+i).value="");aviso("Pregação publicada");pregAdmin();
+});
+$("#prAdmLista").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-rm]");if(!b)return;
+  if(!b.classList.contains("conf")){b.classList.add("conf");b.textContent="Confirmar";setTimeout(()=>{if(b.isConnected){b.classList.remove("conf");b.textContent="Tirar"}},3000);return}
+  b.disabled=true;const {error}=await SB.from("fonte_pregacoes").update({ativo:false}).eq("id",b.dataset.rm);aviso(error?"Não foi possível tirar":"Pregação retirada");pregAdmin();
+});
+
+/* ---------- instalar o app ---------- */
+let pedidoInstalar=null;
+const instalado=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();pedidoInstalar=e;$("#instalar").hidden=false});
+addEventListener("appinstalled",()=>{$("#instalar").hidden=true;aviso("App instalado na sua tela inicial")});
+if(ehIOS&&!instalado())$("#instalar").hidden=false;
+$("#instalar").addEventListener("click",async()=>{
+  if(pedidoInstalar){pedidoInstalar.prompt();const r=await pedidoInstalar.userChoice.catch(()=>null);if(r&&r.outcome==="accepted")$("#instalar").hidden=true;pedidoInstalar=null;return}
+  if(ehIOS){$("#iosDica").hidden=false;return}
+  aviso("No menu do navegador, toque em \"Instalar app\" ou \"Adicionar à tela inicial\"");
+});
+$("#iosOk").addEventListener("click",()=>$("#iosDica").hidden=true);
+$("#iosDica").addEventListener("click",e=>{if(e.target.id==="iosDica")$("#iosDica").hidden=true});
+
 /* ---------- qual tela abrir ---------- */
 (async function(){
   const erroRede=()=>falha("Sem conexão","Confira a internet e tente de novo.");
   if(LIDER){mostra("liderView");return}
+  if(AGENDA&&ADMIN){agendaAdmin().catch(erroRede);return}
+  if(AGENDA){agenda();return}
+  if(AOVIVO&&ADMIN){pregAdmin().catch(erroRede);return}
+  if(AOVIVO){aovivo();return}
   if(IGREJA){mostra("igrejaView");return}
   if(INTEG){mostra("integracaoView");return}
   if(MINS){ministerios();return}
