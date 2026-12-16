@@ -367,16 +367,23 @@ input[type="date"].in,input[type="time"].in{min-height:56px;-webkit-appearance:n
 @keyframes aBrilho{0%{opacity:0;transform:scale(.6)}40%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
 @keyframes aNome{from{opacity:0;transform:translateY(12px);letter-spacing:.3em}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#carregando .anel circle{stroke-dashoffset:0}}
+
+/* app instalado: a logo já começa inteira, emendando na abertura do Android */
+.pwa #carregando .anel circle{animation:none;stroke-dashoffset:0}
+.pwa #carregando .chama{animation:aTremula 2.4s .3s ease-in-out infinite}
+.pwa #carregando .brilho{animation-delay:.15s}
+.pwa #carregando .nome{animation-delay:.25s}
+.pwa #carregando .pw{animation-delay:.4s}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-16-8";window.FI_VER=V;
+(function(){var V="2026-12-16-9";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
 var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.toString());}}).catch(function(){});}
 confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})();
-</script></head>
+</script><script>try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.documentElement.classList.add("pwa")}catch(e){}</script></head>
 <body>
 <!-- ABERTURA -->
 <div id="carregando" aria-label="Carregando"><div class="abre" aria-hidden="true"><div class="logo"><span class="brilho"></span><svg class="anel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"/></svg><span class="chama"></span></div><div class="nome"><small>AD FONTE DE VIDA</small><b>ITAPARICA</b></div></div><div class="pw">Tecnologia <span class="sa"><img src="shift-s.png" alt="">Shift <u>Apps</u></span></div></div>
