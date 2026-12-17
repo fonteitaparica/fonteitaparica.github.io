@@ -564,7 +564,7 @@ body{background:var(--fundo)}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-17-3";window.FI_VER=V;
+(function(){var V="2026-12-17-4";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -877,8 +877,9 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
   </div></div>
 </section>
 <div class="folhinha" id="iosDica" hidden role="dialog" aria-modal="true" aria-labelledby="iosTit">
-  <div class="cx"><h3 id="iosTit">Instalar no iPhone</h3>
-  <ol><li>Toque no botão <b>Compartilhar</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg> do Safari.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>.</li></ol>
+  <div class="cx"><h3 id="iosTit">Colocar na tela do celular</h3>
+  <ol id="passosAndroid" hidden><li>Toque nos <b>3 pontinhos</b> do Chrome, no canto de cima.</li><li>Escolha <b>Adicionar à tela inicial</b>.</li><li>Se perguntar, escolha <b>Criar atalho</b> e toque em <b>Adicionar</b>.</li></ol>
+  <ol id="passosIos"><li>Toque no botão <b>Compartilhar</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg> do Safari.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>.</li></ol>
   <button class="send" type="button" id="iosOk">Entendi</button></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1409,15 +1410,17 @@ $("#prAdmLista").addEventListener("click",async e=>{
 let pedidoInstalar=null;
 const instalado=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();pedidoInstalar=e;$("#instalar").hidden=false});
+
 addEventListener("appinstalled",()=>{$("#instalar").hidden=true;aviso("App instalado na sua tela inicial")});
-if(ehIOS&&!instalado())$("#instalar").hidden=false;
+try{if(P.has("atalho"))localStorage.setItem("fi_atalho","1")}catch(e){}
+const temAtalho=(()=>{try{return !!localStorage.getItem("fi_atalho")}catch(e){return false}})();
+if(!instalado()&&!temAtalho&&/Android|iPhone|iPad|iPod/.test(navigator.userAgent))$("#instalar").hidden=false;
+$("#instalar").innerHTML=$("#instalar").innerHTML.replace("Instalar o app","Colocar na tela do celular");
 $("#instalar").addEventListener("click",async()=>{
   if(pedidoInstalar){pedidoInstalar.prompt();const r=await pedidoInstalar.userChoice.catch(()=>null);if(r&&r.outcome==="accepted")$("#instalar").hidden=true;pedidoInstalar=null;return}
-  if(ehIOS){$("#iosDica").hidden=false;return}
-  aviso("No menu do navegador, toque em \"Instalar app\" ou \"Adicionar à tela inicial\"");
+  $("#passosIos").hidden=!ehIOS;$("#passosAndroid").hidden=ehIOS;$("#iosDica").hidden=false;
 });
-$("#iosOk").addEventListener("click",()=>$("#iosDica").hidden=true);
+$("#iosOk").addEventListener("click",()=>{$("#iosDica").hidden=true;try{localStorage.setItem("fi_atalho","1")}catch(e){}$("#instalar").hidden=true});
 $("#iosDica").addEventListener("click",e=>{if(e.target.id==="iosDica")$("#iosDica").hidden=true});
 
 /* ---------- qual tela abrir ---------- */
