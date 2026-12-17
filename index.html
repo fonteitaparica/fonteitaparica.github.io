@@ -561,10 +561,59 @@ body{background:var(--fundo)}
 .aovivo>svg{stroke:#98A2B3!important}
 .pulso::before{background:#E11D48}.pulso i{background:rgba(225,29,72,.35)}
 .send{border-radius:14px}
+/* ---- ingresso ---- */
+.tkt{border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(16,24,40,.08);animation:aCard .5s var(--ease) both}
+.tktcapa{height:120px;background:var(--c,#0E9BD3) center 22%/cover no-repeat}
+.tktcorpo{position:relative;padding:18px 20px 22px;display:grid;justify-items:center;text-align:center;gap:4px}
+.tktcorpo h2{margin:6px 0 0;font:700 19px/1.25 var(--fm);color:var(--navy)}
+.tkq{margin:0;color:var(--muted);font-size:14px}
+.tkcorte{width:calc(100% + 40px);height:0;border-top:2px dashed var(--line);margin:16px -20px 14px;position:relative}
+.tkcorte::before,.tkcorte::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--fundo)}
+.tkcorte::before{left:-11px}.tkcorte::after{right:-11px}
+.tkqr{width:220px;height:220px;display:grid;place-items:center}
+.tkqr svg,.tkqr img{width:100%;height:100%}
+.tknome{margin:8px 0 0;font:600 16px var(--fm);color:var(--navy)}
+.tkst{margin-top:6px;padding:6px 12px;border-radius:999px;font:700 12.5px var(--f);background:#E9F7EF;color:#0E7A3E}
+.tkst.usado{background:#FEF3C7;color:#92400E}.tkst.pend{background:#FDECEF;color:#BE123C}
+/* ---- portaria ---- */
+.pinin{text-align:center;font:700 28px var(--fm)!important;letter-spacing:.4em}
+.segm{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#EAEFF5}
+.segm button{min-height:40px;border:0;border-radius:11px;background:none;font:600 14px var(--f);color:var(--muted);cursor:pointer}
+.segm button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.cam{position:relative;margin-top:14px;aspect-ratio:1;border-radius:22px;overflow:hidden;background:#0F172A;display:grid;place-items:center}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .mira{position:absolute;inset:18%;border:3px solid rgba(255,255,255,.85);border-radius:22px;box-shadow:0 0 0 999px rgba(15,23,42,.35)}
+.cam p{position:relative;margin:0;padding:20px;color:#CBD5E1;text-align:center;font-size:14px}
+.cam.on p{display:none}
+.ptl{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.ptl b{flex:1;font:600 15px var(--fm);color:var(--navy)}
+.ptl button{padding:9px 14px;border:0;border-radius:12px;background:#E8F5FC;color:#0A6E99;font:700 13px var(--f);cursor:pointer}
+.ptl .ok{font:700 12.5px var(--f);color:#0E7A3E}
+.resultado{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:rgba(15,23,42,.55);animation:aFd .2s both}
+.resultado[hidden]{display:none}
+.rcx{width:100%;max-width:360px;padding:30px 22px 22px;border-radius:26px;background:#fff;display:grid;justify-items:center;gap:6px;text-align:center;animation:aUp .3s var(--ease) both}
+.ric{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;margin-bottom:8px}
+.ric svg{width:44px;height:44px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rcx b{font:800 26px var(--fm);letter-spacing:.02em}
+.rcx span{font:600 17px var(--fm);color:var(--navy)}.rcx small{color:var(--muted);font-size:14px}
+.rcx button{margin-top:16px;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--navy);color:#fff;font:700 16px var(--f);cursor:pointer}
+.r-ok .ric{background:#16A34A}.r-ok b{color:#15803D}
+.r-ja .ric{background:#F59E0B}.r-ja b{color:#B45309}
+.r-no .ric{background:#E11D48}.r-no b{color:#BE123C}
+/* ---- lista: entrada e ingresso ---- */
+.entrou{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#E9F7EF;color:#0E7A3E;font:700 11px var(--f)}
+.envtk{display:inline-flex;align-items:center;gap:5px;margin-top:6px;margin-left:6px;padding:5px 10px;border-radius:999px;background:#E9F7EF;color:#0E7A3E;font:700 12px var(--f);text-decoration:none}
+.portbox{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.portbox .tx{flex:1}.portbox b{display:block;font:600 15px var(--fm);color:var(--navy)}.portbox small{color:var(--muted);font-size:13px}
+.portbox .pin{font:800 18px var(--fm);letter-spacing:.18em;color:var(--navy)}
+.portbox button{padding:10px 14px;border:0;border-radius:12px;background:#E8F5FC;color:#0A6E99;font:700 13px var(--f);cursor:pointer}
+.envtk svg{width:14px;height:14px;flex:none}
+.linkd{background:none;border:0;padding:0;cursor:pointer;font:inherit}
+.sair{display:block;margin:18px auto 0;border:0;background:none;color:var(--muted);font:600 13px var(--f);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-17-4";window.FI_VER=V;
+(function(){var V="2026-12-17-6";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -690,7 +739,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <div class="selo"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h2>Inscrição confirmada!</h2>
       <p id="vOkTxt"></p>
-      <div class="acoes"><a class="ghost" id="vRecibo" target="_blank" rel="noopener" hidden>Ver recibo do pagamento</a><a class="send" href="./">Voltar ao início</a></div>
+      <div class="acoes"><a class="send" id="vIngresso" href="./">Ver meu ingresso</a><a class="ghost" id="vRecibo" target="_blank" rel="noopener" hidden>Ver recibo do pagamento</a><a class="ghost" href="./">Voltar ao início</a></div>
     </div>
     <div id="vPend" hidden style="display:grid;justify-items:center;gap:10px">
       <div class="selo espera"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
@@ -724,6 +773,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <a class="ico" href="https://fontedevida-integracao.netlify.app/?mesinha"><span class="cir"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10 18h4"/></svg></span><span>Mesinha</span></a>
       <a class="ico" href="https://fontedevida-integracao.netlify.app/?mesinha&amp;jesus"><span class="cir"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 8.5h12"/></svg></span><span>Mesinha<br>Convertido</span></a>
     </nav>
+    <button class="sair" id="sair" type="button">Sair da conta</button>
     <footer class="shift"><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
   </div>
 </section>
@@ -736,10 +786,11 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <form id="lf" novalidate>
       <div class="field"><label for="lEmail">Email</label><input class="in" id="lEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="none" placeholder="Insira seu email"></div>
       <div class="field"><label for="lSenha">Senha</label><div class="olhoin"><input class="in" id="lSenha" type="password" autocomplete="current-password" placeholder="Insira sua senha"><button type="button" id="lOlho" aria-label="Mostrar senha"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
-      <a class="linkd" href="https://fontedevida-integracao.netlify.app/painel.html" target="_blank" rel="noopener">Esqueceu sua senha?</a>
+      <button class="linkd" id="lEsq" type="button">Esqueceu sua senha?</button>
       <div class="msgerr" id="lErr" hidden></div>
       <button class="send" id="lBtn" type="submit">Entrar</button>
     </form>
+    <div class="box" id="lRec" hidden style="margin-top:18px"><h3 style="margin:0 0 6px;font:600 16px var(--fm);color:var(--navy)">Criar uma senha nova</h3><p class="dica" style="margin:0 0 12px">Enviamos um link para o seu e-mail. Abra o link no celular e crie a senha nova.</p><div class="field"><input class="in" id="lRecEmail" type="email" inputmode="email" autocapitalize="none" placeholder="Seu e-mail"></div><div class="msgerr" id="lRecErr" hidden style="margin-top:10px"></div><button class="send" id="lRecBtn" type="button" style="margin-top:12px">Enviar link</button></div>
     <p class="lead" style="text-align:center;margin-top:22px">Use o mesmo e-mail e senha do Painel do Líder.</p>
   </div></div>
 </section>
@@ -771,6 +822,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <span class="min" id="lMin"></span>
     <h2 class="tit" id="lTit" style="margin-top:6px"></h2>
     <div class="kpis"><div class="kpi"><span>Pagos</span><b id="kPagos">0</b></div><div class="kpi"><span>Pendentes</span><b id="kPend">0</b></div><div class="kpi"><span>Arrecadado</span><b id="kTotal">R$ 0</b></div></div>
+    <div class="portbox" id="lPort" hidden><div class="tx"><b>Portaria</b><small>Código para os servos da entrada</small></div><span class="pin" id="lPin"></span><button type="button" id="lPortEnv">Enviar</button></div>
     <div class="exp"><button type="button" id="lCopiar"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copiar lista</button><button type="button" id="lPlan"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar planilha</button></div>
     <div class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input class="in" id="lBusca" type="search" placeholder="Buscar por nome ou WhatsApp" autocomplete="off"></div>
     <div class="filtros" id="lFiltros"><button type="button" class="fchip" data-f="pago" aria-pressed="true">Pagos</button><button type="button" class="fchip" data-f="pendente" aria-pressed="false">Pendentes</button><button type="button" class="fchip" data-f="" aria-pressed="false">Todos</button></div>
@@ -882,6 +934,66 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
   <ol id="passosIos"><li>Toque no botão <b>Compartilhar</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg> do Safari.</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li><li>Toque em <b>Adicionar</b>.</li></ol>
   <button class="send" type="button" id="iosOk">Entendi</button></div>
 </div>
+<section id="ingressoView" class="pg" hidden>
+  <header class="pgh"><a href="./" aria-label="Início"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Meu ingresso</h1></header>
+  <div class="folha"><div class="dentro">
+    <div class="tkt" id="tkt">
+      <div class="tktcapa" id="tkCapa"></div>
+      <div class="tktcorpo">
+        <span class="min" id="tkMin"></span>
+        <h2 id="tkEv"></h2>
+        <p class="tkq" id="tkQuando"></p>
+        <div class="tkcorte" aria-hidden="true"></div>
+        <div class="tkqr" id="tkQr"></div>
+        <p class="tknome" id="tkNome"></p>
+        <span class="tkst" id="tkSt"></span>
+      </div>
+    </div>
+    <p class="dica" style="text-align:center;margin-top:14px">Mostre este QR Code na entrada. Dica: tire um print desta tela.</p>
+    <a class="ghost" id="tkWa" target="_blank" rel="noopener" style="margin-top:10px;width:100%">Guardar o link no meu WhatsApp</a>
+  </div></div>
+</section>
+<section id="portariaView" class="pg" hidden>
+  <header class="pgh"><a href="./" aria-label="Início"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Portaria</h1></header>
+  <div class="folha"><div class="dentro">
+    <div id="ptPin">
+      <h2 class="tit">Entrada do evento</h2>
+      <p class="sub">Digite o código da portaria que a liderança passou.</p>
+      <div class="field" style="margin-top:18px"><input class="in pinin" id="ptCod" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off"></div>
+      <div class="msgerr" id="ptErr" role="alert" hidden style="margin-top:10px"></div>
+      <button class="send" id="ptEntrar" type="button" style="margin-top:14px">Abrir a portaria</button>
+    </div>
+    <div id="ptOn" hidden>
+      <h2 class="tit" id="ptEv"></h2>
+      <p class="sub" id="ptConta">Entraram 0 de 0</p>
+      <div class="segm" id="ptAbas" style="margin-top:14px"><button type="button" data-a="ler" aria-pressed="true">Ler QR Code</button><button type="button" data-a="nome" aria-pressed="false">Buscar nome</button></div>
+      <div id="ptLer">
+        <div class="cam"><video id="ptVideo" playsinline muted></video><span class="mira" aria-hidden="true"></span><p id="ptCamMsg">Toque em <b>Ligar câmera</b> e aponte para o QR Code do ingresso.</p></div>
+        <button class="send" id="ptCam" type="button" style="margin-top:12px">Ligar câmera</button>
+      </div>
+      <div id="ptNome" hidden>
+        <div class="busca" style="margin-top:12px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input class="in" id="ptBusca" type="search" placeholder="Nome de quem chegou" autocomplete="off"></div>
+        <div id="ptLista"></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="resultado" id="ptRes" hidden><div class="rcx"><span class="ric" id="ptRic"></span><b id="ptRt"></b><span id="ptRn"></span><small id="ptRs"></small><button type="button" id="ptProx">Próximo</button></div></div>
+</section>
+<section id="senhaView" class="pg" hidden>
+  <header class="pgh"><a href="?lider" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Senha nova</h1></header>
+  <div class="folha"><div class="dentro">
+    <div id="nsForm" hidden>
+      <h2 class="tit">Crie sua senha nova</h2>
+      <p class="sub">Use pelo menos 8 caracteres.</p>
+      <div class="field" style="margin-top:18px"><label for="nsSenha">Senha nova</label><input class="in" id="nsSenha" type="password" autocomplete="new-password"></div>
+      <div class="field" style="margin-top:12px"><label for="nsSenha2">Repita a senha</label><input class="in" id="nsSenha2" type="password" autocomplete="new-password"></div>
+      <div class="msgerr" id="nsErr" hidden style="margin-top:10px"></div>
+      <button class="send" id="nsBtn" type="button" style="margin-top:16px">Salvar senha</button>
+    </div>
+    <div id="nsEspera" style="text-align:center"><div class="giro" style="margin:20px auto"></div></div>
+    <div id="nsFalha" hidden style="text-align:center"><h2 class="tit">Este link expirou</h2><p class="sub">Peça um link novo na tela de entrada.</p><a class="send" href="?lider" style="margin-top:16px">Ir para a entrada</a></div>
+  </div></div>
+</section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (function(){
@@ -916,7 +1028,7 @@ function quandoDe(e){
 const passou=e=>!!(e.data&&e.data<hojeISO());
 const FILTRO_DATA=()=>`&or=(data.is.null,data.gte.${hojeISO()})`;
 let ev=null;
-const VIEWS=["erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView"];
+const VIEWS=["erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
 const T0=Date.now();
 function mostra(id){
   VIEWS.forEach(x=>{$("#"+x).hidden=x!==id});
@@ -1051,7 +1163,7 @@ async function volta(){
     let s=null;
     try{const r=await fetch(API+"/rest/v1/rpc/inscricao_status",{method:"POST",headers:H,body:JSON.stringify({p_id:VOLTA})});const d=await r.json();s=d&&d[0]}catch(e){}
     if(s&&s.status==="pago"){
-      $("#vEspera").hidden=true;$("#vOk").hidden=false;
+      $("#vEspera").hidden=true;$("#vOk").hidden=false;$("#vIngresso").href="?ingresso="+VOLTA;
       $("#vOkTxt").textContent=`${s.nome}, sua vaga em ${ev?ev.nome:"o evento"} está garantida. Guarde esta tela ou o recibo.`;
       const rc=s.recibo_url||P.get("receipt_url");if(rc&&/^https:\/\//.test(rc)){$("#vRecibo").href=rc;$("#vRecibo").hidden=false}
       return;
@@ -1095,8 +1207,8 @@ let todas=[],filtro="pago",evLista=null;
 async function lista(){
   const sb=await conecta();if(!sb)return;
   const [{data:e},{data,error}]=await Promise.all([
-    sb.from("eventos").select("nome,preco_centavos,ministerio,vagas,data,hora_ini,hora_fim,quando").eq("slug",SLUG).maybeSingle(),
-    sb.from("inscricoes").select("id,nome,telefone,email,status,valor_centavos,metodo,parcelas,criado_em,pago_em").eq("evento",SLUG).order("criado_em",{ascending:false}).limit(3000)]);
+    sb.from("eventos").select("nome,preco_centavos,ministerio,vagas,data,hora_ini,hora_fim,quando,checkin_pin").eq("slug",SLUG).maybeSingle(),
+    sb.from("inscricoes").select("id,nome,telefone,email,status,valor_centavos,metodo,parcelas,criado_em,pago_em,checkin_em").eq("evento",SLUG).order("criado_em",{ascending:false}).limit(3000)]);
   if(error||!e){falha("Sem acesso","Só administradores do painel veem a lista de inscritos.");return}
   evLista=e;todas=(data||[]).filter(i=>i.status!=="cancelado");
   document.title="Inscritos · "+e.nome;$("#lTit").textContent=e.nome;
@@ -1104,6 +1216,8 @@ async function lista(){
   const pagos=todas.filter(i=>i.status==="pago");
   $("#kPagos").textContent=pagos.length+(e.vagas?` / ${e.vagas}`:"");$("#kPend").textContent=todas.filter(i=>i.status==="pendente").length;
   $("#kTotal").textContent=reaisC(pagos.reduce((s,i)=>s+i.valor_centavos,0));
+  const nEnt=pagos.filter(i=>i.checkin_em).length;
+  if(e.checkin_pin){$("#lPort").hidden=false;$("#lPin").textContent=e.checkin_pin;$("#lPort").querySelector("small").textContent=nEnt?`Já entraram ${nEnt} de ${pagos.length}`:"Código para os servos da entrada"}
   pintaLista();if($("#listaView").hidden)mostra("listaView");
   if(!lista._ao){lista._ao=1;sb.channel("insc-"+SLUG).on("postgres_changes",{event:"*",schema:"public",table:"inscricoes",filter:"evento=eq."+SLUG},()=>lista()).subscribe()}
 }
@@ -1114,7 +1228,7 @@ function pintaLista(){
   document.querySelectorAll("#lFiltros .fchip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===filtro));
   const vis=visiveis();
   $("#lLista").innerHTML=vis.length?vis.map(i=>{const dt=new Date(i.pago_em||i.criado_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});const st={pago:"Pago",pendente:"Pendente"}[i.status];
-    return `<div class="li"><span class="av">${esc(ini(i.nome))}</span><div class="tx"><b>${esc(i.nome)}</b><small>${[dt,met(i)].filter(Boolean).join(" · ")}</small>${i.status==="pendente"?`<button class="recebi" type="button" data-pago="${esc(i.id)}">Recebi o pagamento</button>`:""}</div><span class="st ${i.status}">${st}</span><a class="wa" href="https://wa.me/55${esc(i.telefone)}" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(i.nome)}">${WA}</a></div>`}).join(""):`<div class="vazio" style="border:0">${$("#lBusca").value?"Ninguém encontrado com esse nome.":"Ninguém aqui ainda."}</div>`;
+    return `<div class="li"><span class="av">${esc(ini(i.nome))}</span><div class="tx"><b>${esc(i.nome)}${i.checkin_em?`<span class="entrou">Entrou ${new Date(i.checkin_em).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</span>`:""}</b><small>${[dt,met(i)].filter(Boolean).join(" · ")}</small>${i.status==="pago"?`<a class="envtk" href="https://wa.me/55${esc(i.telefone)}?text=${encodeURIComponent(`Olá, ${i.nome.split(" ")[0]}! Aqui está o seu ingresso para *${evLista.nome}*. Mostre o QR Code na entrada:\n${linkIngresso(i.id)}`)}" target="_blank" rel="noopener">${WA}Enviar ingresso</a>`:""}${i.status==="pendente"?`<button class="recebi" type="button" data-pago="${esc(i.id)}">Recebi o pagamento</button>`:""}</div><span class="st ${i.status}">${st}</span><a class="wa" href="https://wa.me/55${esc(i.telefone)}" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(i.nome)}">${WA}</a></div>`}).join(""):`<div class="vazio" style="border:0">${$("#lBusca").value?"Ninguém encontrado com esse nome.":"Ninguém aqui ainda."}</div>`;
 }
 $("#lFiltros").addEventListener("click",e=>{const b=e.target.closest(".fchip");if(!b)return;filtro=b.dataset.f;pintaLista()});
 $("#lBusca").addEventListener("input",pintaLista);
@@ -1125,6 +1239,11 @@ $("#lLista").addEventListener("click",async e=>{
   const {error}=await SB.from("inscricoes").update({status:"pago",pago_em:new Date().toISOString(),metodo:"manual"}).eq("id",b.dataset.pago);
   if(error){aviso("Não foi possível salvar. Tente de novo.");b.disabled=false;b.textContent="Recebi o pagamento";return}
   aviso("Marcado como pago");lista();
+});
+$("#lPortEnv").addEventListener("click",async()=>{
+  const t=`*Portaria · ${evLista.nome}*\n\nAbra o link na hora da entrada:\n${SITE}?portaria=${SLUG}\n\nCódigo: *${$("#lPin").textContent}*\n\nAponte a câmera para o QR Code do ingresso. Quem não tiver o QR, procure pelo nome.`;
+  if(navigator.share){try{await navigator.share({text:t});return}catch(x){if(x.name==="AbortError")return}}
+  window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank");
 });
 $("#lCopiar").addEventListener("click",async()=>{
   const pagos=todas.filter(i=>i.status==="pago").sort((a,b)=>a.nome.localeCompare(b.nome));
@@ -1423,9 +1542,138 @@ $("#instalar").addEventListener("click",async()=>{
 $("#iosOk").addEventListener("click",()=>{$("#iosDica").hidden=true;try{localStorage.setItem("fi_atalho","1")}catch(e){}$("#instalar").hidden=true});
 $("#iosDica").addEventListener("click",e=>{if(e.target.id==="iosDica")$("#iosDica").hidden=true});
 
+/* ---------- ingresso e portaria ---------- */
+const INGRESSO=(P.get("ingresso")||"").toLowerCase(),PORTARIA=(P.get("portaria")||"").toLowerCase().replace(/[^a-z0-9-]/g,"");
+const UUIDRE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const linkIngresso=id=>SITE+"?ingresso="+id;
+async function rpc(nome,corpo){const r=await fetch(API+"/rest/v1/rpc/"+nome,{method:"POST",headers:H,body:JSON.stringify(corpo)});if(!r.ok)throw new Error(r.status);return r.json()}
+let _qrLib=null;
+function carregaQR(){if(window.qrcode)return Promise.resolve();if(_qrLib)return _qrLib;_qrLib=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});return _qrLib}
+async function qrSvg(txt){await carregaQR();const q=qrcode(0,"M");q.addData(txt);q.make();return q.createSvgTag({cellSize:6,margin:0,scalable:true}).replace(/fill="#000000"/g,'fill="#0F2A52"')}
+async function ingresso(){
+  if(!UUIDRE.test(INGRESSO)){falha("Ingresso não encontrado","Confira o link que você recebeu.");return}
+  let d;try{d=(await rpc("ingresso",{p_id:INGRESSO}))[0]}catch(e){falha("Sem conexão","Confira a internet e tente de novo.");return}
+  if(!d){falha("Ingresso não encontrado","Confira o link que você recebeu.");return}
+  $("#ingressoView").setAttribute("style",cor(d.ministerio));
+  if(d.imagem_url)$("#tkCapa").style.backgroundImage=`url("${d.imagem_url}")`;
+  $("#tkMin").innerHTML=logo(d.ministerio,"ml")+esc(d.ministerio||"Igreja toda");
+  $("#tkEv").textContent=d.evento_nome;
+  $("#tkQuando").textContent=[quandoDe({data:d.data,hora_ini:d.hora_ini,hora_fim:d.hora_fim}),d.local].filter(Boolean).join(" · ");
+  $("#tkNome").textContent=d.nome;
+  const st=$("#tkSt");
+  if(d.status!=="pago"){st.textContent="Pagamento ainda não confirmado";st.className="tkst pend";$("#tkQr").innerHTML=""}
+  else{
+    $("#tkQr").innerHTML=await qrSvg(linkIngresso(INGRESSO));
+    if(d.checkin_em){st.textContent="Entrada registrada às "+new Date(d.checkin_em).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});st.className="tkst usado"}
+    else{st.textContent="Pago · Ingresso válido";st.className="tkst"}
+  }
+  $("#tkWa").href="https://wa.me/?text="+encodeURIComponent(`Meu ingresso para *${d.evento_nome}*:\n${linkIngresso(INGRESSO)}`);
+  document.title="Ingresso · "+d.evento_nome;
+  mostra("ingressoView");
+}
+/* portaria */
+let ptPin="",ptLista=[],ptStream=null,ptLendo=false,ptOcupado=false,ptUltimo="";
+const ptChave="fi_pt_"+PORTARIA;
+async function portaria(){
+  mostra("portariaView");
+  try{const p=sessionStorage.getItem(ptChave);if(p){$("#ptCod").value=p;await ptAbrir(true)}}catch(e){}
+}
+async function ptAbrir(auto){
+  const pin=$("#ptCod").value.replace(/\D/g,"");$("#ptErr").hidden=true;
+  if(pin.length<4){$("#ptErr").textContent="Digite o código da portaria.";$("#ptErr").hidden=false;return}
+  let ev;try{ev=(await rpc("portaria_ok",{p_slug:PORTARIA,p_pin:pin}))[0]}catch(e){$("#ptErr").textContent="Sem conexão. Tente de novo.";$("#ptErr").hidden=false;return}
+  if(!ev){if(!auto){$("#ptErr").textContent="Código errado. Confira com a liderança.";$("#ptErr").hidden=false}try{sessionStorage.removeItem(ptChave)}catch(e){}return}
+  ptPin=pin;try{sessionStorage.setItem(ptChave,pin)}catch(e){}
+  $("#ptEv").textContent=ev.nome;$("#ptPin").hidden=true;$("#ptOn").hidden=false;
+  ptRecarrega();
+}
+async function ptRecarrega(){
+  try{ptLista=await rpc("portaria_lista",{p_slug:PORTARIA,p_pin:ptPin})}catch(e){return}
+  const n=ptLista.filter(x=>x.checkin_em).length;$("#ptConta").textContent=`Entraram ${n} de ${ptLista.length} inscritos`;
+  ptPintaLista();
+}
+function ptPintaLista(){
+  const q=$("#ptBusca").value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const l=ptLista.filter(x=>!q||x.nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(q)).slice(0,60);
+  $("#ptLista").innerHTML=l.length?l.map(x=>`<div class="ptl"><b>${esc(x.nome)}</b>${x.checkin_em?`<span class="ok">✓ ${new Date(x.checkin_em).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</span>`:`<button type="button" data-id="${x.id}">Dar entrada</button>`}</div>`).join(""):`<div class="vazio" style="margin-top:10px">${q?"Ninguém com esse nome entre os pagos.":"Nenhum inscrito pago ainda."}</div>`;
+}
+const OKI='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',JAI='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" /><path d="M12 7v6"/></svg>',NOI='<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>';
+async function ptEntrada(id){
+  if(ptOcupado)return;ptOcupado=true;
+  let r;try{r=(await rpc("fazer_checkin",{p_slug:PORTARIA,p_pin:ptPin,p_id:id}))[0]}catch(e){r={resultado:"erro"}}
+  const hr=r&&r.checkin_em?new Date(r.checkin_em).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}):"";
+  const M={liberado:["r-ok",OKI,"LIBERADO","Entrada registrada. Bom evento!"],ja_entrou:["r-ja",JAI,"JÁ ENTROU",`Este ingresso já foi usado às ${hr}.`],nao_pago:["r-no",NOI,"NÃO PAGO","O pagamento desta inscrição não foi confirmado."],outro_evento:["r-no",NOI,"OUTRO EVENTO","Este ingresso é de outro evento."],nao_encontrado:["r-no",NOI,"INVÁLIDO","Este QR Code não é um ingresso válido."],pin:["r-no",NOI,"CÓDIGO MUDOU","Peça o código novo da portaria."],erro:["r-no",NOI,"SEM CONEXÃO","Tente ler de novo."]}[r&&r.resultado||"erro"];
+  $("#ptRes").className="resultado "+M[0];$("#ptRic").innerHTML=M[1];$("#ptRt").textContent=M[2];$("#ptRn").textContent=r&&r.nome||"";$("#ptRs").textContent=M[3];$("#ptRes").hidden=false;
+  try{navigator.vibrate&&navigator.vibrate(M[0]==="r-ok"?80:[80,60,80])}catch(e){}
+  ptRecarrega();
+}
+$("#ptProx").addEventListener("click",()=>{$("#ptRes").hidden=true;ptOcupado=false;ptUltimo=""});
+$("#ptEntrar").addEventListener("click",()=>ptAbrir(false));
+$("#ptCod").addEventListener("keydown",e=>{if(e.key==="Enter")ptAbrir(false)});
+$("#ptAbas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("#ptAbas").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));$("#ptLer").hidden=b.dataset.a!=="ler";$("#ptNome").hidden=b.dataset.a!=="nome";if(b.dataset.a==="nome"){ptPintaLista();$("#ptBusca").focus()}});
+$("#ptBusca").addEventListener("input",ptPintaLista);
+$("#ptLista").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)ptEntrada(b.dataset.id)});
+function idDoQR(txt){const m=String(txt||"").match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i);return m?m[0].toLowerCase():""}
+$("#ptCam").addEventListener("click",async()=>{
+  if(ptStream){ptStream.getTracks().forEach(t=>t.stop());ptStream=null;ptLendo=false;$(".cam").classList.remove("on");$("#ptCam").textContent="Ligar câmera";return}
+  try{ptStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false})}catch(e){$("#ptCamMsg").innerHTML="Não foi possível abrir a câmera. Libere a câmera para este site ou use <b>Buscar nome</b>.";return}
+  const v=$("#ptVideo");v.srcObject=ptStream;await v.play();$(".cam").classList.add("on");$("#ptCam").textContent="Desligar câmera";ptLendo=true;
+  let det=null;
+  if("BarcodeDetector" in window){try{det=new BarcodeDetector({formats:["qr_code"]})}catch(e){}}
+  if(!det){await new Promise((ok,no)=>{if(window.jsQR)return ok();const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)}).catch(()=>{})}
+  const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
+  const loop=async()=>{
+    if(!ptLendo)return;
+    if(!ptOcupado&&v.readyState>=2){
+      let txt="";
+      try{
+        if(det){const r=await det.detect(v);if(r&&r[0])txt=r[0].rawValue}
+        else if(window.jsQR){const w=480,h=Math.round(w*v.videoHeight/v.videoWidth)||480;cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);const r=jsQR(cx.getImageData(0,0,w,h).data,w,h);if(r)txt=r.data}
+      }catch(e){}
+      const id=idDoQR(txt);
+      if(id&&id!==ptUltimo){ptUltimo=id;ptEntrada(id)}
+    }
+    setTimeout(loop,180);
+  };
+  loop();
+});
+/* ---------- conta: senha nova e sair ---------- */
+async function sbBase(){
+  if(!window.supabase){const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";await new Promise((ok,no)=>{s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+  return SB||(SB=supabase.createClient(API,KEY));
+}
+$("#lEsq").addEventListener("click",()=>{$("#lRec").hidden=false;$("#lRecEmail").value=$("#lEmail").value;$("#lRec").scrollIntoView({behavior:"smooth",block:"center"})});
+$("#lRecBtn").addEventListener("click",async()=>{
+  const email=$("#lRecEmail").value.trim().toLowerCase(),er=m=>{$("#lRecErr").textContent=m;$("#lRecErr").hidden=false};$("#lRecErr").hidden=true;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return er("Digite o seu e-mail.");
+  const b=$("#lRecBtn");b.disabled=true;b.textContent="Enviando…";
+  try{const sb=await sbBase();const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:SITE+"?novasenha"});if(error)throw error;
+    $("#lRec").innerHTML='<h3 style="margin:0 0 6px;font:600 16px var(--fm);color:var(--navy)">Link enviado</h3><p class="dica" style="margin:0">Confira a caixa de entrada (e o spam) de <b>'+esc(email)+'</b> e toque no link para criar a senha nova.</p>';
+  }catch(x){b.disabled=false;b.textContent="Enviar link";er(/rate|seconds/i.test(x.message||"")?"Espere um minuto e tente de novo.":"Não foi possível enviar agora. Tente de novo.")}
+});
+async function novaSenha(){
+  mostra("senhaView");
+  const sb=await sbBase();
+  let ok=false;for(let k=0;k<12&&!ok;k++){const {data:{session}}=await sb.auth.getSession();ok=!!session;if(!ok)await new Promise(r=>setTimeout(r,400))}
+  $("#nsEspera").hidden=true;if(!ok){$("#nsFalha").hidden=false;return}
+  $("#nsForm").hidden=false;
+  $("#nsBtn").onclick=async()=>{
+    const a=$("#nsSenha").value,b2=$("#nsSenha2").value,er=m=>{$("#nsErr").textContent=m;$("#nsErr").hidden=false};$("#nsErr").hidden=true;
+    if(a.length<8)return er("A senha precisa ter pelo menos 8 caracteres.");
+    if(a!==b2)return er("As duas senhas não estão iguais.");
+    const bt=$("#nsBtn");bt.disabled=true;bt.textContent="Salvando…";
+    const {error}=await sb.auth.updateUser({password:a});
+    if(error){bt.disabled=false;bt.textContent="Salvar senha";return er(/different|same/i.test(error.message)?"Escolha uma senha diferente da anterior.":"Não foi possível salvar. Peça um link novo.")}
+    aviso("Senha nova salva");setTimeout(()=>location.replace("?lider"),900);
+  };
+}
+$("#sair").addEventListener("click",async()=>{try{const sb=await sbBase();await sb.auth.signOut()}catch(e){}aviso("Você saiu da conta");setTimeout(()=>location.replace("./"),700)});
 /* ---------- qual tela abrir ---------- */
 (async function(){
   const erroRede=()=>falha("Sem conexão","Confira a internet e tente de novo.");
+  if(P.has("novasenha")||/type=recovery/.test(location.hash)){novaSenha();return}
+  if(INGRESSO){ingresso();return}
+  if(PORTARIA){portaria();return}
   if(LIDER){mostra("liderView");return}
   if(AGENDA&&ADMIN){agendaAdmin().catch(erroRede);return}
   if(AGENDA){agenda();return}
