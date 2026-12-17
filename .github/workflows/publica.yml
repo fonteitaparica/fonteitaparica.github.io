@@ -1,0 +1,19 @@
+# Publica no app da Integração as páginas deste ramo (só aceita o conteúdo aprovado antes no banco).
+name: Publica Integracao
+on:
+  push:
+    branches: [integracao-nova]
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Envia
+        env:
+          K: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBwbGh3dXBqYnJ0enFkd3psY2VtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA5ODczODYsImV4cCI6MjEwNjU2MzM4Nn0.wOm9lQH2gN4Y01BrpUeQ09elDOASsd0gELs-yDwmf20
+        run: |
+          for f in *.html; do
+            n="${f%.html}"
+            python3 -c "import json,sys;print(json.dumps({'p_nome':sys.argv[1],'p_conteudo':open(sys.argv[2],encoding='utf-8').read()}))" "$n" "$f" > corpo.json
+            echo "$n:"; curl -s -X POST "https://pplhwupjbrtzqdwzlcem.supabase.co/rest/v1/rpc/aplica_arquivo" -H "apikey: $K" -H "Authorization: Bearer $K" -H "Content-Type: application/json" --data-binary @corpo.json; echo
+          done
