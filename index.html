@@ -613,7 +613,7 @@ body{background:var(--fundo)}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-17-6";window.FI_VER=V;
+(function(){var V="2026-12-17-7";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -712,7 +712,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <img class="fotoev" id="evFoto" alt="" hidden>
       <div class="capa"><span class="min" id="evMin"></span><h2 id="evNome"></h2><p class="sub" id="evSub"></p><div class="meta" id="evChips"></div></div>
       <p class="desc" id="evDesc" hidden></p>
-      <div class="preco"><b id="evPreco"></b><span>Pix ou cartão<br>em até 12x</span></div>
+      <div class="preco"><b id="evPreco"></b><span>Pix ou<br>cartão de crédito</span></div>
     </div>
     <span class="vagas" id="evVagas" hidden></span>
     <div class="aviso" id="esgotado" hidden>As vagas desta inscrição esgotaram.</div>
@@ -721,11 +721,12 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <form id="f" novalidate>
         <div class="field" id="fNome"><label for="nome">Nome completo</label><input class="in" id="nome" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Insira seu nome completo"></div>
         <div class="field" id="fTel"><label for="tel">WhatsApp <small>(com DDD)</small></label><input class="in" id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" enterkeyhint="next" placeholder="(27) 99999-9999"></div>
-        <div class="field" id="fEmail"><label for="email">E-mail <small>(opcional, para receber o recibo)</small></label><input class="in" id="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="done" placeholder="Insira seu e-mail"></div>
+        <div class="field" id="fCpf"><label for="cpf">CPF <small>(pedido pela Safe2Pay)</small></label><input class="in" id="cpf" type="tel" inputmode="numeric" autocomplete="off" enterkeyhint="next" placeholder="000.000.000-00"></div>
+        <div class="field" id="fEmail"><label for="email">E-mail <small>(para receber o comprovante)</small></label><input class="in" id="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="done" placeholder="Insira seu e-mail"></div>
         <label class="consent" id="fCons"><input type="checkbox" id="consent"><span>Autorizo a AD Fonte de Vida Itaparica a guardar estes dados para organizar esta inscrição e falar comigo pelo WhatsApp.</span></label>
         <div class="msgerr" id="err" role="alert" hidden></div>
         <button class="send" id="send" type="submit">Ir para o pagamento</button>
-        <p class="seguro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pagamento seguro pela InfinitePay</p>
+        <p class="seguro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pagamento seguro pela Safe2Pay</p>
       </form>
     </div>
   </div></div>
@@ -808,9 +809,9 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <button class="mini" id="hubCopia" type="button">Copiar link</button>
     </div>
     <div class="box" id="cfgBox">
-      <h3>Conta de recebimento</h3>
-      <p id="cfgTxt">A InfiniteTag da conta InfinitePay que recebe os pagamentos.</p>
-      <div class="row"><input class="in" id="cfgTag" placeholder="$suatag" autocapitalize="none" autocomplete="off"><button class="mini" id="cfgSalvar" type="button">Salvar</button></div>
+      <h3>Conta de recebimento · Safe2Pay</h3>
+      <p id="cfgTxt">A chave de API (X-API-KEY) de produção da conta Safe2Pay da igreja.</p>
+      <div class="row"><input class="in" id="cfgTag" type="password" placeholder="Cole aqui a chave de produção" autocapitalize="none" autocomplete="off" spellcheck="false"><button class="mini" id="cfgSalvar" type="button">Salvar</button></div>
     </div>
     <footer class="shift"><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
   </div></div>
@@ -1041,7 +1042,7 @@ function mostra(id){
 function falha(t,x){$("#erroTit").textContent=t;$("#erroTxt").textContent=x||"";mostra("erroView")}
 let toastT;function aviso(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),2200)}
 async function rest(path,opt){const r=await fetch(API+"/rest/v1/"+path,Object.assign({headers:H,cache:"no-store"},opt||{}));if(!r.ok)throw new Error(r.status);return r.json()}
-async function func(body){const r=await fetch(API+"/functions/v1/infinitepay",{method:"POST",headers:H,body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.erro||"erro"),{msg:d.erro});return d}
+async function func(body){const r=await fetch(API+"/functions/v1/safe2pay",{method:"POST",headers:H,body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.erro||"erro"),{msg:d.erro,campo:d.campo});return d}
 const CAMPOS_PUB="slug,nome,quando,local,preco_centavos,ministerio,imagem_url,data,hora_ini,hora_fim";
 const cartao=e=>{const q=quandoDe(e);return `<a class="evc" href="?inscricao=${esc(e.slug)}" style="${cor(e.ministerio)}">${e.imagem_url?`<div class="foto" style="background-image:url(&quot;${esc(e.imagem_url)}&quot;)"></div>`:`<div class="faixa"></div>`}<div class="in2"><span class="min">${logo(e.ministerio,"ml")}${esc(e.ministerio||"Igreja toda")}</span><div class="l1"><b>${esc(e.nome)}</b><span class="pr">${reaisC(e.preco_centavos)}</span></div>${q||e.local?`<div class="meta">${q?`<span class="pill">${ICO.cal}${esc(q)}</span>`:""}${e.local?`<span class="pill">${ICO.pin}${esc(e.local)}</span>`:""}</div>`:""}<span class="ir">Fazer inscrição →</span></div></a>`};
 
@@ -1135,34 +1136,43 @@ async function vagas(){
 const tel=$("#tel");
 const mascTel=v=>{let d=v.replace(/\D/g,"").slice(0,11);return d.length>6?`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`:d.length>2?`(${d.slice(0,2)}) ${d.slice(2)}`:d};
 tel.addEventListener("input",()=>{tel.value=mascTel(tel.value);limpa("fTel")});
+const cpfI=$("#cpf");
+cpfI.addEventListener("input",()=>{const d=cpfI.value.replace(/\D/g,"").slice(0,11);cpfI.value=d.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");limpa("fCpf")});
+function cpfOk(c){if(!/^\d{11}$/.test(c)||/^(\d)\1+$/.test(c))return false;for(const t of [9,10]){let s=0;for(let i=0;i<t;i++)s+=+c[i]*(t+1-i);if(((s*10)%11)%10!==+c[t])return false}return true}
+const PEND="fi_pend_";
+function pendente(){try{const v=JSON.parse(localStorage.getItem(PEND+SLUG)||"null");if(v&&Date.now()-v.t<2*3600e3)return v.id}catch(e){}return ""}
 ["nome","email"].forEach(i=>$("#"+i).addEventListener("input",()=>limpa("f"+i.charAt(0).toUpperCase()+i.slice(1))));
 function limpa(id){const f=$("#"+id);if(f)f.classList.remove("erro");$("#err").hidden=true}
 function erro(id,msg){const f=id&&$("#"+id);if(f){f.classList.add("erro");const i=f.querySelector("input");if(i&&i.type!=="checkbox")i.focus();f.scrollIntoView({block:"center",behavior:"smooth"})}$("#err").textContent=msg;$("#err").hidden=false}
 const titulo=s=>s.toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase()).replace(/\s(D[aeo]s?|E)\s/g,m=>m.toLowerCase());
 $("#f").addEventListener("submit",async e=>{
   e.preventDefault();
-  const nome=titulo($("#nome").value.trim().replace(/\s+/g," ")),t=tel.value.replace(/\D/g,""),email=$("#email").value.trim();
+  const nome=titulo($("#nome").value.trim().replace(/\s+/g," ")),t=tel.value.replace(/\D/g,""),email=$("#email").value.trim(),cpf=cpfI.value.replace(/\D/g,"");
   if(nome.length<3||!nome.includes(" "))return erro("fNome","Digite o nome completo.");
   if(t.length<10)return erro("fTel","Digite o WhatsApp com DDD, por exemplo (27) 99999-9999.");
-  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return erro("fEmail","Confira o e-mail.");
+  if(!cpfOk(cpf))return erro("fCpf","Confira o CPF. Ele é pedido pela Safe2Pay para gerar o pagamento.");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return erro("fEmail","Digite um e-mail válido para receber o comprovante.");
   if(!$("#consent").checked)return erro("fCons","Marque a autorização para continuar.");
   const b=$("#send");b.disabled=true;b.textContent="Abrindo o pagamento…";
   try{
-    const d=await func({acao:"criar",evento:SLUG,nome,telefone:t,email});
+    const d=await func({acao:"criar",evento:SLUG,nome,telefone:t,email,cpf});
     if(d.status==="pago"){location.replace(`?inscricao=${SLUG}&volta=${d.id}`);return}
+    try{localStorage.setItem(PEND+SLUG,JSON.stringify({id:d.id,t:Date.now()}))}catch(x){}
+    history.replaceState(null,"",`?inscricao=${SLUG}&volta=${d.id}`);
     location.href=d.url;
-  }catch(err){erro(null,err.msg||"Sem conexão agora. Confira a internet e tente de novo.");b.disabled=false;b.textContent="Ir para o pagamento"}
+  }catch(err){erro(err.campo||null,err.msg||"Sem conexão agora. Confira a internet e tente de novo.");b.disabled=false;b.textContent="Ir para o pagamento"}
 });
 
 /* ---------- volta do pagamento ---------- */
 async function volta(){
   mostra("voltaView");
-  try{await func({acao:"checar",id:VOLTA,transaction_nsu:P.get("transaction_nsu")||"",slug:P.get("slug")||"",receipt_url:P.get("receipt_url")||""})}catch(e){}
-  const fim=Date.now()+9e4;
+  const fim=Date.now()+9e4;let n=0;
   (async function olha(){
     let s=null;
+    if(n++%3===0){try{await func({acao:"checar",id:VOLTA})}catch(e){}}
     try{const r=await fetch(API+"/rest/v1/rpc/inscricao_status",{method:"POST",headers:H,body:JSON.stringify({p_id:VOLTA})});const d=await r.json();s=d&&d[0]}catch(e){}
     if(s&&s.status==="pago"){
+      try{localStorage.removeItem(PEND+SLUG)}catch(e){}
       $("#vEspera").hidden=true;$("#vOk").hidden=false;$("#vIngresso").href="?ingresso="+VOLTA;
       $("#vOkTxt").textContent=`${s.nome}, sua vaga em ${ev?ev.nome:"o evento"} está garantida. Guarde esta tela ou o recibo.`;
       const rc=s.recibo_url||P.get("receipt_url");if(rc&&/^https:\/\//.test(rc)){$("#vRecibo").href=rc;$("#vRecibo").hidden=false}
@@ -1173,7 +1183,7 @@ async function volta(){
     setTimeout(olha,3000);
   })();
 }
-$("#vDeNovo").addEventListener("click",()=>{location.replace("?inscricao="+SLUG)});
+$("#vDeNovo").addEventListener("click",()=>{try{localStorage.removeItem(PEND+SLUG)}catch(e){}location.replace("?inscricao="+SLUG)});
 
 /* ---------- login dos líderes ---------- */
 let SB=null;
@@ -1270,12 +1280,12 @@ async function admin(){
   const [{data:evs,error},{data:ins},{data:cfg}]=await Promise.all([
     sb.from("eventos").select("*").order("criado_em",{ascending:false}),
     sb.from("inscricoes").select("evento,valor_centavos,status").in("status",["pago","pendente"]).limit(20000),
-    sb.from("app_config").select("valor").eq("chave","infinitepay_handle").maybeSingle()]);
+    sb.from("app_config").select("valor").eq("chave","safe2pay_key").maybeSingle()]);
   if(error){falha("Sem acesso","Só administradores do painel cuidam das inscrições.");return}
   eventos=evs||[];
   const tag=cfg&&cfg.valor||"";
-  $("#cfgTag").value=tag?"$"+tag.replace(/^\$/,""):"";
-  $("#cfgTxt").innerHTML=tag?`<span class="ok">Recebendo na conta $${esc(tag.replace(/^\$/,""))}</span>`:`<span class="warn">Cadastre a InfiniteTag para liberar os pagamentos.</span>`;
+  $("#cfgTag").value="";
+  $("#cfgTxt").innerHTML=tag?`<span class="ok">Chave da Safe2Pay cadastrada (termina em ${esc(tag.slice(-4))}). Para trocar, cole a nova e salve.</span>`:`<span class="warn">Cole a chave de produção da Safe2Pay para liberar os pagamentos.</span>`;
   contas={pg:{},pd:{},soma:{}};(ins||[]).forEach(i=>{if(i.status==="pago"){contas.pg[i.evento]=(contas.pg[i.evento]||0)+1;contas.soma[i.evento]=(contas.soma[i.evento]||0)+i.valor_centavos}else contas.pd[i.evento]=(contas.pd[i.evento]||0)+1});
   const abertos=eventos.filter(e=>grupoDe(e)==="abertos");
   $("#aAbertos").textContent=abertos.length;
@@ -1312,11 +1322,11 @@ $("#admLista").addEventListener("click",async e=>{
 });
 $("#hubCopia").addEventListener("click",()=>copia(SITE+"?inscricoes","Link da página de eventos copiado"));
 $("#cfgSalvar").addEventListener("click",async()=>{
-  const t=$("#cfgTag").value.trim().replace(/^\$/,"").replace(/\s/g,"");
-  if(!/^[a-zA-Z0-9._-]{2,40}$/.test(t)){$("#cfgTxt").innerHTML='<span class="warn">Digite a InfiniteTag, por exemplo $minhaigreja.</span>';return}
-  const {error}=await SB.from("app_config").upsert({chave:"infinitepay_handle",valor:t});
+  const t=$("#cfgTag").value.replace(/\s/g,"");
+  if(!/^[A-Za-z0-9_-]{16,200}$/.test(t)){$("#cfgTxt").innerHTML='<span class="warn">Cole a chave de API completa, copiada do painel da Safe2Pay.</span>';return}
+  const {error}=await SB.from("app_config").upsert({chave:"safe2pay_key",valor:t});
   if(error){$("#cfgTxt").innerHTML='<span class="warn">Não foi possível salvar. Tente de novo.</span>';return}
-  aviso("Conta salva");admin();
+  $("#cfgTag").value="";aviso("Chave salva");admin();
 });
 
 /* ---------- líder: editor de evento (tela cheia) ---------- */
@@ -1691,6 +1701,7 @@ $("#sair").addEventListener("click",async()=>{try{const sb=await sbBase();await 
   if(VOLTA){volta();return}
   if(!ev||passou(ev)){falha("Inscrições encerradas","Esta inscrição não está aberta no momento.");return}
   pintaEvento();mostra("formView");vagas();
+  const pd=pendente();if(pd){const v=document.createElement("a");v.className="aviso";v.href=`?inscricao=${SLUG}&volta=${pd}`;v.style.cssText="display:block;text-decoration:none";v.innerHTML="Você já começou uma inscrição aqui. <b>Ver se o pagamento foi confirmado ›</b>";$("#fCard").before(v)}
 })();
 try{console.log("%cShift Apps%c\n© 2026 Shift Apps (Elton Terci). Todos os direitos reservados.\nID SA-EGT-2026-FDVI-8A0C5D6A","font:700 22px system-ui;color:#1d4ed8","font:12px system-ui;color:#64748b")}catch(e){}
 })();
