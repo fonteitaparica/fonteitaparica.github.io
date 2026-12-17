@@ -1,0 +1,29 @@
+# Guarda uma cópia das páginas da Integração (painel e cadastro) num ramo separado, para edição segura.
+name: Copia da Integracao
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/copia-integracao.yml"]
+permissions:
+  contents: write
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixa as paginas
+        env:
+          K: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBwbGh3dXBqYnJ0enFkd3psY2VtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA5ODczODYsImV4cCI6MjEwNjU2MzM4Nn0.wOm9lQH2gN4Y01BrpUeQ09elDOASsd0gELs-yDwmf20
+        run: |
+          mkdir out && cd out
+          for n in index painel; do
+            curl -sf "https://pplhwupjbrtzqdwzlcem.supabase.co/rest/v1/app_arquivos?select=versao,conteudo&nome=eq.$n" -H "apikey: $K" -H "Authorization: Bearer $K" \
+              | python3 -c "import json,sys;d=json.load(sys.stdin)[0];open('$n.html','w').write(d['conteudo']);open('$n.versao','w').write(str(d['versao']))"
+          done
+          ls -la
+      - name: Publica no ramo integracao-copia
+        run: |
+          cd out
+          git init -q -b integracao-copia
+          git config user.name "Fonte Itaparica"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git commit -qm "Copia da Integracao"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" integracao-copia
