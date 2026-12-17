@@ -492,10 +492,18 @@ html.ja #carregando{display:none}
 .grade.g3 .ico .cir{width:48px;height:48px;border-radius:15px}
 .grade.g3 .ico .cir svg{width:24px;height:24px}
 .grade.g3 .ico .cir em{background:#E11D48!important;color:#fff!important;border:2px solid #fff!important;box-shadow:0 2px 6px rgba(225,29,72,.35)}
+
+/* logo oficial: chama | AD FONTE DE VIDA / ITAPARICA, centralizada */
+.marca{flex-direction:row!important;align-items:center!important;gap:10px!important;text-align:left!important}
+.marca .bar{display:block!important;width:1.5px;align-self:stretch;margin:3px 0;background:currentColor;opacity:.85}
+.marca .fl{width:46px!important;height:46px!important}
+.marca .nm{justify-items:start!important;gap:1px!important}
+.marca .nm small{font:500 12.6px var(--fm)!important;letter-spacing:.012em!important;opacity:.9}
+.marca .nm b{font:700 25px/1 var(--fm)!important;letter-spacing:.005em!important}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-17-1";window.FI_VER=V;
+(function(){var V="2026-12-17-2";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
