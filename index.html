@@ -771,10 +771,28 @@ body{background:var(--fundo)}
 .agpostg .pv{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;background:var(--navy);color:#fff;font:700 15px var(--f)}
 .agpostg .pv svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .agpostg:active{transform:scale(.99)}
+
+/* liderança do ministério: um card só, foto do casal */
+.lcasal{border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(11,18,64,.08)}
+.lcf{position:relative;aspect-ratio:4/3;background:var(--c-soft,#EEF2F8)}
+.lcf img{width:100%;height:100%;object-fit:cover;display:block}
+.lcf::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.18))}
+.lcf.sem{aspect-ratio:auto;height:120px;background:linear-gradient(135deg,var(--c,#0B2A5B),color-mix(in srgb,var(--c,#0B2A5B) 60%,#fff))}
+.lcf.sem::after{display:none}
+.lcini{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);display:flex}
+.lcini span{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--c,#0B2A5B);font:800 24px var(--fm);border:4px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.lcini span+span{margin-left:-16px}
+.lcf.sem+.lcb{padding-top:46px;text-align:center}
+.lcb{padding:18px 20px 20px}
+.lck{display:inline-block;font:700 11.5px var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--c,#0B2A5B)}
+.lcb h3{margin:4px 0 0;font:700 22px/1.2 var(--fm);color:var(--navy)}
+.lcb p{margin:10px 0 0;color:#4B5563;font-size:15.5px;line-height:1.6}
+.lcwa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:14px;border-radius:14px;background:#1FAF55;color:#fff;font:700 16px var(--f);text-decoration:none}
+.lcwa svg{width:20px;height:20px;fill:currentColor}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-14";window.FI_VER=V;
+(function(){var V="2026-12-22-15";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -797,7 +815,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <nav class="grade g3" aria-label="Menu">
       <a class="ico" href="?igreja"><span class="cir"><svg viewBox="0 0 24 24"><path d="M12 2.5v5M9.5 5h5M5 21V11.5L12 7l7 4.5V21M3 21h18M10 21v-4.5a2 2 0 0 1 4 0V21"/></svg></span><span>Igreja</span></a>
       <a class="ico" href="?ministerios"><span class="cir"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3.2 2.8-5 5.5-5s4.8 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.8 14.2c2.2.2 3.8 1.8 4.4 4.8"/></svg></span><span>Ministérios</span></a>
-      <a class="ico" href="?inscricoes"><span class="cir"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8.5 14.5l2.2 2.2 4.4-4.4"/></svg><em id="qtdEventos" hidden></em></span><span>Eventos</span></a>
+      <a class="ico" href="?inscricoes"><span class="cir"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8.5 14.5l2.2 2.2 4.4-4.4"/></svg><em id="qtdEventos" hidden></em></span><span>Inscrições</span></a>
       <a class="ico" href="?agenda"><span class="cir"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="1.6"/></svg></span><span>Agenda</span></a>
       <a class="ico" href="?aovivo"><span class="cir"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span>Ao vivo</span></a>
       <a class="ico" href="?integracao"><span class="cir"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></svg></span><span>Integração</span></a>
@@ -860,7 +878,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
 
 <!-- EVENTOS -->
 <section id="hubView" class="pg" hidden>
-  <header class="pgh"><a href="./" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Eventos</h1></header>
+  <header class="pgh"><a href="./" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Inscrições</h1></header>
   <div class="folha"><div class="dentro">
     <h2 class="tit">Inscrições abertas</h2>
     <p class="lead">Escolha o evento e garanta a sua vaga.</p>
@@ -1401,8 +1419,20 @@ async function minDetalhe(){
   $("#minView").setAttribute("style",cor(m[0]));
   $("#mvTit").textContent=m[0];$("#mvNome").textContent=m[0];$("#mvSig").innerHTML=LOGO[m[0]]?logo(m[0],"lg"):esc(m[1]);$("#mvSig").classList.toggle("temlogo",!!LOGO[m[0]]);$("#mvDesc").textContent=m[3]||m[2];
   $("#mvLid").innerHTML="";$("#mvLidSec").hidden=true;
-  rpc("lideres_publicos",{}).then(l=>{const meus=(l||[]).filter(x=>MIN_DEPT[x.dept]===m[0]);if(!meus.length)return;
-    $("#mvLidSec").hidden=false;$("#mvLid").innerHTML=meus.map(x=>{const w=String(x.whatsapp||"").replace(/\D/g,"");return `<div class="mlid">${x.foto_url?`<img src="${esc(x.foto_url)}" alt="">`:`<span class="mlav">${esc(ini(x.nome))}</span>`}<div class="tx"><b>${esc(x.nome)}</b><small>Líder · ${esc(m[0])}</small></div>${w.length>=10?`<a class="mlwa" href="https://wa.me/55${w.replace(/^55(?=\d{10,11}$)/,"")}?text=${encodeURIComponent("Olá, "+x.nome.split(" ")[0]+"! Vi o "+m[0]+" no app da Fonte Itaparica e queria saber mais.")}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">${WA}WhatsApp</a>`:""}</div>`}).join("")}).catch(()=>{});
+  const dk=Object.keys(MIN_DEPT).find(k=>MIN_DEPT[k]===m[0]);
+  Promise.all([rpc("lideres_publicos",{}).catch(()=>[]),dk?rest(`ministerio_pagina?select=casal,foto_url,texto,whatsapp&dept=eq.${dk}`).catch(()=>[]):[]]).then(([l,pg])=>{
+    const meus=(l||[]).filter(x=>MIN_DEPT[x.dept]===m[0]),p=(pg&&pg[0])||{};
+    if(!meus.length&&!p.casal&&!p.texto&&!p.foto_url)return;
+    let nomes=p.casal;
+    if(!nomes){const pr=meus.map(x=>String(x.nome).trim().split(/\s+/));const ult=pr.map(a=>a[a.length-1]);const mesmo=pr.length>1&&ult.every(u=>u===ult[0]);
+      nomes=pr.length>1?pr.map(a=>a[0]).join(" & ")+(mesmo?" "+ult[0]:""):(meus[0]?meus[0].nome:"")}
+    const foto=p.foto_url||(meus.length===1&&meus[0].foto_url)||"";
+    const w0=String(p.whatsapp||(meus.find(x=>String(x.whatsapp||"").replace(/\D/g,"").length>=10)||{}).whatsapp||"").replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,"");
+    const primeiro=String(nomes).replace(/^(Pr\.|Pra\.|Pastor|Pastora|Miss\.|Missionária|Missionário)\s+/i,"").split(/\s|&/)[0];
+    const fotoH=foto?`<div class="lcf"><img src="${esc(foto)}" alt="${esc(nomes)}" loading="lazy"></div>`:`<div class="lcf sem"><div class="lcini">${(meus.length?meus:[{nome:nomes}]).slice(0,2).map(x=>`<span>${esc(ini(x.nome))}</span>`).join("")}</div></div>`;
+    $("#mvLidSec").hidden=false;
+    $("#mvLid").innerHTML=`<article class="lcasal">${fotoH}<div class="lcb"><span class="lck">${meus.length>1||/&| e /.test(nomes)?"Líderes":"Liderança"} · ${esc(m[0])}</span><h3>${esc(nomes)}</h3>${p.texto?`<p>${esc(p.texto).replace(/\n+/g,"</p><p>")}</p>`:""}${w0.length>=10?`<a class="lcwa" href="https://wa.me/55${w0}?text=${encodeURIComponent("Olá, "+primeiro+"! Vi o "+m[0]+" no app da Fonte Itaparica e queria saber mais.")}" target="_blank" rel="noopener">${WA}Falar com ${meus.length>1||/&| e /.test(nomes)?"os líderes":"a liderança"}</a>`:""}</div></article>`;
+  });
   mostra("minView");
   $("#mvEventos").innerHTML=ESQ(2);
   try{const l=await rest(`eventos?select=${CAMPOS_PUB}&ativo=eq.true&ministerio=eq.${encodeURIComponent(m[0])}${FILTRO_DATA()}&order=data.asc.nullslast,criado_em.desc`);
