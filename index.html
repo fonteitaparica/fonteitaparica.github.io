@@ -630,7 +630,7 @@ body{background:var(--fundo)}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-7";window.FI_VER=V;
+(function(){var V="2026-12-22-8";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -719,6 +719,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <h2 class="tit">Inscrições abertas</h2>
     <p class="lead">Escolha o evento e garanta a sua vaga.</p>
     <div id="hubLista"></div>
+    <a class="ghost" href="?meu-ingresso" style="margin-top:16px;min-height:48px;font-size:16px">Já fiz minha inscrição · ver meu ingresso</a>
   </div></div>
 </section>
 
@@ -731,6 +732,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <p class="desc" id="evDesc" hidden></p>
       <div class="preco"><b id="evPreco"></b><span>Pix ou<br>cartão de crédito</span></div>
     </div>
+    <a class="ghost" id="evRec" href="#" style="margin:14px 0 4px;min-height:48px;font-size:16px">Já fiz minha inscrição · ver meu ingresso</a>
     <span class="vagas" id="evVagas" hidden></span>
     <div class="aviso" id="esgotado" hidden>As vagas desta inscrição esgotaram.</div>
     <div id="fCard">
@@ -773,6 +775,22 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <div style="display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px"><div class="giro" aria-hidden="true" style="width:16px;height:16px;border-width:2px"></div>Conferindo…</div>
       <div class="acoes"><button class="send" id="vDeNovo" type="button">Pagar agora</button><a class="ghost" href="./">Voltar ao início</a></div>
     </div>
+  </div></div>
+</section>
+
+<section id="recView" class="pg" hidden>
+  <header class="pgh"><a href="./" aria-label="Início" id="recVoltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Meu ingresso</h1></header>
+  <div class="folha"><div class="dentro">
+    <h2 class="tit">Recuperar meu ingresso</h2>
+    <p class="lead">Digite o WhatsApp e o e-mail usados na inscrição.</p>
+    <form id="recF" novalidate style="display:grid;gap:16px">
+      <div class="field"><label for="recTel">WhatsApp <small>(com DDD)</small></label><input class="in" id="recTel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(27) 99999-9999"></div>
+      <div class="field"><label for="recEmail">E-mail</label><input class="in" id="recEmail" type="email" inputmode="email" autocomplete="email" placeholder="Insira seu e-mail"></div>
+      <div class="msgerr" id="recErr" hidden></div>
+      <button class="send" id="recBtn" type="submit">Buscar meu ingresso</button>
+    </form>
+    <div id="recLista" style="display:grid;gap:10px;margin-top:18px"></div>
+    <p class="dica" style="margin-top:14px">Só aparecem inscrições já pagas. Se não encontrar, fale com a organização do evento.</p>
   </div></div>
 </section>
 
@@ -1096,7 +1114,7 @@ const fechou=e=>passou(e)||!!(e.inscricoes_ate&&e.inscricoes_ate<hojeISO());
 const dm=iso=>iso?iso.slice(8,10)+"/"+iso.slice(5,7):"";
 const FILTRO_DATA=()=>`&and=(or(data.is.null,data.gte.${hojeISO()}),or(inscricoes_ate.is.null,inscricoes_ate.gte.${hojeISO()}))`;
 let ev=null;
-const VIEWS=["pixView","erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
+const VIEWS=["recView","pixView","erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
 const T0=Date.now();
 function mostra(id){
   VIEWS.forEach(x=>{$("#"+x).hidden=x!==id});
@@ -1217,6 +1235,7 @@ function linhaPessoa(nome="",idade=""){
   return d;
 }
 function configForm(){
+  $("#evRec").href=`?inscricao=${SLUG}&meu-ingresso`;
   const rg=regrasTxt();
   $("#fRegras").innerHTML=rg.length?`<div class="regra"><span>ⓘ</span><span>${rg.map(esc).join("<br>")}</span></div>`:"";
   $("#fIdade").hidden=!precisaIdade();
@@ -1775,6 +1794,23 @@ $("#iosDica").addEventListener("click",e=>{if(e.target.id==="iosDica")$("#iosDic
 const INGRESSO=(P.get("ingresso")||"").toLowerCase(),PORTARIA=(P.get("portaria")||"").toLowerCase().replace(/[^a-z0-9-]/g,"");
 const UUIDRE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const linkIngresso=id=>SITE+"?ingresso="+id;
+function recupera(){
+  mostra("recView");document.title="Meu ingresso · Fonte Itaparica";
+  if(SLUG)$("#recVoltar").href="?inscricao="+SLUG;
+  const t=$("#recTel");t.addEventListener("input",()=>{t.value=mascTel(t.value)});
+  $("#recF").onsubmit=async e=>{
+    e.preventDefault();const er=$("#recErr");er.hidden=true;$("#recLista").innerHTML="";
+    const tel=t.value.replace(/\D/g,"").replace(/^55(?=\d{10,11}$)/,""),em=$("#recEmail").value.trim();
+    if(tel.length<10){er.textContent="Digite o WhatsApp com DDD.";er.hidden=false;return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){er.textContent="Digite o e-mail usado na inscrição.";er.hidden=false;return}
+    const b=$("#recBtn");b.disabled=true;b.textContent="Buscando…";
+    let l=[];try{l=await rpc("recuperar_ingresso",{p_tel:tel,p_email:em,p_slug:SLUG||null})}catch(x){er.textContent="Sem conexão agora. Tente de novo.";er.hidden=false}
+    b.disabled=false;b.textContent="Buscar meu ingresso";
+    if(!l.length){if(er.hidden){er.textContent="Não encontramos inscrição paga com esses dados. Confira o WhatsApp e o e-mail.";er.hidden=false}return}
+    $("#recLista").innerHTML=l.map(i=>`<a class="opc" href="?ingresso=${esc(i.id)}"><span class="tx"><b>${esc(i.evento_nome)}</b><small>${esc(i.nome)}${i.data?" · "+dm(i.data):""}</small></span><i aria-hidden="true">›</i></a>`).join("");
+    if(l.length===1)location.href="?ingresso="+l[0].id;
+  };
+}
 async function rpc(nome,corpo){const r=await fetch(API+"/rest/v1/rpc/"+nome,{method:"POST",headers:H,body:JSON.stringify(corpo)});if(!r.ok)throw new Error(r.status);return r.json()}
 let _qrLib=null;
 function carregaQR(){if(window.qrcode)return Promise.resolve();if(_qrLib)return _qrLib;_qrLib=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});return _qrLib}
@@ -1917,6 +1953,7 @@ $("#sair").addEventListener("click",async()=>{try{const sb=await sbBase();await 
   const erroRede=()=>falha("Sem conexão","Confira a internet e tente de novo.");
   if(P.has("novasenha")||/type=recovery/.test(location.hash)){novaSenha();return}
   if(INGRESSO){ingresso();return}
+  if(P.has("meu-ingresso")){recupera();return}
   if(PORTARIA){portaria();return}
   if(LIDER){mostra("liderView");return}
   if(AGENDA&&ADMIN){agendaAdmin().catch(erroRede);return}
