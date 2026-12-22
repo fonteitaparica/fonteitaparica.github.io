@@ -882,10 +882,28 @@ body{background:var(--fundo)}
 .lcwas .lcwa{margin-top:0;justify-content:flex-start;gap:10px;padding:12px 14px;text-align:left}
 .lcwa span{display:grid;line-height:1.2;min-width:0}.lcwa span small{font:600 11.5px var(--f);opacity:.85}
 .lcwa span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* contatos do casal: um embaixo do outro, nunca saem do card */
+.lcwas,.lcwas.dois{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:10px}
+.lcwas .lcwa{min-width:0;width:100%;justify-content:flex-start;padding:13px 16px}
+.lcwa span{min-width:0;flex:1}
+/* proteções gerais contra conteúdo vazando */
+img,video,svg{max-width:100%}
+.dentro,.folha,.lcb,.gbit,.agi .tx,.ltx,.mlp .ltx{min-width:0;overflow-wrap:anywhere}
+
+/* lista de informações da igreja: linhas limpas dentro de um card só */
+.info .inf{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:16px 0!important;margin:0!important}
+.info .inf:first-child{border-top:0!important}
+.info .inf>div{min-width:0}
+/* card da liderança: texto alinhado à esquerda, leitura confortável */
+.lcf.sem+.lcb{text-align:left}
+.lcf.sem+.lcb .lck,.lcf.sem+.lcb h3{display:block;text-align:center}
+.lcb p{text-align:left}
+#erroView .acoes button[hidden]{display:none}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-21";window.FI_VER=V;
+(function(){var V="2026-12-22-22";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -1493,7 +1511,7 @@ function mostra(id){
   const c=$("#carregando");
   if(c&&!c.classList.contains("sai"))setTimeout(()=>{c.classList.add("sai");setTimeout(()=>c.remove(),500)},Math.max(0,650-(Date.now()-T0)));
 }
-function falha(t,x){$("#erroTit").textContent=t;$("#erroTxt").textContent=x||"";mostra("erroView")}
+function falha(t,x){$("#erroTit").textContent=t;$("#erroTxt").textContent=x||"";const tn=$("#erroView .acoes button");if(tn)tn.hidden=!/conex|internet/i.test(t+" "+(x||""));mostra("erroView")}
 let toastT;function aviso(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),2200)}
 const espera=ms=>new Promise(r=>setTimeout(r,ms));
 async function busca(url,opt,tentativas){let erro;for(let t=0;t<tentativas;t++){if(t)await espera([0,900,2500,5000][t]||5000);
