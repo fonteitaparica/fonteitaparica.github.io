@@ -929,10 +929,26 @@ img,video,svg{max-width:100%}
 .svf{display:inline-block;padding:6px 14px;border-radius:999px;background:#EAF4FB;color:#0B5C99;font:800 13px var(--f);letter-spacing:.06em;text-transform:uppercase}
 .svres{margin:16px 0}.svbts{display:grid;gap:10px}.svbts [hidden]{display:none}
 .svok{text-align:center;color:#147A3D;font-weight:700;background:#E7F6EC;padding:12px;border-radius:14px}.svno{text-align:center;color:#9A5B00;font-weight:700;background:#FFF4E5;padding:12px;border-radius:14px}
+/* ===== mural, oração, ofertas, privacidade ===== */
+#muralLista{display:grid;gap:8px;margin-bottom:6px}
+.aviso{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--azul,#0E9BD3);text-decoration:none;color:var(--navy);text-align:left}
+.aviso b{font:700 15.5px/1.3 var(--fm)}.aviso span{grid-column:1;color:#4B5563;font-size:14px;line-height:1.4}.aviso i{grid-row:1/3;grid-column:2;font-style:normal;font-size:22px;color:#9CA3AF}
+.orchk{display:flex;align-items:center;gap:10px;font:600 15px var(--f);color:var(--navy);padding:4px 0}.orchk input{width:22px;height:22px;accent-color:var(--azul,#0E9BD3)}
+#orForm{display:grid;gap:14px}#orForm[hidden]{display:none}#orForm .tit,#orForm .lead,.privtx .tit,.privtx .lead{text-align:left!important;margin-left:0!important;max-width:none!important}
+#mural{margin-bottom:10px}
+.orcard{padding:14px 16px;margin-bottom:10px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.orh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.orh b{font:700 15.5px var(--fm);color:var(--navy)}.orh small{color:#6B7280;font-size:12.5px;flex:none}
+.orcard p{margin:8px 0 12px;color:#374151;line-height:1.55;white-space:pre-wrap}
+.ofcard{display:grid;gap:10px;padding:20px;border:1px solid var(--line);border-radius:20px;background:#fff;text-align:center}
+.ofqr{width:220px;max-width:100%;margin:0 auto;aspect-ratio:1}.ofqr svg{width:100%;height:100%}
+.ofchave{display:grid;gap:2px;padding:12px;border-radius:14px;background:#F6F8FB}.ofchave small{color:#6B7280;font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}.ofchave b{font:700 16px var(--fm);color:var(--navy);word-break:break-all}.ofchave span{color:#6B7280;font-size:13.5px}
+.ofadm{display:grid;gap:12px;margin-top:22px}.ofadm[hidden]{display:none}
+.privtx h3{margin:20px 0 6px;font:700 16px var(--fm);color:var(--navy)}.privtx p{margin:0 0 8px;color:#374151;line-height:1.6}
+.privlink{display:block;margin-bottom:6px;color:inherit;text-decoration:underline}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-23";window.FI_VER=V;
+(function(){var V="2026-12-22-24";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -951,6 +967,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <div class="saud"><span id="saud">Bem-vindo</span><h1>Seja bem-vindo à nossa casa</h1></div>
     <p class="rot" id="rotPx" hidden>Próximo culto</p>
     <a class="proximo" id="proximo" href="?agenda" hidden><span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="tx"><small>PRÓXIMO CULTO</small><b id="pxTit"></b><em id="pxQuando"></em></span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <div id="mural" hidden><p class="rot">Avisos</p><div id="muralLista"></div></div>
     <p class="rot">Acesso rápido</p>
     <nav class="grade g3" aria-label="Menu">
       <a class="ico" href="?igreja"><span class="cir"><svg viewBox="0 0 24 24"><path d="M12 2.5v5M9.5 5h5M5 21V11.5L12 7l7 4.5V21M3 21h18M10 21v-4.5a2 2 0 0 1 4 0V21"/></svg></span><span>Igreja</span></a>
@@ -959,10 +976,13 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <a class="ico" href="?agenda"><span class="cir"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="1.6"/></svg></span><span>Agenda</span></a>
       <a class="ico" href="?aovivo"><span class="cir"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span>Ao vivo</span></a>
       <a class="ico" href="?integracao"><span class="cir"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></svg></span><span>Integração</span></a>
+      <a class="ico" href="?oracao"><span class="cir"><svg viewBox="0 0 24 24"><path d="M12 3c-1 2-1 4 0 6M8 21l1.5-6L7 12.5 9 8h6l2 4.5-2.5 2.5L16 21"/></svg></span><span>Oração</span></a>
+      <a class="ico" href="?ofertas"><span class="cir"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 9a3.8 3.8 0 0 1 7 2.5C19 16.6 12 21 12 21z"/><path d="M12 3v3M9.5 4.5h5"/></svg></span><span>Ofertas</span></a>
+      <a class="ico" href="?escalas"><span class="cir"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6"/></svg></span><span>Servos</span></a>
     </nav>
     
     <button class="instalar" id="instalar" type="button" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar o app</button>
-    <footer class="shift"><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
+    <footer class="shift"><a href="?privacidade" class="privlink">Privacidade e uso dos seus dados</a><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
   </div>
 </section>
 
@@ -981,7 +1001,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <div class="inf"><span class="bol"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Endereço</b><span>Av. Est. José Júlio de Souza, 3650<br>Praia de Itaparica · Vila Velha - ES</span><a class="contorno" href="https://www.google.com/maps/search/?api=1&amp;query=AD+Fonte+de+Vida+Itaparica+Av.+Estudante+Jos%C3%A9+J%C3%BAlio+de+Souza+3650+Vila+Velha" target="_blank" rel="noopener">Abrir mapa</a></div></div>
       <div class="inf"><span class="bol"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2h.01"/></svg></span><div><b>Instagram</b><span>@adfontedevidaitaparica</span><a class="contorno" href="https://instagram.com/adfontedevidaitaparica" target="_blank" rel="noopener">Seguir</a></div></div>
     </div>
-    <footer class="shift"><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
+    <footer class="shift"><a href="?privacidade" class="privlink">Privacidade e uso dos seus dados</a><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
   </div></div>
 </section>
 
@@ -1206,6 +1226,77 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
 <div id="sairBox" class="sairbox" hidden role="dialog" aria-modal="true" aria-labelledby="sairTit"><div class="sairfolha"><span class="sairlogo" aria-hidden="true"></span><h2 id="sairTit">Sair do app?</h2><p id="sairTxt">Você pode voltar quando quiser pelo ícone da Fonte.</p><button type="button" class="send" id="sairFica">Continuar no app</button><button type="button" class="sairsim" id="sairSim">Sair</button></div></div>
 <div id="rmBox" class="sairbox" hidden role="dialog" aria-modal="true" aria-labelledby="rmTit"><div class="sairfolha rmfolha"><h2 id="rmTit">Remarcar conversa</h2><p id="rmQuem"></p><span class="gblab">Novo dia</span><div class="rmdias" id="rmDias"></div><span class="gblab">Horário</span><div class="rmhoras" id="rmHoras"><p class="dica">Escolha o dia primeiro.</p></div><p class="err" id="rmErr" hidden></p><button type="button" class="send" id="rmOk" disabled>Remarcar</button><button type="button" class="sairsim" id="rmFecha" style="color:var(--navy)">Voltar</button></div></div>
 <div class="recorte" id="recorte" hidden role="dialog" aria-modal="true" aria-label="Ajustar a foto"><div class="rctop"><button type="button" id="rcCancela">Cancelar</button><b>Ajustar a foto</b><span style="width:70px"></span></div><div class="rcarea"><div class="rcjan" id="rcJan"><img id="rcImg" alt=""></div></div><div class="rcbase"><p>Arraste para posicionar. Use dois dedos ou a barra para aproximar.</p><input type="range" id="rcZoom" min="1" max="4" step="0.01" value="1" aria-label="Aproximar"><button type="button" class="send" id="rcOk">Usar esta foto</button></div></div>
+<!-- ORAÇÃO -->
+<section id="oracaoView" class="pg" hidden>
+  <header class="pgh"><a href="./" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Pedido de oração</h1></header>
+  <div class="folha"><div class="dentro">
+    <form id="orForm" novalidate>
+      <h2 class="tit">Como podemos orar por você?</h2>
+      <p class="lead">Seu pedido chega só aos pastores, em sigilo.</p>
+      <div class="field"><label for="orPedido">Seu pedido</label><textarea class="in" id="orPedido" rows="5" maxlength="1500" placeholder="Escreva aqui com as suas palavras."></textarea></div>
+      <div class="field"><label for="orNome">Seu nome <small>(opcional)</small></label><input class="in" id="orNome" autocapitalize="words" placeholder="Pode deixar em branco"></div>
+      <label class="orchk"><input type="checkbox" id="orContato"> Quero que um pastor fale comigo</label>
+      <div class="field" id="orWaBox" hidden><label for="orWa">Seu WhatsApp</label><input class="in" id="orWa" type="tel" inputmode="numeric" placeholder="(27) 99999-9999"></div>
+      <p class="err" id="orErr" hidden></p>
+      <button class="send" type="submit" id="orEnviar">Enviar pedido</button>
+      <p class="dica" style="text-align:center">Ao enviar, você concorda com a nossa <a href="?privacidade">política de privacidade</a>.</p>
+    </form>
+    <div id="orOk" hidden class="estado"><div class="selo"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Pedido recebido</h2><p>Os pastores vão orar por você. “Lancem sobre Ele toda a sua ansiedade, porque Ele tem cuidado de vocês.” (1 Pedro 5:7)</p><div class="acoes"><a class="send" href="./">Voltar ao início</a></div></div>
+  </div></div>
+</section>
+<section id="oracoesView" class="pg" hidden>
+  <header class="pgh"><a href="?lider" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Pedidos de oração</h1></header>
+  <div class="folha"><div class="dentro">
+    <div class="filtros gbseg" id="orFil"><button type="button" class="fchip" data-of="0" aria-pressed="true">Para orar</button><button type="button" class="fchip" data-of="1" aria-pressed="false">Já orados</button></div>
+    <div id="orLista" style="margin-top:14px"></div>
+  </div></div>
+</section>
+<section id="ofertasView" class="pg" hidden>
+  <header class="pgh"><a href="./" id="ofVolta" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Dízimos e ofertas</h1></header>
+  <div class="folha"><div class="dentro">
+    <h2 class="tit">Contribua com a obra</h2>
+    <p class="lead">“Cada um dê conforme determinou em seu coração, não com pesar ou por obrigação, pois Deus ama quem dá com alegria.” (2 Coríntios 9:7)</p>
+    <div id="ofBox"></div>
+    <form id="ofAdm" hidden novalidate class="ofadm">
+      <h2 class="lgr">Dados do Pix da igreja</h2>
+      <div class="field"><label for="ofChave">Chave Pix</label><input class="in" id="ofChave" placeholder="CNPJ, e-mail, telefone ou chave aleatória"></div>
+      <div class="field"><label for="ofNome">Nome do recebedor</label><input class="in" id="ofNome" maxlength="25" placeholder="Como aparece no banco"></div>
+      <div class="field"><label for="ofCidade">Cidade</label><input class="in" id="ofCidade" maxlength="15" value="VILA VELHA"></div>
+      <p class="err" id="ofErr" hidden></p>
+      <button class="send" type="submit">Salvar dados do Pix</button>
+    </form>
+  </div></div>
+</section>
+<section id="avisosView" class="pg" hidden>
+  <header class="pgh"><a href="?lider" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Mural de avisos</h1></header>
+  <div class="folha"><div class="dentro">
+    <p class="lead">Os avisos aparecem na tela inicial do app para todos.</p>
+    <form id="avForm" novalidate class="esf" style="padding:16px">
+      <div class="field"><label for="avTit">Título</label><input class="in" id="avTit" maxlength="70" placeholder="Ex.: Culto de Ano Novo"></div>
+      <div class="field"><label for="avTxt">Texto <small>(opcional)</small></label><textarea class="in" id="avTxt" rows="3" maxlength="300" placeholder="Ex.: Dia 31, às 22h. Traga a família!"></textarea></div>
+      <div class="field"><label for="avLink">Link <small>(opcional)</small></label><input class="in" id="avLink" placeholder="Ex.: ?inscricao=family-night"></div>
+      <div class="field"><label for="avAte">Mostrar até <small>(opcional)</small></label><input class="in" id="avAte" type="date"></div>
+      <p class="err" id="avErr" hidden></p>
+      <button class="send" type="submit" id="avSalvar">Publicar aviso</button>
+    </form>
+    <h2 class="lgr" style="margin-top:20px">Publicados</h2>
+    <div id="avLista"></div>
+  </div></div>
+</section>
+<section id="privView" class="pg" hidden>
+  <header class="pgh"><a href="./" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Privacidade</h1></header>
+  <div class="folha"><div class="dentro privtx">
+    <h2 class="tit">Como cuidamos dos seus dados</h2>
+    <p class="lead">Política de privacidade do app da AD Fonte de Vida Itaparica, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+    <h3>Quais dados pedimos</h3><p>Nome, WhatsApp, e-mail, data de nascimento, bairro e, nas inscrições pagas, CPF. Pedimos só o necessário para cada serviço.</p>
+    <h3>Para que usamos</h3><p>Para acolher quem visita a igreja, confirmar inscrições e pagamentos, marcar conversas com os pastores, organizar escalas de servos e responder pedidos de oração. Não vendemos nem compartilhamos seus dados para propaganda.</p>
+    <h3>Quem vê</h3><p>Só a liderança responsável por cada área, com login e senha próprios. Cada pessoa vê apenas o que precisa para cuidar de você. Pedidos de oração são vistos só pelos pastores.</p>
+    <h3>Pagamentos</h3><p>Os pagamentos são processados pela Safe2Pay. O app não guarda número de cartão.</p>
+    <h3>Seus direitos</h3><p>Você pode pedir a qualquer momento para ver, corrigir ou apagar os seus dados. Fale com a secretaria da igreja ou pelo WhatsApp da Integração.</p>
+    <h3>Responsável</h3><p>AD Fonte de Vida Itaparica · Av. Est. José Júlio de Souza, 3650, Praia de Itaparica, Vila Velha - ES.</p>
+    <p class="dica">Atualizada em dezembro de 2026.</p>
+  </div></div>
+</section>
 <!-- ESCALA DE SERVOS -->
 <section id="escView" class="pg" hidden>
   <header class="pgh"><a href="./" id="escVolta" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1 id="escTit">Escala de servos</h1></header>
@@ -1270,15 +1361,15 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <h2 class="lgr">Visitantes</h2><div class="lbox">
       <a class="lit" data-perm="painel" href="https://fontedevida-integracao.netlify.app/painel.html"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></svg></span><span class="ltx"><b>Painel da Integração</b><small>Ver quem chegou e mandar as boas-vindas</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="mesinha" href="https://fontedevida-integracao.netlify.app/?mesinha"><span class="lico"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10 18h4"/></svg></span><span class="ltx"><b>Mesinha de cadastro</b><small>Abrir no celular ou tablet da recepção</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="mesinha" href="https://fontedevida-integracao.netlify.app/?mesinha&amp;jesus"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 8.5h12"/></svg></span><span class="ltx"><b>Mesinha · aceitou Jesus</b><small>Cadastro de quem se converteu no culto</small></span><i aria-hidden="true">›</i></a></div>
       <h2 class="lgr">Eventos e cultos</h2><div class="lbox">
-      <a class="lit" data-perm="inscricoes" href="?inscricoes&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h8M8 17h5"/></svg></span><span class="ltx"><b>Inscrições</b><small>Criar eventos, ver pagamentos e a lista</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="agenda" href="?agenda&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="1.6"/></svg></span><span class="ltx"><b>Agenda da semana</b><small>Cultos, encontros e o post de cada evento</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="aovivo" href="?aovivo&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span class="ltx"><b>Ao vivo</b><small>Colocar o link da transmissão</small></span><i aria-hidden="true">›</i></a></div>
+      <a class="lit" data-perm="inscricoes" href="?inscricoes&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h8M8 17h5"/></svg></span><span class="ltx"><b>Inscrições</b><small>Criar eventos, ver pagamentos e a lista</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="agenda" href="?agenda&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="1.6"/></svg></span><span class="ltx"><b>Agenda da semana</b><small>Cultos, encontros e o post de cada evento</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="inscricoes" href="?avisos&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="ltx"><b>Mural de avisos</b><small>Recados na tela inicial do app</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="inscricoes" href="?ofertas&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 9a3.8 3.8 0 0 1 7 2.5C19 16.6 12 21 12 21z"/></svg></span><span class="ltx"><b>Dízimos e ofertas</b><small>Chave Pix da igreja no app</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="aovivo" href="?aovivo&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span class="ltx"><b>Ao vivo</b><small>Colocar o link da transmissão</small></span><i aria-hidden="true">›</i></a></div>
       <h2 class="lgr">Liderança</h2><div class="lbox">
       <a class="lit" data-perm="ministerios" href="?lideres"><span class="lico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6.1 4.4 1.7 5 4.8"/></svg></span><span class="ltx"><b>Líderes dos ministérios</b><small>Foto do casal, texto e quem entra no painel</small></span><i aria-hidden="true">›</i></a>
       <a class="lit" data-perm="escala" href="?escalas&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6"/></svg></span><span class="ltx"><b>Escala de servos</b><small>Quem serve em cada culto, com confirmação</small></span><i aria-hidden="true">›</i></a></div>
       <h2 class="lgr">Pastoral</h2><div class="lbox">
-      <a class="lit" data-perm="gabinete" href="?gabinete"><span class="lico"><svg viewBox="0 0 24 24"><path d="M4 5.5h11a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3.5-3H12"/></svg></span><span class="ltx"><b>Gabinete pastoral</b><small>Conversas marcadas com os pastores</small></span><i aria-hidden="true">›</i></a></div>
+      <a class="lit" data-perm="gabinete" href="?oracoes&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 3c-1 2-1 4 0 6M8 21l1.5-6L7 12.5 9 8h6l2 4.5-2.5 2.5L16 21"/></svg></span><span class="ltx"><b>Pedidos de oração</b><small>Pedidos que chegam pelo app, em sigilo</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="gabinete" href="?gabinete"><span class="lico"><svg viewBox="0 0 24 24"><path d="M4 5.5h11a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3.5-3H12"/></svg></span><span class="ltx"><b>Gabinete pastoral</b><small>Conversas marcadas com os pastores</small></span><i aria-hidden="true">›</i></a></div>
     </nav>
     <button class="sair" id="sair" type="button">Sair da conta</button>
-    <footer class="shift"><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
+    <footer class="shift"><a href="?privacidade" class="privlink">Privacidade e uso dos seus dados</a><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
   </div>
 </section>
 
@@ -1328,7 +1419,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
         <p class="msgerr" id="cpErr" hidden style="margin:0"></p>
       </div>
     </div>
-    <footer class="shift"><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
+    <footer class="shift"><a href="?privacidade" class="privlink">Privacidade e uso dos seus dados</a><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
   </div></div>
 </section>
 
@@ -1561,7 +1652,7 @@ const fechou=e=>passou(e)||!!(e.inscricoes_ate&&e.inscricoes_ate<hojeISO());
 const dm=iso=>iso?iso.slice(8,10)+"/"+iso.slice(5,7):"";
 const FILTRO_DATA=()=>`&and=(or(data.is.null,data.gte.${hojeISO()}),or(inscricoes_ate.is.null,inscricoes_ate.gte.${hojeISO()}))`;
 let ev=null;
-const VIEWS=["escView","servirView","mlView","conversaView","gabineteView","recView","pixView","erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
+const VIEWS=["oracaoView","oracoesView","ofertasView","avisosView","privView","escView","servirView","mlView","conversaView","gabineteView","recView","pixView","erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
 const T0=Date.now();
 function mostra(id){
   VIEWS.forEach(x=>{$("#"+x).hidden=x!==id});
@@ -1587,7 +1678,7 @@ const cartao=e=>{const q=quandoDe(e);return `<a class="evc" href="?inscricao=${e
 async function home(){
   mostra("homeView");
   const hr=new Date().getHours();$("#saud").textContent=hr<5?"Boa noite":hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite";
-  proximoCulto();
+  proximoCulto();mural();
   try{const l=await rest("eventos?select=slug&ativo=eq.true&ministerio=neq.Teste"+FILTRO_DATA());if(l.length){$("#qtdEventos").textContent=l.length;$("#qtdEventos").hidden=false}}catch(e){}
 }
 
@@ -1990,6 +2081,51 @@ async function liderInicio(){
   mostra("liderView");
 }
 
+/* ---------- mural de avisos (tela inicial) ---------- */
+async function mural(){try{const l=await rest("avisos?select=id,titulo,texto,link&order=criado_em.desc&limit=4");if(!l||!l.length)return;
+  $("#muralLista").innerHTML=l.map(a=>{const tag=a.link?"a":"div",h=a.link?` href="${esc(a.link)}"`:"";return `<${tag} class="aviso"${h}><b>${esc(a.titulo)}</b>${a.texto?`<span>${esc(a.texto)}</span>`:""}${a.link?`<i aria-hidden="true">›</i>`:""}</${tag}>`}).join("");$("#mural").hidden=false}catch(e){}}
+let avSB=null;
+async function avisosAdmin(){const sb=await conecta();if(!sb)return;avSB=sb;const eu=await meuPerfil(sb);if(eu&&!eu.geral){falha("Sem acesso","O mural é editado pela coordenação geral.");return}mostra("avisosView");avLista()}
+async function avLista(){const{data}=await avSB.from("avisos").select("*").order("criado_em",{ascending:false}).limit(30);const hj=hojeISO();
+  $("#avLista").innerHTML=(data||[]).length?data.map(a=>{const vis=a.ativo&&(!a.ate||a.ate>=hj);return `<div class="escard" data-av="${a.id}"><div class="estx"><b>${esc(a.titulo)}</b>${a.texto?`<small>${esc(a.texto)}</small>`:""}<span class="esst"><em class="${vis?"ok":"falta"}">${vis?"No ar":"Fora do ar"}</em>${a.ate?`<em>até ${esc(dm(a.ate))}</em>`:""}</span></div><span class="mlpb"><button type="button" class="mini" data-avt="${a.ativo?0:1}">${a.ativo?"Tirar do ar":"Pôr no ar"}</button><button type="button" class="mini rm" data-avx="1">Apagar</button></span></div>`}).join(""):`<div class="vazio">Nenhum aviso ainda.</div>`}
+$("#avForm").addEventListener("submit",async e=>{e.preventDefault();const er=m=>{$("#avErr").textContent=m;$("#avErr").hidden=false};$("#avErr").hidden=true;const t=$("#avTit").value.trim();if(!t)return er("Escreva o título.");
+  const b=$("#avSalvar");b.disabled=true;const{error}=await avSB.from("avisos").insert({titulo:t,texto:$("#avTxt").value.trim()||null,link:$("#avLink").value.trim()||null,ate:$("#avAte").value||null,criado_por:(meuPerfil.c||{}).email||null});b.disabled=false;
+  if(error)return er("Não foi possível publicar agora.");["#avTit","#avTxt","#avLink","#avAte"].forEach(x=>$(x).value="");aviso("Aviso publicado ✓");avLista()});
+$("#avLista").addEventListener("click",async e=>{const c=e.target.closest("[data-av]");if(!c)return;const id=c.dataset.av;
+  if(e.target.closest("[data-avx]")){if(!confirm("Apagar este aviso?"))return;await avSB.from("avisos").delete().eq("id",id);avLista();return}
+  const t=e.target.closest("[data-avt]");if(t){await avSB.from("avisos").update({ativo:t.dataset.avt==="1"}).eq("id",id);avLista()}});
+/* ---------- pedido de oração ---------- */
+function oracao(){mostra("oracaoView")}
+$("#orContato").addEventListener("change",()=>$("#orWaBox").hidden=!$("#orContato").checked);
+$("#orForm").addEventListener("submit",async e=>{e.preventDefault();const er=m=>{$("#orErr").textContent=m;$("#orErr").hidden=false};$("#orErr").hidden=true;
+  const ped=$("#orPedido").value.trim();if(ped.length<5)return er("Escreva o seu pedido.");const b=$("#orEnviar");b.disabled=true;b.textContent="Enviando…";
+  let d=null;try{d=await rpc("pedir_oracao",{p_nome:$("#orNome").value,p_whats:$("#orWa").value,p_pedido:ped,p_contato:$("#orContato").checked})}catch(x){}
+  b.disabled=false;b.textContent="Enviar pedido";if(!d||d.erro)return er((d&&d.erro)||"Sem conexão agora. Tente de novo.");$("#orForm").hidden=true;$("#orOk").hidden=false;window.scrollTo(0,0)});
+let orSB=null,orFil="0",orTodos=[];
+async function oracoesAdmin(){const sb=await conecta();if(!sb)return;orSB=sb;const eu=await meuPerfil(sb);if(eu&&!(eu.geral||eu.gabinete)){falha("Sem acesso","Os pedidos de oração são vistos só pelos pastores.");return}mostra("oracoesView");orCarrega()}
+async function orCarrega(){$("#orLista").innerHTML=ESQ(2);const{data,error}=await orSB.from("pedidos_oracao").select("*").order("criado_em",{ascending:false}).limit(300);if(error){$("#orLista").innerHTML='<div class="vazio">Sem conexão agora.</div>';return}orTodos=data||[];orPinta()}
+function orPinta(){const l=orTodos.filter(p=>orFil==="1"?!!p.orado_em:!p.orado_em);
+  $("#orLista").innerHTML=l.length?l.map(p=>`<article class="orcard" data-or="${p.id}"><div class="orh"><b>${esc(p.nome||"Anônimo")}</b><small>${new Date(p.criado_em).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})} às ${new Date(p.criado_em).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</small></div><p>${esc(p.pedido)}</p><div class="gbac">${p.quer_contato&&p.whatsapp?`<a class="wa" href="https://wa.me/55${esc(String(p.whatsapp).replace(/^55(?=\d{10,11}$)/,""))}?text=${encodeURIComponent("Olá"+(p.nome?", "+p.nome.split(" ")[0]:"")+"! Aqui é do gabinete pastoral da AD Fonte de Vida Itaparica. Recebemos o seu pedido de oração e estamos orando por você.")}" target="_blank" rel="noopener">${WA}Falar</a>`:""}${p.orado_em?`<span class="gbtag st-atendido">Orado${p.orado_por?" por "+esc(p.orado_por):""}</span><button type="button" data-or-des="1">Desfazer</button>`:`<button type="button" class="ok" data-or-ok="1">Orei por este pedido</button>`}</div></article>`).join(""):`<div class="vazio gbvz"><b>${orFil==="1"?"Nenhum pedido orado ainda":"Nenhum pedido novo"}</b>Os pedidos feitos pelo app aparecem aqui.</div>`}
+$("#orFil").addEventListener("click",e=>{const b=e.target.closest("[data-of]");if(!b)return;orFil=b.dataset.of;$("#orFil").querySelectorAll(".fchip").forEach(x=>x.setAttribute("aria-pressed",x===b));orPinta()});
+$("#orLista").addEventListener("click",async e=>{const c=e.target.closest("[data-or]");if(!c)return;const p=orTodos.find(x=>x.id===c.dataset.or);
+  const ok=e.target.closest("[data-or-ok]"),des=e.target.closest("[data-or-des]");if(!ok&&!des)return;
+  const quem=String((meuPerfil.c||{}).nome||"").split(" ")[0]||null;const mud=ok?{orado_em:new Date().toISOString(),orado_por:quem}:{orado_em:null,orado_por:null};
+  const{error}=await orSB.from("pedidos_oracao").update(mud).eq("id",p.id);if(error)return aviso("Não foi possível agora.");Object.assign(p,mud);orPinta();aviso(ok?"Marcado como orado":"Desfeito")});
+/* ---------- dízimos e ofertas (Pix da igreja) ---------- */
+function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,"0")}
+function pixEstatico(chave,nome,cidade){const f=(id,v)=>id+String(v.length).padStart(2,"0")+v;const sem=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
+  const mai=f("00","br.gov.bcb.pix")+f("01",chave);let p=f("00","01")+f("26",mai)+f("52","0000")+f("53","986")+f("58","BR")+f("59",sem(nome).slice(0,25))+f("60",sem(cidade).slice(0,15))+f("62",f("05","***"))+"6304";return p+crc16(p)}
+async function ofertas(){mostra("ofertasView");$("#ofBox").innerHTML=ESQ(1);let c={};
+  try{const l=await rest("fonte_config?select=chave,valor&chave=in.(pix_chave,pix_nome,pix_cidade)");(l||[]).forEach(x=>c[x.chave]=x.valor)}catch(e){}
+  if(ADMIN){const sb=await conecta();if(!sb)return;const eu=await meuPerfil(sb);if(eu&&eu.geral){$("#ofAdm").hidden=false;$("#ofVolta").setAttribute("href","?lider");$("#ofChave").value=c.pix_chave||"";$("#ofNome").value=c.pix_nome||"";$("#ofCidade").value=c.pix_cidade||"VILA VELHA";
+    $("#ofAdm").onsubmit=async e=>{e.preventDefault();const ch=$("#ofChave").value.trim(),nm=$("#ofNome").value.trim(),cd=$("#ofCidade").value.trim();if(!ch||!nm||!cd){$("#ofErr").textContent="Preencha a chave, o nome e a cidade.";$("#ofErr").hidden=false;return}
+      const{error}=await sb.from("fonte_config").upsert([{chave:"pix_chave",valor:ch},{chave:"pix_nome",valor:nm},{chave:"pix_cidade",valor:cd}]);if(error){$("#ofErr").textContent="Não foi possível salvar.";$("#ofErr").hidden=false;return}aviso("Pix salvo ✓");ofertas()}}}
+  if(!c.pix_chave){$("#ofBox").innerHTML=`<div class="vazio">Em breve você poderá contribuir por aqui.<br>Por enquanto, procure a secretaria da igreja.</div>`;return}
+  const emv=pixEstatico(c.pix_chave,c.pix_nome||"AD FONTE DE VIDA",c.pix_cidade||"VILA VELHA");
+  $("#ofBox").innerHTML=`<div class="ofcard"><div class="ofqr" id="ofQr"></div><p class="dica">Abra o app do seu banco, escolha Pix e aponte a câmera, ou copie a chave.</p><div class="ofchave"><small>Chave Pix</small><b>${esc(c.pix_chave)}</b><span>${esc(c.pix_nome||"")}</span></div><button class="send" type="button" id="ofCopia">Copiar chave Pix</button><button class="ghost" type="button" id="ofCopiaCod">Copiar Pix copia e cola</button></div>`;
+  try{$("#ofQr").innerHTML=await qrSvg(emv)}catch(e){}
+  const copia=async(t,m)=>{try{await navigator.clipboard.writeText(t);aviso(m)}catch(x){prompt("Copie:",t)}};
+  $("#ofCopia").onclick=()=>copia(c.pix_chave,"Chave copiada ✓");$("#ofCopiaCod").onclick=()=>copia(emv,"Código copiado ✓ Cole no app do banco.")}
 /* ---------- escala de servos ---------- */
 const ES_RAPIDO=["Recepção","Som","Mídia","Louvor","Kids","Estacionamento","Intercessão","Limpeza","Segurança","Santa Ceia"];
 let esSB=null,esTodas=[],esAtual=null,esFuncs=[];
@@ -2825,6 +2961,11 @@ document.addEventListener("click",e=>{const a=e.target.closest(".pgh>a:first-chi
   if(P.has("gabinete")){gabinete().catch(erroRede);return}
   if(P.has("lideres")){mlInicio().catch(erroRede);return}
   if(P.get("servir")){servir(P.get("servir"));return}
+  if(P.has("oracao")){oracao();return}
+  if(P.has("oracoes")){oracoesAdmin().catch(erroRede);return}
+  if(P.has("ofertas")){ofertas().catch(erroRede);return}
+  if(P.has("avisos")){avisosAdmin().catch(erroRede);return}
+  if(P.has("privacidade")){mostra("privView");return}
   if(P.has("escalas")){escalas().catch(erroRede);return}
   if(P.has("conversa")){conversa();return}
   if(AGENDA&&ADMIN){agendaAdmin().catch(erroRede);return}
