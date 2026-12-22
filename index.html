@@ -159,6 +159,23 @@ label small{font-weight:500;color:var(--muted)}
 .in:focus{border-color:var(--azul);box-shadow:0 0 0 4px var(--azul-soft)}
 .field.erro .in{border-color:var(--err)}
 .msgerr{font-size:14px;color:var(--err);font-weight:600}
+.fam{display:grid;gap:10px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--soft,#F6F8FB)}
+.fam .ft{font-weight:700;font-size:16px;margin:0}.fam .dica{margin:-4px 0 0}
+.famrow{display:grid;grid-template-columns:1fr 84px 44px;gap:8px;align-items:center}
+.famrow.sem-idade{grid-template-columns:1fr 44px}.famrow.sem-x{grid-template-columns:1fr 84px}.famrow.sem-idade.sem-x{grid-template-columns:1fr}
+.famrow .in{padding:13px 12px}
+.famx{width:44px;height:44px;border:0;border-radius:12px;background:#fff;color:var(--muted);font:600 22px var(--f);cursor:pointer;border:1.5px solid var(--line)}
+.fam .ghost{min-height:48px;font-size:16px}
+.resumo{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px;font-size:15px}
+.resumo div{display:flex;justify-content:space-between;gap:10px}.resumo .tot{font-weight:800;font-size:19px;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.resumo .desc{color:var(--ok)}
+.regra{display:flex;gap:8px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:#EEF4FF;color:#1E3A8A;font-size:15px;font-weight:600;margin-bottom:14px}
+.cupok{color:var(--ok);font-weight:700}.cuperr{color:var(--err);font-weight:700}
+.reemb{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:99px;background:var(--warnbg);color:var(--warn);font-size:12.5px;font-weight:700}
+.cplist{display:grid;gap:8px;margin:10px 0}.cpi{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.cpi b{font-family:ui-monospace,monospace;font-size:15px}.cpi small{display:block;color:var(--muted);font-size:13px}
+.cpi button{border:0;background:none;color:var(--err);font:600 14px var(--f);cursor:pointer}
+.cpf{display:grid;gap:10px;margin-top:10px}
 .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted);font-weight:500}
 .consent input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--azul)}
 .send{width:100%;min-height:58px;border:0;border-radius:12px;background:var(--azul);color:#fff;font:600 19px var(--f);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
@@ -613,7 +630,7 @@ body{background:var(--fundo)}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-2";window.FI_VER=V;
+(function(){var V="2026-12-22-4";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -717,15 +734,22 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <span class="vagas" id="evVagas" hidden></span>
     <div class="aviso" id="esgotado" hidden>As vagas desta inscrição esgotaram.</div>
     <div id="fCard">
+      <div id="fRegras"></div>
       <p class="ftit">Seus dados</p><p class="fsub">Depois você vai direto para o pagamento.</p>
       <form id="f" novalidate>
         <div class="field" id="fNome"><label for="nome">Nome completo</label><input class="in" id="nome" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Insira seu nome completo"></div>
         <div class="field" id="fTel"><label for="tel">WhatsApp <small>(com DDD)</small></label><input class="in" id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" enterkeyhint="next" placeholder="(27) 99999-9999"></div>
         <div class="field" id="fCpf"><label for="cpf">CPF <small>(pedido pela Safe2Pay)</small></label><input class="in" id="cpf" type="tel" inputmode="numeric" autocomplete="off" enterkeyhint="next" placeholder="000.000.000-00"></div>
         <div class="field" id="fEmail"><label for="email">E-mail <small>(para receber o comprovante)</small></label><input class="in" id="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="done" placeholder="Insira seu e-mail"></div>
+        <div class="field" id="fIdade" hidden><label for="idade">Sua idade</label><input class="in" id="idade" inputmode="numeric" maxlength="3" placeholder="Ex.: 35"></div>
+        <div class="fam" id="fFam"><p class="ft" id="famTit">Vai mais alguém com você?</p><p class="dica" id="famDica">Inscreva a família toda de uma vez.</p><div id="famLista" style="display:grid;gap:8px"></div><button class="ghost" id="famAdd" type="button">+ Adicionar pessoa</button></div>
+        <div class="field" id="fCupom"><label for="cupom">Cupom de desconto <small>(opcional)</small></label><div class="row"><input class="in" id="cupom" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Digite o cupom"><button class="mini" id="cupomOk" type="button">Aplicar</button></div><p class="dica" id="cupomMsg" hidden style="margin:0"></p></div>
+        <div class="resumo" id="resumo"></div>
+        <label class="consent" id="fDecl" hidden><input type="checkbox" id="decl"><span id="declTx"></span></label>
         <label class="consent" id="fCons"><input type="checkbox" id="consent"><span>Autorizo a AD Fonte de Vida Itaparica a guardar estes dados para organizar esta inscrição e falar comigo pelo WhatsApp.</span></label>
         <div class="msgerr" id="err" role="alert" hidden></div>
-        <button class="send" id="send" type="submit">Ir para o pagamento</button>
+        <button class="send" id="send" type="submit" data-m="pix"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2"><path d="M12 3l9 9-9 9-9-9z"/></svg>Pagar com Pix</button>
+        <button class="ghost" id="sendCartao" type="button" data-m="cartao" style="margin-top:-6px">Pagar com cartão de crédito</button>
         <p class="seguro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pagamento seguro pela Safe2Pay</p>
       </form>
     </div>
@@ -748,6 +772,20 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <p>Se você já pagou, a confirmação chega em alguns minutos. Pode fechar esta página.</p>
       <div class="acoes"><button class="ghost" id="vDeNovo" type="button">Tentar o pagamento de novo</button></div>
     </div>
+  </div></div>
+</section>
+
+<section id="pixView" class="pg" hidden>
+  <header class="pgh"><a href="./" aria-label="Início"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Pagamento Pix</h1></header>
+  <div class="folha"><div class="dentro estado">
+    <h2 style="margin:0">Pague com Pix</h2>
+    <p style="margin:0">Abra o app do seu banco, escolha <b>Pix › Ler QR Code</b> ou use o <b>Pix Copia e Cola</b>.</p>
+    <div class="tkqr" id="pxQr" style="margin:8px auto;background:#fff;padding:12px;border-radius:14px;box-shadow:0 1px 0 var(--line)"></div>
+    <b id="pxValor" style="font-size:26px"></b>
+    <button class="send" id="pxCopiar" type="button">Copiar código Pix</button>
+    <p class="dica" id="pxTempo" style="margin:0"></p>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:6px"><div class="giro" aria-hidden="true" style="width:22px;height:22px;border-width:2px"></div><span id="pxSt">Aguardando o pagamento…</span></div>
+    <button class="ghost" id="pxCartao" type="button">Prefiro pagar com cartão</button>
   </div></div>
 </section>
 
@@ -813,6 +851,18 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <p id="cfgTxt">A chave de API (X-API-KEY) de produção da conta Safe2Pay da igreja.</p>
       <div class="row"><input class="in" id="cfgTag" type="password" placeholder="Cole aqui a chave de produção" autocapitalize="none" autocomplete="off" spellcheck="false"><button class="mini" id="cfgSalvar" type="button">Salvar</button></div>
     </div>
+    <div class="box" id="cupBox">
+      <h3>Cupons de desconto</h3>
+      <p style="margin:0">Crie um código para dar desconto nas inscrições.</p>
+      <div class="cplist" id="cpLista"></div>
+      <div class="cpf">
+        <input class="in" id="cpCod" placeholder="Código, ex.: FAMILIA10" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="20">
+        <div class="grid2"><select class="in" id="cpTipo"><option value="pct">Porcentagem (%)</option><option value="valor">Valor (R$)</option></select><input class="in" id="cpValor" inputmode="decimal" placeholder="Ex.: 10"></div>
+        <div class="grid2"><select class="in" id="cpEv"><option value="">Todos os eventos</option></select><input class="in" id="cpUsos" inputmode="numeric" placeholder="Limite de usos (opcional)"></div>
+        <button class="mini" id="cpCriar" type="button">Criar cupom</button>
+        <p class="msgerr" id="cpErr" hidden style="margin:0"></p>
+      </div>
+    </div>
     <footer class="shift"><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
   </div></div>
 </section>
@@ -826,7 +876,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <div class="portbox" id="lPort" hidden><div class="tx"><b>Portaria</b><small>Código para os servos da entrada</small></div><span class="pin" id="lPin"></span><button type="button" id="lPortEnv">Enviar</button></div>
     <div class="exp"><button type="button" id="lCopiar"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copiar lista</button><button type="button" id="lPlan"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar planilha</button></div>
     <div class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input class="in" id="lBusca" type="search" placeholder="Buscar por nome ou WhatsApp" autocomplete="off"></div>
-    <div class="filtros" id="lFiltros"><button type="button" class="fchip" data-f="pago" aria-pressed="true">Pagos</button><button type="button" class="fchip" data-f="pendente" aria-pressed="false">Pendentes</button><button type="button" class="fchip" data-f="" aria-pressed="false">Todos</button></div>
+    <div class="filtros" id="lFiltros"><button type="button" class="fchip" data-f="pago" aria-pressed="true">Pagos</button><button type="button" class="fchip" data-f="pendente" aria-pressed="false">Pendentes</button><button type="button" class="fchip" data-f="" aria-pressed="false">Todos</button><button type="button" class="fchip" data-f="cancelado" aria-pressed="false">Cancelados</button></div>
     <div class="lista" id="lLista"></div>
     <p class="dica" style="margin-top:12px">Pagou em dinheiro ou Pix direto? Nos pendentes, toque em <b>Recebi o pagamento</b>.</p>
   </div></div>
@@ -855,10 +905,16 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <div class="field"><label for="edAte">Inscrições até <small>(opcional)</small></label><input class="in" id="edAte" type="date"></div>
       <p class="dica">Quando as vagas acabam ou passa a data limite, a inscrição fecha sozinha.</p>
     </div>
-    <div class="edsec"><h3><i>4</i>Detalhes</h3>
+    <div class="edsec"><h3><i>4</i>Quem pode participar</h3>
+      <div class="field"><label for="edPublico">Público</label><select class="in" id="edPublico"><option value="todos">Todos</option><option value="mulheres">Só mulheres</option><option value="homens">Só homens</option><option value="casais">Só casais (inscrição por casal)</option></select></div>
+      <div class="grid2"><div class="field"><label for="edIdMin">Idade mínima <small>(opcional)</small></label><input class="in" id="edIdMin" inputmode="numeric" maxlength="3" placeholder="Livre"></div><div class="field"><label for="edIdMax">Idade máxima <small>(opcional)</small></label><input class="in" id="edIdMax" inputmode="numeric" maxlength="3" placeholder="Livre"></div></div>
+      <div class="field"><label for="edGratis">Crianças até quantos anos não pagam? <small>(opcional)</small></label><input class="in" id="edGratis" inputmode="numeric" maxlength="2" placeholder="Todos pagam"></div>
+      <p class="dica">Com idade definida, o formulário pede a idade de cada pessoa. Em "Só casais", o valor é por casal.</p>
+    </div>
+    <div class="edsec"><h3><i>5</i>Detalhes</h3>
       <div class="field"><label for="edDesc">O que a pessoa precisa saber <small>(opcional)</small></label><textarea class="in" id="edDesc" maxlength="1500" placeholder="Ex.: o que está incluso, o que levar, regras de idade, horário de saída…"></textarea></div>
     </div>
-    <div class="edsec"><h3><i>5</i>Inscrições</h3>
+    <div class="edsec"><h3><i>6</i>Inscrições</h3>
       <label class="tg"><span class="tx"><b>Inscrições abertas</b><small>Desligue para pausar sem apagar o evento</small></span><span class="sw2"><input type="checkbox" id="edAtivo" checked><span></span></span></label>
     </div>
     <div class="edsec"><h3><i>✓</i>Como vai aparecer</h3><div class="prevw" id="edPrev"></div></div>
@@ -953,6 +1009,13 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     </div>
     <p class="dica" style="text-align:center;margin-top:14px">Mostre este QR Code na entrada. Dica: tire um print desta tela.</p>
     <a class="ghost" id="tkWa" target="_blank" rel="noopener" style="margin-top:10px;width:100%">Guardar o link no meu WhatsApp</a>
+    <button class="ghost" id="tkCanc" type="button" style="margin-top:10px;border-color:var(--err);color:var(--err)" hidden>Cancelar minha inscrição</button>
+    <div class="box" id="tkCancBox" hidden>
+      <h3>Cancelar inscrição</h3>
+      <p id="tkCancTx" style="margin:0 0 10px">Para confirmar, digite os <b>4 últimos números do WhatsApp</b> usado na inscrição.</p>
+      <div class="row"><input class="in" id="tkTel4" inputmode="numeric" maxlength="4" placeholder="0000"><button class="mini" id="tkCancOk" type="button" style="background:var(--err)">Cancelar</button></div>
+      <p class="msgerr" id="tkCancErr" hidden style="margin-top:8px"></p>
+    </div>
   </div></div>
 </section>
 <section id="portariaView" class="pg" hidden>
@@ -1004,7 +1067,7 @@ const H={apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json
 const $=s=>document.querySelector(s);
 const P=new URLSearchParams(location.search);
 const SLUG=(P.get("inscricao")||"").toLowerCase().replace(/[^a-z0-9-]/g,"");
-const VOLTA=P.get("volta")||P.get("order_nsu")||"";
+const VOLTA=P.get("volta")||P.get("pix")||P.get("order_nsu")||"";
 const LISTA=P.has("lista"),ADMIN=P.has("admin"),INSCS=P.has("inscricoes"),LIDER=P.has("lider"),IGREJA=P.has("igreja"),MINS=P.has("ministerios"),MINN=P.get("ministerio")||"",INTEG=P.has("integracao");
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reais=c=>(c/100).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -1032,7 +1095,7 @@ const fechou=e=>passou(e)||!!(e.inscricoes_ate&&e.inscricoes_ate<hojeISO());
 const dm=iso=>iso?iso.slice(8,10)+"/"+iso.slice(5,7):"";
 const FILTRO_DATA=()=>`&and=(or(data.is.null,data.gte.${hojeISO()}),or(inscricoes_ate.is.null,inscricoes_ate.gte.${hojeISO()}))`;
 let ev=null;
-const VIEWS=["erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
+const VIEWS=["pixView","erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
 const T0=Date.now();
 function mostra(id){
   VIEWS.forEach(x=>{$("#"+x).hidden=x!==id});
@@ -1115,7 +1178,7 @@ async function hub(){
 
 /* ---------- página do evento ---------- */
 async function carregaEvento(){
-  const d=await rest(`eventos?select=slug,nome,subtitulo,descricao,quando,local,preco_centavos,vagas,ministerio,imagem_url,data,hora_ini,hora_fim,inscricoes_ate&ativo=eq.true&slug=eq.${encodeURIComponent(SLUG)}`);
+  const d=await rest(`eventos?select=slug,nome,subtitulo,descricao,quando,local,preco_centavos,vagas,ministerio,imagem_url,data,hora_ini,hora_fim,inscricoes_ate,idade_gratis,publico,idade_min,idade_max&ativo=eq.true&slug=eq.${encodeURIComponent(SLUG)}`);
   return d&&d[0]||null;
 }
 function pintaEvento(){
@@ -1129,7 +1192,80 @@ function pintaEvento(){
   $("#evPreco").textContent=reais(ev.preco_centavos);
   if(ev.imagem_url){$("#evFoto").src=ev.imagem_url;$("#evFoto").hidden=false}
   if(ev.descricao){$("#evDesc").textContent=ev.descricao;$("#evDesc").hidden=false}
+  configForm();
 }
+/* ---------- família, regras e cupom ---------- */
+const PUB={mulheres:"mulheres",homens:"homens",casais:"casais"};
+const precisaIdade=()=>ev&&(ev.idade_gratis!=null||ev.idade_min!=null||ev.idade_max!=null);
+let cupomAt=null;
+function regrasTxt(){
+  const r=[];
+  if(ev.publico==="mulheres")r.push("Evento exclusivo para mulheres.");
+  if(ev.publico==="homens")r.push("Evento exclusivo para homens.");
+  if(ev.publico==="casais")r.push("Evento exclusivo para casais. O valor é por casal.");
+  if(ev.idade_min!=null&&ev.idade_max!=null)r.push(`Idade: de ${ev.idade_min} a ${ev.idade_max} anos.`);
+  else if(ev.idade_min!=null)r.push(`A partir de ${ev.idade_min} anos.`);
+  else if(ev.idade_max!=null)r.push(`Até ${ev.idade_max} anos.`);
+  if(ev.idade_gratis!=null)r.push(`Crianças até ${ev.idade_gratis} anos não pagam.`);
+  return r;
+}
+function linhaPessoa(nome="",idade=""){
+  const casal=ev.publico==="casais",d=document.createElement("div");
+  d.className="famrow"+(precisaIdade()?"":" sem-idade")+(casal?" sem-x":"");
+  d.innerHTML=`<input class="in fnome" placeholder="${casal?"Nome completo do cônjuge":"Nome"}" autocapitalize="words" value="${esc(nome)}">${precisaIdade()?`<input class="in fidade" inputmode="numeric" maxlength="3" placeholder="Idade" value="${esc(idade)}">`:""}${casal?"":`<button class="famx" type="button" aria-label="Tirar">×</button>`}`;
+  return d;
+}
+function configForm(){
+  const rg=regrasTxt();
+  $("#fRegras").innerHTML=rg.length?`<div class="regra"><span>ⓘ</span><span>${rg.map(esc).join("<br>")}</span></div>`:"";
+  $("#fIdade").hidden=!precisaIdade();
+  const casal=ev.publico==="casais";
+  $("#famTit").textContent=casal?"Seu cônjuge":"Vai mais alguém com você?";
+  $("#famDica").textContent=casal?"A inscrição vale para o casal.":ev.idade_gratis!=null?`Inscreva a família toda de uma vez. Crianças até ${ev.idade_gratis} anos não pagam.`:"Inscreva a família toda de uma vez.";
+  $("#famAdd").hidden=casal;
+  $("#famLista").innerHTML="";if(casal)$("#famLista").appendChild(linhaPessoa());
+  const sx=PUB[ev.publico]&&ev.publico!=="casais"?ev.publico:"";
+  $("#fDecl").hidden=!sx;$("#declTx").textContent=sx?`Confirmo que ${sx==="mulheres"?"todas as pessoas desta inscrição são mulheres":"todas as pessoas desta inscrição são homens"}.`:"";
+  if(casal)document.querySelector("#evPreco + span").innerHTML="por casal<br>Pix ou cartão";
+  resumo();
+}
+function pessoasForm(){return [...document.querySelectorAll("#famLista .famrow")].map(r=>({nome:titulo(r.querySelector(".fnome").value.trim().replace(/\s+/g," ")),idade:r.querySelector(".fidade")?r.querySelector(".fidade").value.replace(/\D/g,""):""}))}
+function calcula(){
+  const fam=pessoasForm(),gr=ev.idade_gratis,eu=$("#idade").value.replace(/\D/g,"");
+  const todos=[{idade:eu}].concat(fam);
+  const criancas=ev.publico==="casais"||gr==null?0:fam.filter(p=>p.idade!==""&&+p.idade<=gr).length;
+  const pag=ev.publico==="casais"?1:todos.length-criancas;
+  const sub=pag*ev.preco_centavos;
+  let desc=0;if(cupomAt)desc=cupomAt.tipo==="pct"?Math.round(sub*Math.min(100,cupomAt.valor)/100):Math.min(cupomAt.valor,sub);
+  return {qtd:todos.length,pag,criancas,sub,desc,total:sub-desc};
+}
+function resumo(){
+  if(!ev)return;const c=calcula(),casal=ev.publico==="casais";
+  const l=[];
+  l.push(`<div><span>${casal?"1 casal":c.pag===1?"1 pessoa":c.pag+" pessoas"} × ${reais(ev.preco_centavos)}</span><span>${reais(c.sub)}</span></div>`);
+  if(c.criancas)l.push(`<div><span>${c.criancas===1?"1 criança":c.criancas+" crianças"} (não paga${c.criancas>1?"m":""})</span><span>R$ 0,00</span></div>`);
+  if(c.desc)l.push(`<div class="desc"><span>Cupom ${esc(cupomAt.codigo)}</span><span>− ${reais(c.desc)}</span></div>`);
+  l.push(`<div class="tot"><span>Total</span><span>${reais(c.total)}</span></div>`);
+  if(c.total>20000)l.push(`<div style="color:var(--muted);font-size:13.5px"><span>No cartão, em até 2x.</span></div>`);
+  $("#resumo").innerHTML=l.join("");
+  const gratis=c.total<=0;
+  $("#send").lastChild.textContent=gratis?"Confirmar inscrição":`Pagar ${reais(c.total)} com Pix`;
+  $("#sendCartao").hidden=gratis;
+}
+$("#famAdd").addEventListener("click",()=>{if(document.querySelectorAll("#famLista .famrow").length>=11){aviso("No máximo 12 pessoas por inscrição");return}const d=linhaPessoa();$("#famLista").appendChild(d);d.querySelector(".fnome").focus();resumo()});
+$("#famLista").addEventListener("click",e=>{const x=e.target.closest(".famx");if(!x)return;x.closest(".famrow").remove();resumo()});
+$("#famLista").addEventListener("input",()=>{limpa("fFam");resumo()});
+$("#idade").addEventListener("input",()=>{limpa("fIdade");resumo()});
+$("#decl").addEventListener("change",()=>limpa("fDecl"));
+$("#cupom").addEventListener("input",()=>{limpa("fCupom");if(cupomAt){cupomAt=null;$("#cupomMsg").hidden=true;resumo()}});
+$("#cupomOk").addEventListener("click",async()=>{
+  const cod=$("#cupom").value.trim().toUpperCase();const m=$("#cupomMsg");
+  if(!cod){m.className="dica cuperr";m.textContent="Digite o código do cupom.";m.hidden=false;return}
+  const b=$("#cupomOk");b.disabled=true;b.textContent="…";
+  try{const d=await func({acao:"cupom",evento:SLUG,cupom:cod,pagantes:calcula().pag});cupomAt={codigo:d.codigo,tipo:d.tipo,valor:d.valor};m.className="dica cupok";m.textContent=`Cupom aplicado: ${d.tipo==="pct"?d.valor+"% de desconto":reais(d.valor)+" de desconto"}.`}
+  catch(err){cupomAt=null;m.className="dica cuperr";m.textContent=err.msg||"Não foi possível conferir o cupom."}
+  m.hidden=false;b.disabled=false;b.textContent="Aplicar";resumo();
+});
 async function vagas(){
   if(!ev.vagas)return;
   try{const r=await fetch(API+"/rest/v1/rpc/evento_vagas",{method:"POST",headers:H,body:JSON.stringify({p_slug:SLUG})});const n=await r.json();
@@ -1143,29 +1279,62 @@ const cpfI=$("#cpf");
 cpfI.addEventListener("input",()=>{const d=cpfI.value.replace(/\D/g,"").slice(0,11);cpfI.value=d.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2");limpa("fCpf")});
 function cpfOk(c){if(!/^\d{11}$/.test(c)||/^(\d)\1+$/.test(c))return false;for(const t of [9,10]){let s=0;for(let i=0;i<t;i++)s+=+c[i]*(t+1-i);if(((s*10)%11)%10!==+c[t])return false}return true}
 const PEND="fi_pend_";
-function pendente(){try{const v=JSON.parse(localStorage.getItem(PEND+SLUG)||"null");if(v&&Date.now()-v.t<2*3600e3)return v.id}catch(e){}return ""}
+function pendente(){try{const v=JSON.parse(localStorage.getItem(PEND+SLUG)||"null");if(v&&Date.now()-v.t<20*6e4)return v.id}catch(e){}return ""}
 ["nome","email"].forEach(i=>$("#"+i).addEventListener("input",()=>limpa("f"+i.charAt(0).toUpperCase()+i.slice(1))));
 function limpa(id){const f=$("#"+id);if(f)f.classList.remove("erro");$("#err").hidden=true}
 function erro(id,msg){const f=id&&$("#"+id);if(f){f.classList.add("erro");const i=f.querySelector("input");if(i&&i.type!=="checkbox")i.focus();f.scrollIntoView({block:"center",behavior:"smooth"})}$("#err").textContent=msg;$("#err").hidden=false}
 const titulo=s=>s.toLowerCase().replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase()).replace(/\s(D[aeo]s?|E)\s/g,m=>m.toLowerCase());
-$("#f").addEventListener("submit",async e=>{
-  e.preventDefault();
+async function enviar(metodo){
   const nome=titulo($("#nome").value.trim().replace(/\s+/g," ")),t=tel.value.replace(/\D/g,""),email=$("#email").value.trim(),cpf=cpfI.value.replace(/\D/g,"");
   if(nome.length<3||!nome.includes(" "))return erro("fNome","Digite o nome completo.");
   if(t.length<10)return erro("fTel","Digite o WhatsApp com DDD, por exemplo (27) 99999-9999.");
   if(!cpfOk(cpf))return erro("fCpf","Confira o CPF. Ele é pedido pela Safe2Pay para gerar o pagamento.");
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return erro("fEmail","Digite um e-mail válido para receber o comprovante.");
+  const idade=$("#idade").value.replace(/\D/g,""),fam=pessoasForm();
+  if(precisaIdade()&&!idade)return erro("fIdade","Digite a sua idade.");
+  if(ev.publico==="casais"&&(!fam[0]||fam[0].nome.length<3))return erro("fFam","Digite o nome do seu cônjuge.");
+  if(fam.some(p=>p.nome.length<2))return erro("fFam","Digite o nome de cada pessoa (ou toque no × para tirar).");
+  if(precisaIdade()&&fam.some(p=>p.idade===""))return erro("fFam","Digite a idade de cada pessoa.");
+  if(precisaIdade())for(const [k,p] of [{nome,idade}].concat(fam).entries()){const a=+p.idade,pn=p.nome.split(" ")[0],cp=k?"fFam":"fIdade";
+    if(ev.idade_min!=null&&a<ev.idade_min)return erro(cp,`Este evento é a partir de ${ev.idade_min} anos (${pn} tem ${a}).`);
+    if(ev.idade_max!=null&&a>ev.idade_max)return erro(cp,`Este evento é até ${ev.idade_max} anos (${pn} tem ${a}).`)}
+  if(ev.idade_gratis!=null&&idade&&+idade<=ev.idade_gratis)return erro("fIdade","Quem faz a inscrição precisa ser um dos pagantes (um adulto).");
+  if(!$("#fDecl").hidden&&!$("#decl").checked)return erro("fDecl","Marque a confirmação para continuar.");
   if(!$("#consent").checked)return erro("fCons","Marque a autorização para continuar.");
-  const b=$("#send");b.disabled=true;b.textContent="Gerando o pagamento…";
+  const b=metodo==="pix"?$("#send"):$("#sendCartao"),txt0=b.innerHTML;if(calcula().total<=0)metodo="pix";$("#send").disabled=true;$("#sendCartao").disabled=true;b.textContent="Gerando o pagamento…";
   const msgs=["Gerando o pagamento…","A Safe2Pay está preparando…","Quase lá, não feche a tela…"];let mi=0;const tm=setInterval(()=>{mi=Math.min(mi+1,msgs.length-1);b.textContent=msgs[mi]},4000);
   try{
-    const d=await func({acao:"criar",evento:SLUG,nome,telefone:t,email,cpf});
+    const d=await func({acao:"criar",evento:SLUG,nome,telefone:t,email,cpf,metodo,idade,pessoas:fam,cupom:cupomAt?cupomAt.codigo:"",declara:!$("#fDecl").hidden&&$("#decl").checked});
     if(d.status==="pago"){location.replace(`?inscricao=${SLUG}&volta=${d.id}`);return}
     try{localStorage.setItem(PEND+SLUG,JSON.stringify({id:d.id,t:Date.now()}))}catch(x){}
+    if(d.pix){clearInterval(tm);$("#send").disabled=false;$("#sendCartao").disabled=false;b.innerHTML=txt0;mostraPix(d,{nome,t,email,cpf});return}
     history.replaceState(null,"",`?inscricao=${SLUG}&volta=${d.id}`);
     location.href=d.url;
-  }catch(err){clearInterval(tm);erro(err.campo||null,err.msg||"Sem conexão agora. Confira a internet e tente de novo.");b.disabled=false;b.textContent="Ir para o pagamento"}
-});
+  }catch(err){clearInterval(tm);erro(err.campo||null,err.msg||"Sem conexão agora. Confira a internet e tente de novo.");$("#send").disabled=false;$("#sendCartao").disabled=false;b.innerHTML=txt0}
+}
+$("#f").addEventListener("submit",e=>{e.preventDefault();enviar("pix")});
+$("#sendCartao").addEventListener("click",()=>enviar("cartao"));
+
+/* ---------- tela do Pix ---------- */
+let pxTimer=null;
+async function mostraPix(d,dados){
+  mostra("pixView");
+  history.replaceState(null,"",`?inscricao=${SLUG}&pix=${d.id}`);
+  $("#pxValor").textContent=reais(d.valor||ev.preco_centavos);
+  try{$("#pxQr").innerHTML=await qrSvg(d.pix)}catch(e){$("#pxQr").innerHTML=d.qr?`<img src="${esc(d.qr)}" alt="QR Code Pix">`:""}
+  $("#pxCopiar").onclick=async()=>{try{await navigator.clipboard.writeText(d.pix);$("#pxCopiar").textContent="Código copiado!";aviso("Código Pix copiado. Cole no app do banco.")}catch(e){prompt("Copie o código Pix:",d.pix)}setTimeout(()=>$("#pxCopiar").textContent="Copiar código Pix",3000)};
+  $("#pxCartao").onclick=()=>{clearInterval(pxTimer);mostra("formView");history.replaceState(null,"","?inscricao="+SLUG);enviar("cartao")};
+  const fim=d.expira?Date.parse(d.expira):Date.now()+20*6e4;let n=0;clearInterval(pxTimer);
+  const passo=async()=>{
+    const falta=Math.max(0,fim-Date.now()),mm=Math.floor(falta/6e4),ss=String(Math.floor(falta/1e3)%60).padStart(2,"0");
+    $("#pxTempo").textContent=falta?`Este código vale por ${mm}:${ss}`:"O código expirou.";
+    if(!falta){clearInterval(pxTimer);$("#pxSt").textContent="Tempo esgotado. Volte e gere um novo código.";$("#pxCartao").textContent="Gerar novo pagamento";$("#pxCartao").onclick=()=>location.replace("?inscricao="+SLUG);return}
+    if(n++%3)return;
+    let st=null;try{if(n%15===1)await func({acao:"checar",id:d.id});const r=await fetch(API+"/rest/v1/rpc/inscricao_status",{method:"POST",headers:H,body:JSON.stringify({p_id:d.id})});const x=await r.json();st=x&&x[0]}catch(e){}
+    if(st&&st.status==="pago"){clearInterval(pxTimer);location.replace(`?inscricao=${SLUG}&volta=${d.id}`)}
+  };
+  pxTimer=setInterval(passo,1000);passo();
+}
 
 /* ---------- volta do pagamento ---------- */
 async function volta(){
@@ -1222,31 +1391,34 @@ async function lista(){
   const sb=await conecta();if(!sb)return;
   const [{data:e},{data,error}]=await Promise.all([
     sb.from("eventos").select("nome,preco_centavos,ministerio,vagas,data,hora_ini,hora_fim,quando,checkin_pin").eq("slug",SLUG).maybeSingle(),
-    sb.from("inscricoes").select("id,nome,telefone,email,status,valor_centavos,metodo,parcelas,criado_em,pago_em,checkin_em").eq("evento",SLUG).order("criado_em",{ascending:false}).limit(3000)]);
+    sb.from("inscricoes").select("id,nome,telefone,email,status,valor_centavos,metodo,parcelas,criado_em,pago_em,checkin_em,pessoas,qtd,cupom,desconto_centavos,cancelado_em,reembolso").eq("evento",SLUG).order("criado_em",{ascending:false}).limit(3000)]);
   if(error||!e){falha("Sem acesso","Só administradores do painel veem a lista de inscritos.");return}
-  evLista=e;todas=(data||[]).filter(i=>i.status!=="cancelado");
+  evLista=e;todas=(data||[]).filter(i=>i.status!=="cancelado"||i.cancelado_em);
   document.title="Inscritos · "+e.nome;$("#lTit").textContent=e.nome;
   $("#listaView").setAttribute("style",cor(e.ministerio));$("#lMin").textContent=e.ministerio||"Igreja toda";
   const pagos=todas.filter(i=>i.status==="pago");
-  $("#kPagos").textContent=pagos.length+(e.vagas?` / ${e.vagas}`:"");$("#kPend").textContent=todas.filter(i=>i.status==="pendente").length;
+  const nPes=pagos.reduce((s,i)=>s+(i.qtd||1),0);$("#kPagos").textContent=nPes+(e.vagas?` / ${e.vagas}`:"");$("#kPend").textContent=todas.filter(i=>i.status==="pendente").length;
   $("#kTotal").textContent=reaisC(pagos.reduce((s,i)=>s+i.valor_centavos,0));
   const nEnt=pagos.filter(i=>i.checkin_em).length;
   if(e.checkin_pin){$("#lPort").hidden=false;$("#lPin").textContent=e.checkin_pin;$("#lPort").querySelector("small").textContent=nEnt?`Já entraram ${nEnt} de ${pagos.length}`:"Código para os servos da entrada"}
   pintaLista();if($("#listaView").hidden)mostra("listaView");
   if(!lista._ao){lista._ao=1;sb.channel("insc-"+SLUG).on("postgres_changes",{event:"*",schema:"public",table:"inscricoes",filter:"evento=eq."+SLUG},()=>lista()).subscribe()}
 }
-const met=i=>i.metodo==="pix"?"Pix":i.metodo==="credit_card"?"Cartão"+(i.parcelas>1?` ${i.parcelas}x`:""):i.metodo==="manual"?"Pago na mão":"";
+const met=i=>i.metodo==="pix"?"Pix":i.metodo==="credit_card"?"Cartão"+(i.parcelas>1?` ${i.parcelas}x`:""):i.metodo==="manual"?"Pago na mão":i.metodo==="cupom"?"Cupom (grátis)":"";
+const acomp=i=>Array.isArray(i.pessoas)&&i.pessoas.length>1?i.pessoas.slice(1).map(p=>p.nome+(p.idade!=null&&p.idade!==""?` (${p.idade})`:"")).join(", "):"";
 const ini=n=>n.split(" ").filter(Boolean).map(p=>p[0]).slice(0,2).join("").toUpperCase();
 function visiveis(){const q=$("#lBusca").value.trim().toLowerCase(),qd=q.replace(/\D/g,"");return (filtro?todas.filter(i=>i.status===filtro):todas).filter(i=>!q||i.nome.toLowerCase().includes(q)||(qd.length>=3&&i.telefone.includes(qd)))}
 function pintaLista(){
   document.querySelectorAll("#lFiltros .fchip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===filtro));
   const vis=visiveis();
-  $("#lLista").innerHTML=vis.length?vis.map(i=>{const dt=new Date(i.pago_em||i.criado_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});const st={pago:"Pago",pendente:"Pendente"}[i.status];
-    return `<div class="li"><span class="av">${esc(ini(i.nome))}</span><div class="tx"><b>${esc(i.nome)}${i.checkin_em?`<span class="entrou">Entrou ${new Date(i.checkin_em).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</span>`:""}</b><small>${[dt,met(i)].filter(Boolean).join(" · ")}</small>${i.status==="pago"?`<a class="envtk" href="https://wa.me/55${esc(i.telefone)}?text=${encodeURIComponent(`Olá, ${i.nome.split(" ")[0]}! Aqui está o seu ingresso para *${evLista.nome}*. Mostre o QR Code na entrada:\n${linkIngresso(i.id)}`)}" target="_blank" rel="noopener">${WA}Enviar ingresso</a>`:""}${i.status==="pendente"?`<button class="recebi" type="button" data-pago="${esc(i.id)}">Recebi o pagamento</button>`:""}</div><span class="st ${i.status}">${st}</span><a class="wa" href="https://wa.me/55${esc(i.telefone)}" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(i.nome)}">${WA}</a></div>`}).join(""):`<div class="vazio" style="border:0">${$("#lBusca").value?"Ninguém encontrado com esse nome.":"Ninguém aqui ainda."}</div>`;
+  $("#lLista").innerHTML=vis.length?vis.map(i=>{const dt=new Date(i.pago_em||i.criado_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});const st={pago:"Pago",pendente:"Pendente",cancelado:"Cancelada"}[i.status];
+    return `<div class="li"><span class="av">${esc(ini(i.nome))}</span><div class="tx"><b>${esc(i.nome)}${i.checkin_em?`<span class="entrou">Entrou ${new Date(i.checkin_em).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</span>`:""}</b><small>${[dt,met(i),i.qtd>1?i.qtd+" pessoas":"",i.cupom?"Cupom "+i.cupom:"",i.status!=="pendente"&&i.valor_centavos?reais(i.valor_centavos):""].filter(Boolean).map(esc).join(" · ")}</small>${acomp(i)?`<small style="display:block">Com: ${esc(acomp(i))}</small>`:""}${i.status==="cancelado"?`<span class="reemb">${i.reembolso==="pendente"?"Cancelada · devolver "+reais(i.valor_centavos):i.reembolso==="feito"?"Cancelada · valor devolvido":"Cancelada"}</span>${i.reembolso==="pendente"?`<button class="recebi" type="button" data-reemb="${esc(i.id)}">Já devolvi o valor</button>`:""}`:""}${i.status==="pago"?`<a class="envtk" href="https://wa.me/55${esc(i.telefone)}?text=${encodeURIComponent(`Olá, ${i.nome.split(" ")[0]}! Aqui está o seu ingresso para *${evLista.nome}*. Mostre o QR Code na entrada:\n${linkIngresso(i.id)}`)}" target="_blank" rel="noopener">${WA}Enviar ingresso</a>`:""}${i.status==="pendente"?`<button class="recebi" type="button" data-pago="${esc(i.id)}">Recebi o pagamento</button>`:""}</div><span class="st ${i.status}">${st}</span><a class="wa" href="https://wa.me/55${esc(i.telefone)}" target="_blank" rel="noopener" aria-label="WhatsApp de ${esc(i.nome)}">${WA}</a></div>`}).join(""):`<div class="vazio" style="border:0">${$("#lBusca").value?"Ninguém encontrado com esse nome.":"Ninguém aqui ainda."}</div>`;
 }
 $("#lFiltros").addEventListener("click",e=>{const b=e.target.closest(".fchip");if(!b)return;filtro=b.dataset.f;pintaLista()});
 $("#lBusca").addEventListener("input",pintaLista);
 $("#lLista").addEventListener("click",async e=>{
+  const rb=e.target.closest("[data-reemb]");
+  if(rb){rb.disabled=true;const {error}=await SB.from("inscricoes").update({reembolso:"feito"}).eq("id",rb.dataset.reemb);if(error){aviso("Não foi possível salvar");rb.disabled=false}else{aviso("Devolução registrada");lista()}return}
   const b=e.target.closest("[data-pago]");if(!b)return;
   if(!b.classList.contains("conf")){b.classList.add("conf");b.textContent="Toque de novo para confirmar";setTimeout(()=>{if(b.isConnected){b.classList.remove("conf");b.textContent="Recebi o pagamento"}},3500);return}
   b.disabled=true;b.textContent="Salvando…";
@@ -1261,12 +1433,12 @@ $("#lPortEnv").addEventListener("click",async()=>{
 });
 $("#lCopiar").addEventListener("click",async()=>{
   const pagos=todas.filter(i=>i.status==="pago").sort((a,b)=>a.nome.localeCompare(b.nome));
-  const t=`*${evLista.nome}*\nInscritos confirmados: ${pagos.length}\n\n`+pagos.map((i,k)=>`${k+1}. ${i.nome}`).join("\n");
+  const t=`*${evLista.nome}*\nInscritos confirmados: ${pagos.reduce((s,i)=>s+(i.qtd||1),0)} pessoas\n\n`+pagos.map((i,k)=>`${k+1}. ${i.nome}${acomp(i)?" + "+acomp(i):""}`).join("\n");
   try{await navigator.clipboard.writeText(t);aviso("Lista copiada. É só colar no WhatsApp.")}catch(e){prompt("Copie a lista:",t)}
 });
 $("#lPlan").addEventListener("click",()=>{
   const c=v=>`"${String(v==null?"":v).replace(/"/g,'""')}"`;
-  const linhas=[["Nome","WhatsApp","E-mail","Situação","Forma de pagamento","Valor","Data"]].concat(todas.map(i=>[i.nome,i.telefone.replace(/^(\d\d)(\d{4,5})(\d{4})$/,"($1) $2-$3"),i.email||"",i.status==="pago"?"Pago":"Pendente",met(i),(i.valor_centavos/100).toFixed(2).replace(".",","),new Date(i.pago_em||i.criado_em).toLocaleString("pt-BR")]));
+  const linhas=[["Nome","Acompanhantes","Pessoas","WhatsApp","E-mail","Situação","Forma de pagamento","Cupom","Valor","Data"]].concat(todas.map(i=>[i.nome,acomp(i),i.qtd||1,i.telefone.replace(/^(\d\d)(\d{4,5})(\d{4})$/,"($1) $2-$3"),i.email||"",i.status==="pago"?"Pago":i.status==="cancelado"?"Cancelada"+(i.reembolso==="pendente"?" (devolver)":i.reembolso==="feito"?" (devolvido)":""):"Pendente",met(i),i.cupom||"",(i.valor_centavos/100).toFixed(2).replace(".",","),new Date(i.pago_em||i.criado_em).toLocaleString("pt-BR")]));
   const csv="﻿"+linhas.map(l=>l.map(c).join(";")).join("\r\n");
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=`inscritos-${SLUG}.csv`;document.body.appendChild(a);a.click();a.remove();
   aviso("Planilha baixada");
@@ -1283,19 +1455,19 @@ async function admin(){
   const sb=await conecta();if(!sb)return;
   const [{data:evs,error},{data:ins},{data:cfg}]=await Promise.all([
     sb.from("eventos").select("*").order("criado_em",{ascending:false}),
-    sb.from("inscricoes").select("evento,valor_centavos,status").in("status",["pago","pendente"]).limit(20000),
+    sb.from("inscricoes").select("evento,valor_centavos,status,qtd").in("status",["pago","pendente"]).limit(20000),
     sb.from("app_config").select("valor").eq("chave","safe2pay_key").maybeSingle()]);
   if(error){falha("Sem acesso","Só administradores do painel cuidam das inscrições.");return}
   eventos=evs||[];
   const tag=cfg&&cfg.valor||"";
   $("#cfgTag").value="";
   $("#cfgTxt").innerHTML=tag?`<span class="ok">Chave da Safe2Pay cadastrada (termina em ${esc(tag.slice(-4))}). Para trocar, cole a nova e salve.</span>`:`<span class="warn">Cole a chave de produção da Safe2Pay para liberar os pagamentos.</span>`;
-  contas={pg:{},pd:{},soma:{}};(ins||[]).forEach(i=>{if(i.status==="pago"){contas.pg[i.evento]=(contas.pg[i.evento]||0)+1;contas.soma[i.evento]=(contas.soma[i.evento]||0)+i.valor_centavos}else contas.pd[i.evento]=(contas.pd[i.evento]||0)+1});
+  contas={pg:{},pd:{},soma:{}};(ins||[]).forEach(i=>{if(i.status==="pago"){contas.pg[i.evento]=(contas.pg[i.evento]||0)+(i.qtd||1);contas.soma[i.evento]=(contas.soma[i.evento]||0)+i.valor_centavos}else contas.pd[i.evento]=(contas.pd[i.evento]||0)+1});
   const abertos=eventos.filter(e=>grupoDe(e)==="abertos");
   $("#aAbertos").textContent=abertos.length;
   $("#aPagos").textContent=abertos.reduce((s,e)=>s+(contas.pg[e.slug]||0),0);
   $("#aTotal").textContent=reaisC(abertos.reduce((s,e)=>s+(contas.soma[e.slug]||0),0));
-  pintaAdmin();
+  pintaAdmin();cupons();
   if($("#adminView").hidden)mostra("adminView");
 }
 function pintaAdmin(){
@@ -1333,6 +1505,30 @@ $("#cfgSalvar").addEventListener("click",async()=>{
   $("#cfgTag").value="";aviso("Chave salva");admin();
 });
 
+/* ---------- líder: cupons ---------- */
+async function cupons(){
+  $("#cpEv").innerHTML='<option value="">Todos os eventos</option>'+eventos.filter(e=>grupoDe(e)==="abertos").map(e=>`<option value="${esc(e.slug)}">${esc(e.nome)}</option>`).join("");
+  const [{data:cs},{data:us}]=await Promise.all([SB.from("cupons").select("*").eq("ativo",true).order("criado_em",{ascending:false}),SB.from("inscricoes").select("cupom").eq("status","pago").not("cupom","is",null).limit(20000)]);
+  const n={};(us||[]).forEach(u=>n[u.cupom]=(n[u.cupom]||0)+1);
+  $("#cpLista").innerHTML=(cs||[]).length?(cs||[]).map(c=>{const ev_=eventos.find(e=>e.slug===c.evento);return `<div class="cpi"><div><b>${esc(c.codigo)}</b><small>${c.tipo==="pct"?c.valor+"%":reais(c.valor)} de desconto · ${ev_?esc(ev_.nome):"todos os eventos"} · usado ${n[c.codigo]||0}${c.usos_max?" de "+c.usos_max:""}×</small></div><button type="button" data-cpoff="${esc(c.codigo)}">Desativar</button></div>`}).join(""):'<p class="dica" style="margin:0">Nenhum cupom ativo.</p>';
+}
+$("#cpLista").addEventListener("click",async e=>{const b=e.target.closest("[data-cpoff]");if(!b)return;
+  if(!b.classList.contains("conf")){b.classList.add("conf");b.textContent="Confirmar?";setTimeout(()=>{if(b.isConnected){b.classList.remove("conf");b.textContent="Desativar"}},3000);return}
+  const {error}=await SB.from("cupons").update({ativo:false}).eq("codigo",b.dataset.cpoff);aviso(error?"Não foi possível desativar":"Cupom desativado");cupons()});
+$("#cpCriar").addEventListener("click",async()=>{
+  const er=$("#cpErr");er.hidden=true;const f=m=>{er.textContent=m;er.hidden=false};
+  const cod=$("#cpCod").value.trim().toUpperCase().replace(/\s/g,""),tipo=$("#cpTipo").value,vtx=$("#cpValor").value.replace(",","."),usos=parseInt($("#cpUsos").value.replace(/\D/g,""),10)||null;
+  if(!/^[A-Z0-9_-]{3,20}$/.test(cod))return f("Use de 3 a 20 letras ou números, sem espaço. Ex.: FAMILIA10");
+  let valor=tipo==="pct"?Math.round(parseFloat(vtx)):Math.round(parseFloat(vtx)*100);
+  if(!(valor>0)||(tipo==="pct"&&valor>100))return f(tipo==="pct"?"Digite a porcentagem, de 1 a 100.":"Digite o valor do desconto em reais.");
+  const b=$("#cpCriar");b.disabled=true;
+  let {error}=await SB.from("cupons").insert({codigo:cod,tipo,valor,evento:$("#cpEv").value||null,usos_max:usos});
+  if(error&&/duplicate|unique/i.test(error.message)){({error}=await SB.from("cupons").update({tipo,valor,evento:$("#cpEv").value||null,usos_max:usos,ativo:true}).eq("codigo",cod))}
+  b.disabled=false;
+  if(error)return f("Não foi possível criar o cupom.");
+  ["#cpCod","#cpValor","#cpUsos"].forEach(i=>$(i).value="");aviso("Cupom "+cod+" criado");cupons();
+});
+
 /* ---------- líder: editor de evento (tela cheia) ---------- */
 let editando=null,fotoNova=null,fotoTirada=false,fotoAtual="",minSel="Igreja toda";
 $("#edMins").innerHTML=Object.keys(MIN).filter(m=>m!=="Teste").map(m=>`<button type="button" class="chip" data-m="${esc(m)}" style="${cor(m)}" aria-pressed="false">${logo(m,"cl")}${esc(m)}</button>`).join("");
@@ -1350,6 +1546,7 @@ function abreEditor(e){
   $("#edData").value=e&&e.data||"";$("#edIni").value=e&&e.hora_ini||"";$("#edFim").value=e&&e.hora_fim||"";
   $("#edQuandoAntigo").hidden=!(e&&!e.data&&e.quando);$("#edQuandoAntigo").textContent=e&&e.quando?`Antes estava escrito: "${e.quando}". Escolha a data no calendário.`:"";
   $("#edLocal").value=e&&e.local||"";$("#edPreco").value=e?mascMoeda(e.preco_centavos):"";$("#edVagas").value=e&&e.vagas||"";$("#edAte").value=e&&e.inscricoes_ate||"";
+  $("#edPublico").value=e&&e.publico||"todos";$("#edIdMin").value=e&&e.idade_min!=null?e.idade_min:"";$("#edIdMax").value=e&&e.idade_max!=null?e.idade_max:"";$("#edGratis").value=e&&e.idade_gratis!=null?e.idade_gratis:"";
   $("#edDesc").value=e&&e.descricao||"";$("#edAtivo").checked=e?e.ativo:true;
   pintaFoto(fotoAtual);prevEd();
   mostra("editorView");try{history.pushState({ed:1},"")}catch(x){}
@@ -1371,7 +1568,8 @@ $("#edFoto").addEventListener("change",async e=>{
     fotoNova=await new Promise(ok=>c.toBlob(ok,"image/jpeg",.86));fotoTirada=false;fotoAtual=URL.createObjectURL(fotoNova);pintaFoto(fotoAtual);prevEd();
   }catch(x){edErro("Não foi possível abrir essa foto. Tente outra.")}
 });
-function dadosEd(){return{inscricoes_ate:$("#edAte").value||null,nome:$("#edNome").value.trim().replace(/\s+/g," "),ministerio:minSel,subtitulo:$("#edSub").value.trim()||null,data:$("#edData").value||null,hora_ini:$("#edIni").value||null,hora_fim:$("#edFim").value||null,local:$("#edLocal").value.trim()||null,preco_centavos:centDe($("#edPreco").value),vagas:parseInt($("#edVagas").value.replace(/\D/g,""),10)||null,descricao:$("#edDesc").value.trim()||null,ativo:$("#edAtivo").checked}}
+const numOuNulo=v=>{const d=String(v).replace(/\D/g,"");return d===""?null:parseInt(d,10)};
+function dadosEd(){return{inscricoes_ate:$("#edAte").value||null,publico:$("#edPublico").value,idade_min:numOuNulo($("#edIdMin").value),idade_max:numOuNulo($("#edIdMax").value),idade_gratis:numOuNulo($("#edGratis").value),nome:$("#edNome").value.trim().replace(/\s+/g," "),ministerio:minSel,subtitulo:$("#edSub").value.trim()||null,data:$("#edData").value||null,hora_ini:$("#edIni").value||null,hora_fim:$("#edFim").value||null,local:$("#edLocal").value.trim()||null,preco_centavos:centDe($("#edPreco").value),vagas:parseInt($("#edVagas").value.replace(/\D/g,""),10)||null,descricao:$("#edDesc").value.trim()||null,ativo:$("#edAtivo").checked}}
 function prevEd(){const d=dadosEd();d.slug="previa";d.nome=d.nome||"Nome do evento";d.imagem_url=fotoAtual||null;$("#edPrev").innerHTML=cartao(d).replace(/^<a /,"<div ").replace(/<\/a>$/,"</div>")}
 function edErro(m,id){$("#edErr").textContent=m;$("#edErr").hidden=false;const el=id&&$("#"+id);if(el){el.focus();el.scrollIntoView({block:"center",behavior:"smooth"})}else $("#edErr").scrollIntoView({block:"center",behavior:"smooth"})}
 $("#edSalvar").addEventListener("click",async()=>{
@@ -1380,6 +1578,7 @@ $("#edSalvar").addEventListener("click",async()=>{
   if(d.nome.length<3)return edErro("Digite o nome do evento.","edNome");
   if(!d.data)return edErro("Escolha a data do evento.","edData");
   if(d.preco_centavos<100)return edErro("O valor mínimo é R$ 1,00.","edPreco");
+  if(d.idade_min!=null&&d.idade_max!=null&&d.idade_min>d.idade_max)return edErro("A idade mínima precisa ser menor que a máxima.","edIdMin");
   if(d.inscricoes_ate&&d.inscricoes_ate>d.data)return edErro("A data limite das inscrições precisa ser até o dia do evento.","edAte");
   d.quando=quandoDe(d);
   const b=$("#edSalvar");b.disabled=true;b.textContent="Salvando…";
@@ -1576,7 +1775,9 @@ async function ingresso(){
   $("#tkQuando").textContent=[quandoDe({data:d.data,hora_ini:d.hora_ini,hora_fim:d.hora_fim}),d.local].filter(Boolean).join(" · ");
   $("#tkNome").textContent=d.nome;
   const st=$("#tkSt");
-  if(d.status!=="pago"){st.textContent="Pagamento ainda não confirmado";st.className="tkst pend";$("#tkQr").innerHTML=""}
+  $("#tkCanc").hidden=!(d.status!=="cancelado"&&!d.checkin_em&&!passou(d));
+  if(d.status==="cancelado"){st.textContent="Inscrição cancelada";st.className="tkst pend";$("#tkQr").innerHTML="";$("#tkWa").hidden=true}
+  else if(d.status!=="pago"){st.textContent="Pagamento ainda não confirmado";st.className="tkst pend";$("#tkQr").innerHTML=""}
   else{
     $("#tkQr").innerHTML=await qrSvg(linkIngresso(INGRESSO));
     if(d.checkin_em){st.textContent="Entrada registrada às "+new Date(d.checkin_em).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});st.className="tkst usado"}
@@ -1584,6 +1785,19 @@ async function ingresso(){
   }
   $("#tkWa").href="https://wa.me/?text="+encodeURIComponent(`Meu ingresso para *${d.evento_nome}*:\n${linkIngresso(INGRESSO)}`);
   document.title="Ingresso · "+d.evento_nome;
+  $("#tkCanc").onclick=()=>{$("#tkCancBox").hidden=false;$("#tkCanc").hidden=true;$("#tkCancTx").innerHTML=(d.status==="pago"?"Sua vaga será liberada e a organização vai devolver o valor pago. ":"")+"Para confirmar, digite os <b>4 últimos números do WhatsApp</b> usado na inscrição.";$("#tkTel4").focus()};
+  $("#tkCancOk").onclick=async()=>{
+    const t4=$("#tkTel4").value.replace(/\D/g,""),er=$("#tkCancErr");er.hidden=true;
+    if(t4.length!==4){er.textContent="Digite os 4 últimos números.";er.hidden=false;return}
+    const b=$("#tkCancOk");b.disabled=true;b.textContent="…";
+    let res="";try{res=await rpc("cancelar_inscricao",{p_id:INGRESSO,p_tel4:t4})}catch(e){res="rede"}
+    b.disabled=false;b.textContent="Cancelar";
+    const M={nao_confere:"Os números não conferem com o WhatsApp da inscrição.",ja_entrou:"Esta inscrição já teve a entrada registrada.",ja_passou:"O evento já passou.",ja_cancelada:"Esta inscrição já estava cancelada.",rede:"Sem conexão agora. Tente de novo."};
+    if(M[res]){er.textContent=M[res];er.hidden=false;return}
+    $("#tkCancBox").hidden=true;aviso(res==="cancelada_paga"?"Inscrição cancelada. A organização vai devolver o valor.":"Inscrição cancelada.");
+    try{localStorage.removeItem(PEND+d.evento)}catch(x){}
+    ingresso();
+  };
   mostra("ingressoView");
 }
 /* portaria */
