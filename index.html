@@ -789,10 +789,35 @@ body{background:var(--fundo)}
 .lcb p{margin:10px 0 0;color:#4B5563;font-size:15.5px;line-height:1.6}
 .lcwa{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:14px;border-radius:14px;background:#1FAF55;color:#fff;font:700 16px var(--f);text-decoration:none}
 .lcwa svg{width:20px;height:20px;fill:currentColor}
+
+/* ===== Área do líder: menu em lista, fácil de entender ===== */
+.lmenu{display:grid;gap:6px;margin-top:6px;text-align:left}
+.lgr{margin:14px 4px 4px;font:700 12px var(--f);letter-spacing:.14em;text-transform:uppercase;color:#6B7280}
+.lbox{border-radius:20px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(11,18,64,.06);overflow:hidden}
+.lit{display:flex;align-items:center;gap:14px;padding:14px 16px;color:var(--navy,#0B1240);text-decoration:none;min-height:68px}
+.lit+.lit{border-top:1px solid var(--line)}
+.lit:active{background:#F3F6FA}
+.lico{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#EAF4FB;color:var(--azul,#0E9BD3)}
+.lico svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ltx{flex:1;min-width:0}.ltx b{display:block;font:700 16.5px/1.25 var(--fm)}.ltx small{display:block;margin-top:2px;font-size:13.5px;line-height:1.35;color:#6B7280}
+.lit>i{font-style:normal;font-size:22px;color:#9CA3AF}
+/* ===== Gabinete mais limpo ===== */
+.gbkpis{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+.gbk{padding:12px 8px!important;text-align:center}
+.gbk span{font-size:11.5px!important;line-height:1.2;min-height:2.4em;display:flex!important;align-items:center;justify-content:center}.gbk b{font-size:24px!important}
+.gblab{display:block;margin:14px 2px 6px;font:700 12px var(--f);letter-spacing:.1em;text-transform:uppercase;color:#6B7280}
+.gbseg{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;overflow:visible!important;flex-wrap:wrap;margin:0!important}
+.gbseg .fchip{width:100%;justify-content:center;text-align:center;margin:0}
+.gbvz{display:grid;justify-items:center;gap:6px;padding:28px 18px!important;text-align:center;color:#6B7280}
+.gbvz svg{width:34px;height:34px;stroke:#9CA3AF;fill:none;stroke-width:1.8;stroke-linecap:round}
+.gbvz b{color:var(--navy,#0B1240);font-size:16.5px}
+.gbexp{margin-top:4px}
+.erroacao{display:flex;gap:10px;justify-content:center;margin-top:16px}
+#offbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:80;padding:12px 16px;border-radius:14px;background:#1F2937;color:#fff;font:600 14.5px var(--f);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-15";window.FI_VER=V;
+(function(){var V="2026-12-22-16";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -1033,11 +1058,13 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
   <header class="pgh"><a href="?lider" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Gabinete pastoral</h1></header>
   <div class="folha"><div class="dentro">
     <div class="gbkpis" id="gbKpis"></div>
-    <div class="exp"><button type="button" id="gbPlan"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar planilha</button><button type="button" id="gbPdf"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Imprimir / PDF</button></div>
-    <div class="filtros abas" id="gbPer"><button type="button" class="fchip" data-p="prox" aria-pressed="true">Próximas</button><button type="button" class="fchip" data-p="semana" aria-pressed="false">Esta semana</button><button type="button" class="fchip" data-p="mes" aria-pressed="false">Este mês</button><button type="button" class="fchip" data-p="passadas" aria-pressed="false">Já passaram</button></div>
-    <div class="filtros" id="gbCom"><button type="button" class="fchip" data-c="" aria-pressed="true">Todos</button><button type="button" class="fchip" data-c="emerson" aria-pressed="false">Pr. Emerson</button><button type="button" class="fchip" data-c="elyzabeth" aria-pressed="false">Miss. Elyzabeth</button><button type="button" class="fchip" data-c="ambos" aria-pressed="false">Os dois</button></div>
+
+    <span class="gblab">Período</span><div class="filtros abas gbseg" id="gbPer"><button type="button" class="fchip" data-p="prox" aria-pressed="true">Próximas</button><button type="button" class="fchip" data-p="semana" aria-pressed="false">Esta semana</button><button type="button" class="fchip" data-p="mes" aria-pressed="false">Este mês</button><button type="button" class="fchip" data-p="passadas" aria-pressed="false">Já passaram</button></div>
+    <span class="gblab">Com quem</span><div class="filtros gbseg" id="gbCom"><button type="button" class="fchip" data-c="" aria-pressed="true">Todos</button><button type="button" class="fchip" data-c="emerson" aria-pressed="false">Pr. Emerson</button><button type="button" class="fchip" data-c="elyzabeth" aria-pressed="false">Miss. Elyzabeth</button><button type="button" class="fchip" data-c="ambos" aria-pressed="false">Os dois</button></div>
     <div id="gbLista"></div>
     <p class="dica" style="margin-top:12px">Depois da conversa, toque em <b>Atendido</b> ou <b>Faltou</b>. Isso alimenta o relatório.</p>
+    <h2 class="lgr" style="margin-top:22px">Relatório</h2>
+    <div class="exp gbexp"><button type="button" id="gbPlan"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar planilha</button><button type="button" id="gbPdf"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Imprimir / PDF</button></div>
   </div></div>
 </section>
 <div id="gbPrint" aria-hidden="true"></div>
@@ -1047,7 +1074,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
   <div class="folha"><div class="dentro estado">
     <div class="selo espera"><svg viewBox="0 0 24 24"><path d="M12 8v5M12 16h.01"/><circle cx="12" cy="12" r="9"/></svg></div>
     <h2 id="erroTit">Inscrição não encontrada</h2><p id="erroTxt">Confira o link que você recebeu.</p>
-    <div class="acoes"><a class="send" href="./">Voltar ao início</a></div>
+    <div class="acoes"><button class="send" type="button" onclick="location.reload()">Tentar de novo</button><a class="ghost" href="./" style="display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:10px;text-decoration:none">Voltar ao início</a></div>
   </div></div>
 </section>
 
@@ -1056,15 +1083,14 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
   <div class="conteudo">
     <div class="barra"><span class="tag">LÍDER</span></div>
     <header class="topo"><div class="marca"><span class="fl" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><span class="nm"><small>AD FONTE DE VIDA</small><b>ITAPARICA</b></span></div></header>
-    <div class="saud"><span>Área da liderança</span><h1>O que vamos cuidar hoje?</h1><p>Não compartilhe este link.</p></div>
-    <nav class="grade g3" aria-label="Menu do líder">
-      <a class="ico" href="https://fontedevida-integracao.netlify.app/painel.html"><span class="cir"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></svg></span><span>Integração</span></a>
-      <a class="ico" href="?inscricoes&amp;admin"><span class="cir"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h8M8 17h5"/></svg></span><span>Inscrições</span></a>
-      <a class="ico" href="?agenda&amp;admin"><span class="cir"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="1.6"/></svg></span><span>Agenda</span></a>
-      <a class="ico" href="?aovivo&amp;admin"><span class="cir"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span>Ao vivo</span></a>
-      <a class="ico" href="https://fontedevida-integracao.netlify.app/?mesinha"><span class="cir"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10 18h4"/></svg></span><span>Mesinha</span></a>
-      <a class="ico" href="?gabinete"><span class="cir"><svg viewBox="0 0 24 24"><path d="M4 5.5h11a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3.5-3H12"/></svg></span><span>Gabinete</span></a>
-      <a class="ico" href="https://fontedevida-integracao.netlify.app/?mesinha&amp;jesus"><span class="cir"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 8.5h12"/></svg></span><span>Mesinha<br>Convertido</span></a>
+    <div class="saud"><span>Área da liderança</span><h1>O que vamos cuidar hoje?</h1><p>Escolha abaixo. Esta área é só para a liderança.</p></div>
+    <nav class="lmenu" aria-label="Menu do líder">
+      <h2 class="lgr">Visitantes</h2><div class="lbox">
+      <a class="lit" href="https://fontedevida-integracao.netlify.app/painel.html"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></svg></span><span class="ltx"><b>Painel da Integração</b><small>Ver quem chegou e mandar as boas-vindas</small></span><i aria-hidden="true">›</i></a><a class="lit" href="https://fontedevida-integracao.netlify.app/?mesinha"><span class="lico"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10 18h4"/></svg></span><span class="ltx"><b>Mesinha de cadastro</b><small>Abrir no celular ou tablet da recepção</small></span><i aria-hidden="true">›</i></a><a class="lit" href="https://fontedevida-integracao.netlify.app/?mesinha&amp;jesus"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 8.5h12"/></svg></span><span class="ltx"><b>Mesinha · aceitou Jesus</b><small>Cadastro de quem se converteu no culto</small></span><i aria-hidden="true">›</i></a></div>
+      <h2 class="lgr">Eventos e cultos</h2><div class="lbox">
+      <a class="lit" href="?inscricoes&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h8M8 17h5"/></svg></span><span class="ltx"><b>Inscrições</b><small>Criar eventos, ver pagamentos e a lista</small></span><i aria-hidden="true">›</i></a><a class="lit" href="?agenda&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="1.6"/></svg></span><span class="ltx"><b>Agenda da semana</b><small>Cultos, encontros e o post de cada evento</small></span><i aria-hidden="true">›</i></a><a class="lit" href="?aovivo&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span class="ltx"><b>Ao vivo</b><small>Colocar o link da transmissão</small></span><i aria-hidden="true">›</i></a></div>
+      <h2 class="lgr">Pastoral</h2><div class="lbox">
+      <a class="lit" href="?gabinete"><span class="lico"><svg viewBox="0 0 24 24"><path d="M4 5.5h11a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3.5-3H12"/></svg></span><span class="ltx"><b>Gabinete pastoral</b><small>Conversas marcadas com os pastores</small></span><i aria-hidden="true">›</i></a></div>
     </nav>
     <button class="sair" id="sair" type="button">Sair da conta</button>
     <footer class="shift"><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
@@ -1362,7 +1388,12 @@ function mostra(id){
 }
 function falha(t,x){$("#erroTit").textContent=t;$("#erroTxt").textContent=x||"";mostra("erroView")}
 let toastT;function aviso(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),2200)}
-async function rest(path,opt){const r=await fetch(API+"/rest/v1/"+path,Object.assign({headers:H,cache:"no-store"},opt||{}));if(!r.ok)throw new Error(r.status);return r.json()}
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+async function busca(url,opt,tentativas){let erro;for(let t=0;t<tentativas;t++){if(t)await espera([0,900,2500,5000][t]||5000);
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),t?15e3:10e3);
+  try{const r=await fetch(url,Object.assign({},opt,{signal:ac.signal}));clearTimeout(tm);if(r.ok)return r;if(r.status<500&&r.status!==429){const e=new Error(r.status);e.r=r;throw e}erro=new Error(r.status)}catch(e){clearTimeout(tm);if(e.r)throw e;erro=e}}
+  throw erro||new Error("rede")}
+async function rest(path,opt){const met=((opt&&opt.method)||"GET").toUpperCase();const r=await busca(API+"/rest/v1/"+path,Object.assign({headers:H,cache:"no-store"},opt||{}),met==="GET"?4:1);return r.status===204?null:r.json()}
 async function func(body){const r=await fetch(API+"/functions/v1/safe2pay",{method:"POST",headers:H,body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.erro||"erro"),{msg:d.erro,campo:d.campo});return d}
 const CAMPOS_PUB="slug,nome,quando,local,preco_centavos,ministerio,imagem_url,data,hora_ini,hora_fim,inscricoes_ate";
 const cartao=e=>{const q=quandoDe(e);return `<a class="evc" href="?inscricao=${esc(e.slug)}" style="${cor(e.ministerio)}">${e.imagem_url?`<div class="foto" style="background-image:url(&quot;${esc(e.imagem_url)}&quot;)"></div>`:`<div class="faixa"></div>`}<div class="in2"><span class="min">${logo(e.ministerio,"ml")}${esc(e.ministerio||"Igreja toda")}</span><div class="l1"><b>${esc(e.nome)}</b><span class="pr">${reaisC(e.preco_centavos)}</span></div>${q||e.local?`<div class="meta">${q?`<span class="pill">${ICO.cal}${esc(q)}</span>`:""}${e.local?`<span class="pill">${ICO.pin}${esc(e.local)}</span>`:""}</div>`:""}<span class="ir">Fazer inscrição →</span></div></a>`};
@@ -2048,6 +2079,10 @@ $("#prAdmLista").addEventListener("click",async e=>{
 let pedidoInstalar=null;
 const instalado=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+(function(){let b=null;const off=()=>{if(b)return;b=document.createElement("div");b.id="offbar";b.setAttribute("role","status");b.textContent="Sem internet agora. Assim que voltar, o app continua sozinho.";document.body.appendChild(b)};
+  const on=()=>{if(!b)return;b.remove();b=null;if(!$("#erroView").hidden)location.reload()};
+  window.addEventListener("offline",off);window.addEventListener("online",on);if(navigator.onLine===false)off();
+  setTimeout(()=>{const c=document.getElementById("carregando");if(c&&!c.classList.contains("sai")){c.classList.add("sai");setTimeout(()=>c.remove(),500)}},9000)})();
 
 addEventListener("appinstalled",()=>{$("#instalar").hidden=true;aviso("App instalado na sua tela inicial")});
 try{if(P.has("atalho"))localStorage.setItem("fi_atalho","1")}catch(e){}
@@ -2082,7 +2117,8 @@ function recupera(){
     if(l.length===1)location.href="?ingresso="+l[0].id;
   };
 }
-async function rpc(nome,corpo){const r=await fetch(API+"/rest/v1/rpc/"+nome,{method:"POST",headers:H,body:JSON.stringify(corpo)});if(!r.ok)throw new Error(r.status);return r.json()}
+const RPC_LEITURA=new Set(["lideres_publicos","agenda_ocupados","meu_agendamento","evento_vagas","nomes_inscricao","ingresso","agenda_horarios","recuperar_ingresso","inscricao_status","portaria_lista","safe2pay_final"]);
+async function rpc(nome,corpo){const r=await busca(API+"/rest/v1/rpc/"+nome,{method:"POST",headers:H,body:JSON.stringify(corpo)},RPC_LEITURA.has(nome)?4:1);return r.status===204?null:r.json()}
 let _qrLib=null;
 function carregaQR(){if(window.qrcode)return Promise.resolve();if(_qrLib)return _qrLib;_qrLib=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});return _qrLib}
 async function qrSvg(txt){await carregaQR();const q=qrcode(0,"M");q.addData(txt);q.make();return q.createSvgTag({cellSize:6,margin:0,scalable:true}).replace(/fill="#000000"/g,'fill="#0F2A52"')}
@@ -2304,8 +2340,9 @@ function gbFiltra(){
 }
 async function gabinete(){
   const sb=await conecta();if(!sb)return;
-  const {data,error}=await sb.from("agendamentos").select("*").order("data").order("hora").limit(5000);
-  if(error){falha("Sem acesso","Só a liderança vê o gabinete pastoral.");return}
+  let data=null,error=null;
+  for(let t=0;t<3;t++){if(t)await espera(t*1500);const x=await sb.from("agendamentos").select("*").order("data").order("hora").limit(5000);data=x.data;error=x.error;if(!error)break;if(error.code==="42501"||/permission|JWT/i.test(error.message||""))break}
+  if(error){if(/permission|42501|JWT/i.test((error.code||"")+(error.message||"")))falha("Sem acesso","Só quem tem acesso ao gabinete vê esta tela.");else if(!gbTodas.length)falha("Sem conexão","Confira a internet e toque em Tentar de novo.");return}
   gbTodas=data||[];pintaGb();if($("#gabineteView").hidden)mostra("gabineteView");
   if(!gabinete._ao){gabinete._ao=1;sb.channel("gab").on("postgres_changes",{event:"*",schema:"public",table:"agendamentos"},()=>gabinete()).subscribe()}
 }
@@ -2320,7 +2357,7 @@ function pintaGb(){
     const st=a.status,w=a.telefone;
     html+=`<div class="gbit" data-id="${esc(a.id)}"><div class="hr">${hhmm(a.hora)}<small>${st==="marcado"?"":({atendido:"✓ feito",faltou:"faltou",cancelado:"cancelada"})[st]}</small></div><div><b>${esc(a.nome)}</b><div class="sub"><span class="gbtag${a.com==="ambos"?" amb":""}">${esc(COM[a.com])}</span>${st!=="marcado"?`<span class="gbtag st-${st}">${({atendido:"Atendido",faltou:"Faltou",cancelado:"Cancelado"})[st]}</span>`:""}${a.primeira_vez?`<span class="gbtag novo">1ª conversa</span>`:""}</div>${a.assunto?`<p>${esc(a.assunto)}</p>`:""}
     <div class="gbac"><a class="wa" href="https://wa.me/55${esc(w)}?text=${encodeURIComponent(`Olá, ${a.nome.split(" ")[0]}! Aqui é do gabinete pastoral da AD Fonte de Vida Itaparica. Confirmando a sua conversa ${diaLongo(a.data)} às ${hhmm(a.hora)}, com ${COM[a.com]}. Até lá!`)}" target="_blank" rel="noopener">${WA}WhatsApp</a>${st==="marcado"?`<button class="ok" data-st="atendido">Atendido</button><button class="fal" data-st="faltou">Faltou</button><button data-st="cancelado">Cancelar</button>`:`<button data-st="marcado">Desfazer</button>`}</div></div></div>`});
-  $("#gbLista").innerHTML=html||`<div class="vazio">${gbPer==="prox"?"Nenhuma conversa marcada ainda.<br>O link para marcar está na Integração do app.":"Nada neste período."}</div>`;
+  $("#gbLista").innerHTML=html||`<div class="vazio gbvz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>${gbPer==="prox"?"<b>Nenhuma conversa marcada ainda</b>Quando alguém marcar pelo app, aparece aqui na hora.":"<b>Nada neste período</b>Escolha outro período acima."}</div>`;
 }
 document.addEventListener("click",async e=>{
   const pb=e.target.closest("#gbPer .fchip");if(pb){gbPer=pb.dataset.p;pintaGb();return}
