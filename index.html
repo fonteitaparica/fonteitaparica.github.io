@@ -613,7 +613,7 @@ body{background:var(--fundo)}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-17-7";window.FI_VER=V;
+(function(){var V="2026-12-22-1";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -852,7 +852,8 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     </div>
     <div class="edsec"><h3><i>3</i>Valor e vagas</h3>
       <div class="grid2"><div class="field"><label for="edPreco">Valor por pessoa</label><div class="moeda"><span>R$</span><input class="in" id="edPreco" inputmode="numeric" placeholder="0,00"></div></div><div class="field"><label for="edVagas">Vagas <small>(opcional)</small></label><input class="in" id="edVagas" inputmode="numeric" maxlength="5" placeholder="Sem limite"></div></div>
-      <p class="dica">Quando as vagas acabam, a inscrição fecha sozinha.</p>
+      <div class="field"><label for="edAte">Inscrições até <small>(opcional)</small></label><input class="in" id="edAte" type="date"></div>
+      <p class="dica">Quando as vagas acabam ou passa a data limite, a inscrição fecha sozinha.</p>
     </div>
     <div class="edsec"><h3><i>4</i>Detalhes</h3>
       <div class="field"><label for="edDesc">O que a pessoa precisa saber <small>(opcional)</small></label><textarea class="in" id="edDesc" maxlength="1500" placeholder="Ex.: o que está incluso, o que levar, regras de idade, horário de saída…"></textarea></div>
@@ -1027,7 +1028,9 @@ function quandoDe(e){
   return t;
 }
 const passou=e=>!!(e.data&&e.data<hojeISO());
-const FILTRO_DATA=()=>`&or=(data.is.null,data.gte.${hojeISO()})`;
+const fechou=e=>passou(e)||!!(e.inscricoes_ate&&e.inscricoes_ate<hojeISO());
+const dm=iso=>iso?iso.slice(8,10)+"/"+iso.slice(5,7):"";
+const FILTRO_DATA=()=>`&and=(or(data.is.null,data.gte.${hojeISO()}),or(inscricoes_ate.is.null,inscricoes_ate.gte.${hojeISO()}))`;
 let ev=null;
 const VIEWS=["erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
 const T0=Date.now();
@@ -1043,7 +1046,7 @@ function falha(t,x){$("#erroTit").textContent=t;$("#erroTxt").textContent=x||"";
 let toastT;function aviso(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),2200)}
 async function rest(path,opt){const r=await fetch(API+"/rest/v1/"+path,Object.assign({headers:H,cache:"no-store"},opt||{}));if(!r.ok)throw new Error(r.status);return r.json()}
 async function func(body){const r=await fetch(API+"/functions/v1/safe2pay",{method:"POST",headers:H,body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.erro||"erro"),{msg:d.erro,campo:d.campo});return d}
-const CAMPOS_PUB="slug,nome,quando,local,preco_centavos,ministerio,imagem_url,data,hora_ini,hora_fim";
+const CAMPOS_PUB="slug,nome,quando,local,preco_centavos,ministerio,imagem_url,data,hora_ini,hora_fim,inscricoes_ate";
 const cartao=e=>{const q=quandoDe(e);return `<a class="evc" href="?inscricao=${esc(e.slug)}" style="${cor(e.ministerio)}">${e.imagem_url?`<div class="foto" style="background-image:url(&quot;${esc(e.imagem_url)}&quot;)"></div>`:`<div class="faixa"></div>`}<div class="in2"><span class="min">${logo(e.ministerio,"ml")}${esc(e.ministerio||"Igreja toda")}</span><div class="l1"><b>${esc(e.nome)}</b><span class="pr">${reaisC(e.preco_centavos)}</span></div>${q||e.local?`<div class="meta">${q?`<span class="pill">${ICO.cal}${esc(q)}</span>`:""}${e.local?`<span class="pill">${ICO.pin}${esc(e.local)}</span>`:""}</div>`:""}<span class="ir">Fazer inscrição →</span></div></a>`};
 
 /* ---------- início ---------- */
@@ -1112,7 +1115,7 @@ async function hub(){
 
 /* ---------- página do evento ---------- */
 async function carregaEvento(){
-  const d=await rest(`eventos?select=slug,nome,subtitulo,descricao,quando,local,preco_centavos,vagas,ministerio,imagem_url,data,hora_ini,hora_fim&ativo=eq.true&slug=eq.${encodeURIComponent(SLUG)}`);
+  const d=await rest(`eventos?select=slug,nome,subtitulo,descricao,quando,local,preco_centavos,vagas,ministerio,imagem_url,data,hora_ini,hora_fim,inscricoes_ate&ativo=eq.true&slug=eq.${encodeURIComponent(SLUG)}`);
   return d&&d[0]||null;
 }
 function pintaEvento(){
@@ -1122,7 +1125,7 @@ function pintaEvento(){
   $("#evNome").textContent=ev.nome;
   $("#evSub").textContent=ev.subtitulo||"";$("#evSub").hidden=!ev.subtitulo;
   const q=quandoDe(ev);
-  $("#evChips").innerHTML=[q?`<span class="pill">${ICO.cal}${esc(q)}</span>`:"",ev.local?`<span class="pill">${ICO.pin}${esc(ev.local)}</span>`:""].join("");
+  $("#evChips").innerHTML=[q?`<span class="pill">${ICO.cal}${esc(q)}</span>`:"",ev.local?`<span class="pill">${ICO.pin}${esc(ev.local)}</span>`:"",ev.inscricoes_ate?`<span class="pill">Inscrições até ${dm(ev.inscricoes_ate)}</span>`:""].join("");
   $("#evPreco").textContent=reais(ev.preco_centavos);
   if(ev.imagem_url){$("#evFoto").src=ev.imagem_url;$("#evFoto").hidden=false}
   if(ev.descricao){$("#evDesc").textContent=ev.descricao;$("#evDesc").hidden=false}
@@ -1273,7 +1276,7 @@ const SITE=location.origin+location.pathname.replace(/[^/]*$/,"");
 let eventos=[],aba="abertos",contas={pg:{},pd:{},soma:{}};
 const slugify=t=>t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,30);
 async function copia(t,msg){try{await navigator.clipboard.writeText(t);aviso(msg||"Copiado")}catch(e){prompt("Copie:",t)}}
-const grupoDe=e=>e.arquivado?"arquivados":(!e.ativo||passou(e))?"encerrados":"abertos";
+const grupoDe=e=>e.arquivado?"arquivados":(!e.ativo||fechou(e))?"encerrados":"abertos";
 function msgEvento(e){const q=quandoDe(e);return `*${e.nome}*${q?"\n"+q:""}${e.local?" · "+e.local:""}\n\nInscrições abertas! Garanta sua vaga pelo link:\n${SITE}${e.slug}`}
 async function admin(){
   const sb=await conecta();if(!sb)return;
@@ -1345,7 +1348,7 @@ function abreEditor(e){
   $("#edNome").value=e?e.nome:"";$("#edSub").value=e&&e.subtitulo||"";
   $("#edData").value=e&&e.data||"";$("#edIni").value=e&&e.hora_ini||"";$("#edFim").value=e&&e.hora_fim||"";
   $("#edQuandoAntigo").hidden=!(e&&!e.data&&e.quando);$("#edQuandoAntigo").textContent=e&&e.quando?`Antes estava escrito: "${e.quando}". Escolha a data no calendário.`:"";
-  $("#edLocal").value=e&&e.local||"";$("#edPreco").value=e?mascMoeda(e.preco_centavos):"";$("#edVagas").value=e&&e.vagas||"";
+  $("#edLocal").value=e&&e.local||"";$("#edPreco").value=e?mascMoeda(e.preco_centavos):"";$("#edVagas").value=e&&e.vagas||"";$("#edAte").value=e&&e.inscricoes_ate||"";
   $("#edDesc").value=e&&e.descricao||"";$("#edAtivo").checked=e?e.ativo:true;
   pintaFoto(fotoAtual);prevEd();
   mostra("editorView");try{history.pushState({ed:1},"")}catch(x){}
@@ -1367,7 +1370,7 @@ $("#edFoto").addEventListener("change",async e=>{
     fotoNova=await new Promise(ok=>c.toBlob(ok,"image/jpeg",.86));fotoTirada=false;fotoAtual=URL.createObjectURL(fotoNova);pintaFoto(fotoAtual);prevEd();
   }catch(x){edErro("Não foi possível abrir essa foto. Tente outra.")}
 });
-function dadosEd(){return{nome:$("#edNome").value.trim().replace(/\s+/g," "),ministerio:minSel,subtitulo:$("#edSub").value.trim()||null,data:$("#edData").value||null,hora_ini:$("#edIni").value||null,hora_fim:$("#edFim").value||null,local:$("#edLocal").value.trim()||null,preco_centavos:centDe($("#edPreco").value),vagas:parseInt($("#edVagas").value.replace(/\D/g,""),10)||null,descricao:$("#edDesc").value.trim()||null,ativo:$("#edAtivo").checked}}
+function dadosEd(){return{inscricoes_ate:$("#edAte").value||null,nome:$("#edNome").value.trim().replace(/\s+/g," "),ministerio:minSel,subtitulo:$("#edSub").value.trim()||null,data:$("#edData").value||null,hora_ini:$("#edIni").value||null,hora_fim:$("#edFim").value||null,local:$("#edLocal").value.trim()||null,preco_centavos:centDe($("#edPreco").value),vagas:parseInt($("#edVagas").value.replace(/\D/g,""),10)||null,descricao:$("#edDesc").value.trim()||null,ativo:$("#edAtivo").checked}}
 function prevEd(){const d=dadosEd();d.slug="previa";d.nome=d.nome||"Nome do evento";d.imagem_url=fotoAtual||null;$("#edPrev").innerHTML=cartao(d).replace(/^<a /,"<div ").replace(/<\/a>$/,"</div>")}
 function edErro(m,id){$("#edErr").textContent=m;$("#edErr").hidden=false;const el=id&&$("#"+id);if(el){el.focus();el.scrollIntoView({block:"center",behavior:"smooth"})}else $("#edErr").scrollIntoView({block:"center",behavior:"smooth"})}
 $("#edSalvar").addEventListener("click",async()=>{
@@ -1376,6 +1379,7 @@ $("#edSalvar").addEventListener("click",async()=>{
   if(d.nome.length<3)return edErro("Digite o nome do evento.","edNome");
   if(!d.data)return edErro("Escolha a data do evento.","edData");
   if(d.preco_centavos<100)return edErro("O valor mínimo é R$ 1,00.","edPreco");
+  if(d.inscricoes_ate&&d.inscricoes_ate>d.data)return edErro("A data limite das inscrições precisa ser até o dia do evento.","edAte");
   d.quando=quandoDe(d);
   const b=$("#edSalvar");b.disabled=true;b.textContent="Salvando…";
   const sai=m=>{b.disabled=false;b.textContent="Salvar evento";return edErro(m)};
@@ -1699,7 +1703,7 @@ $("#sair").addEventListener("click",async()=>{try{const sb=await sbBase();await 
   if(!SLUG){home();return}
   try{ev=await carregaEvento()}catch(e){erroRede();return}
   if(VOLTA){volta();return}
-  if(!ev||passou(ev)){falha("Inscrições encerradas","Esta inscrição não está aberta no momento.");return}
+  if(!ev||fechou(ev)){falha("Inscrições encerradas",ev&&ev.inscricoes_ate&&!passou(ev)?`As inscrições foram até ${dm(ev.inscricoes_ate)}.`:"Esta inscrição não está aberta no momento.");return}
   pintaEvento();mostra("formView");vagas();
   const pd=pendente();if(pd){const v=document.createElement("a");v.className="aviso";v.href=`?inscricao=${SLUG}&volta=${pd}`;v.style.cssText="display:block;text-decoration:none";v.innerHTML="Você já começou uma inscrição aqui. <b>Ver se o pagamento foi confirmado ›</b>";$("#fCard").before(v)}
 })();
