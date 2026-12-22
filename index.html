@@ -954,16 +954,24 @@ img,video,svg{max-width:100%}
 .rgit{display:grid;grid-template-columns:48px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.rgh{font:700 13px var(--fm);color:#6B7280;padding-top:2px}
 .rgit small{display:block;color:#0B5C99;font:700 12px var(--f)}.rgit p{margin:2px 0 0;color:#374151;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.rgit p b{color:var(--navy)}
 .avisosig{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:14px 0 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--navy);font:600 14.5px var(--f);cursor:pointer}.avisosig[hidden]{display:none}.avisosig svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== aparência ===== */
+html.grande body{zoom:1.14;width:87.72%}
+html.escuro{filter:invert(1) hue-rotate(180deg);background:var(--fundo,#F6F8FB)}html.grande{background:var(--fundo,#F6F8FB)}
+html.escuro img,html.escuro video,html.escuro iframe,html.escuro .tkqr,html.escuro .ofqr,html.escuro .pxqr,html.escuro #pixQr,html.escuro [style*="background-image"],html.escuro .rcjan,html.escuro .lcf,html.escuro .agpostg img,html.escuro .sairlogo,html.escuro .lcwa,html.escuro .send,html.escuro .etp[aria-pressed="true"],html.escuro .eswa,html.escuro .wa{filter:invert(1) hue-rotate(180deg)}
+html.escuro .lcf img,html.escuro .rcjan img,html.escuro .lcwa svg,html.escuro .eswa svg{filter:none}
+#aparTema .fchip[aria-pressed="true"],#aparLetra .fchip[aria-pressed="true"]{background:var(--azul,#0E9BD3);border-color:var(--azul,#0E9BD3);color:#fff}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-26";window.FI_VER=V;
+(function(){var V="2026-12-22-27";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
 var u=new URL(location.href);u.searchParams.set("v",m[1]);location.replace(u.toString());}}).catch(function(){});}
 confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})();
-</script><script>try{var H=document.documentElement;if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)H.classList.add("pwa");if(sessionStorage.getItem("fi_ab"))H.classList.add("ja");else sessionStorage.setItem("fi_ab","1")}catch(e){}</script></head>
+</script><script>try{var H=document.documentElement;if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)H.classList.add("pwa");if(sessionStorage.getItem("fi_ab"))H.classList.add("ja");else sessionStorage.setItem("fi_ab","1")}catch(e){}</script><script>(function(){try{var t=localStorage.getItem("fi_tema")||"auto",l=localStorage.getItem("fi_letra")||"normal",h=document.documentElement;var esc=t==="escuro"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);h.classList.toggle("escuro",esc);h.classList.toggle("grande",l==="grande")}catch(e){}})();</script>
+</head>
 <body>
 <!-- ABERTURA -->
 <div id="carregando" aria-label="Carregando"><div class="abre2" aria-hidden="true"><div class="halo"><i></i><i></i><i></i><span class="raios"></span><span class="lg"></span></div><div class="wm"><small>AD FONTE DE VIDA</small><b>ITAPARICA</b></div><span class="barrinha"><i></i></span></div><div class="pw">Tecnologia <span class="sa"><img src="shift-s.png" alt="">Shift <u>Apps</u></span></div></div>
@@ -990,6 +998,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <a class="ico" href="?escalas"><span class="cir"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6"/></svg></span><span>Servos</span></a>
     </nav>
     
+    <button class="avisosig" id="aparBtn" type="button"><svg viewBox="0 0 24 24"><path d="M4 19l5-14h2l5 14M6.5 13h7"/><path d="M17 19l2.5-7 2.5 7M18 17h3"/></svg>Aparência: modo escuro e letras maiores</button>
     <button class="avisosig" id="avisosIgreja" type="button" hidden><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Receber avisos de novas inscrições</button>
     <button class="instalar" id="instalar" type="button" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar o app</button>
     <footer class="shift"><a href="?privacidade" class="privlink">Privacidade e uso dos seus dados</a><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
@@ -1236,6 +1245,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
 </section>
 <div id="sairBox" class="sairbox" hidden role="dialog" aria-modal="true" aria-labelledby="sairTit"><div class="sairfolha"><span class="sairlogo" aria-hidden="true"></span><h2 id="sairTit">Sair do app?</h2><p id="sairTxt">Você pode voltar quando quiser pelo ícone da Fonte.</p><button type="button" class="send" id="sairFica">Continuar no app</button><button type="button" class="sairsim" id="sairSim">Sair</button></div></div>
 <div id="blBox" class="sairbox" hidden role="dialog" aria-modal="true" aria-labelledby="blTit"><div class="sairfolha rmfolha"><h2 id="blTit">Bloquear um dia</h2><p>Nesse dia ninguém consegue marcar conversa pelo app.</p><span class="gblab">Com quem</span><div class="rmhoras" id="blCom"><button type="button" class="fchip" data-bc="emerson">Pr. Emerson</button><button type="button" class="fchip" data-bc="elyzabeth">Miss. Elyzabeth</button><button type="button" class="fchip" data-bc="ambos" style="grid-column:1/3">Os dois</button></div><span class="gblab">Dia</span><div class="rmdias" id="blDias"></div><div class="field"><label for="blMot">Motivo <small>(opcional, só a liderança vê)</small></label><input class="in" id="blMot" placeholder="Ex.: Viagem"></div><p class="err" id="blErr" hidden></p><button type="button" class="send" id="blOk" disabled>Bloquear</button><button type="button" class="sairsim" id="blFecha" style="color:var(--navy)">Voltar</button></div></div>
+<div id="aparBox" class="sairbox" hidden role="dialog" aria-modal="true" aria-labelledby="aparTit"><div class="sairfolha rmfolha"><h2 id="aparTit">Aparência</h2><span class="gblab">Cores</span><div class="rmhoras" id="aparTema" style="grid-template-columns:repeat(3,1fr)"><button type="button" class="fchip" data-t="auto">Automático</button><button type="button" class="fchip" data-t="claro">Claro</button><button type="button" class="fchip" data-t="escuro">Escuro</button></div><p class="dica">Automático segue o modo do seu celular.</p><span class="gblab">Tamanho das letras</span><div class="rmhoras" id="aparLetra"><button type="button" class="fchip" data-l="normal">Normal</button><button type="button" class="fchip" data-l="grande">Maiores</button></div><button type="button" class="send" id="aparOk" style="margin-top:8px">Pronto</button></div></div>
 <div id="rmBox" class="sairbox" hidden role="dialog" aria-modal="true" aria-labelledby="rmTit"><div class="sairfolha rmfolha"><h2 id="rmTit">Remarcar conversa</h2><p id="rmQuem"></p><span class="gblab">Novo dia</span><div class="rmdias" id="rmDias"></div><span class="gblab">Horário</span><div class="rmhoras" id="rmHoras"><p class="dica">Escolha o dia primeiro.</p></div><p class="err" id="rmErr" hidden></p><button type="button" class="send" id="rmOk" disabled>Remarcar</button><button type="button" class="sairsim" id="rmFecha" style="color:var(--navy)">Voltar</button></div></div>
 <div class="recorte" id="recorte" hidden role="dialog" aria-modal="true" aria-label="Ajustar a foto"><div class="rctop"><button type="button" id="rcCancela">Cancelar</button><b>Ajustar a foto</b><span style="width:70px"></span></div><div class="rcarea"><div class="rcjan" id="rcJan"><img id="rcImg" alt=""></div></div><div class="rcbase"><p>Arraste para posicionar. Use dois dedos ou a barra para aproximar.</p><input type="range" id="rcZoom" min="1" max="4" step="0.01" value="1" aria-label="Aproximar"><button type="button" class="send" id="rcOk">Usar esta foto</button></div></div>
 <!-- ORAÇÃO -->
@@ -2247,6 +2257,16 @@ async function botaoLembrete(btn,ref){if(!btn)return;if(!pushOk()){btn.hidden=tr
 async function botaoAvisosGerais(){const b=$("#avisosIgreja");if(!b||!pushOk())return;
   try{const sub=await minhaAssinatura(false);if(sub){const st=await rpc("push_status",{p_endpoint:sub.endpoint});if(st&&st.geral){b.hidden=true;return}}}catch(e){}
   b.hidden=false;b.onclick=async()=>{b.disabled=true;try{await ligaAvisos(null,true);b.innerHTML="✓ Você vai receber as novidades da igreja";aviso("Avisos ligados ✓")}catch(e){b.disabled=false;aviso(e.message==="negado"?"Permita as notificações do app nas configurações do celular.":"Não foi possível ligar agora.")}}}
+
+/* ---------- aparência: modo escuro e letras maiores ---------- */
+function aplicaApar(){const t=localStorage.getItem("fi_tema")||"auto",l=localStorage.getItem("fi_letra")||"normal",h=document.documentElement;
+  const esc=t==="escuro"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);h.classList.toggle("escuro",esc);h.classList.toggle("grande",l==="grande");
+  document.querySelectorAll("#aparTema .fchip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));document.querySelectorAll("#aparLetra .fchip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l))}
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",aplicaApar)}catch(e){}
+$("#aparBtn").addEventListener("click",()=>{aplicaApar();$("#aparBox").hidden=false});
+$("#aparTema").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;try{localStorage.setItem("fi_tema",b.dataset.t)}catch(x){}aplicaApar()});
+$("#aparLetra").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;try{localStorage.setItem("fi_letra",b.dataset.l)}catch(x){}aplicaApar()});
+$("#aparOk").addEventListener("click",()=>$("#aparBox").hidden=true);$("#aparBox").addEventListener("click",e=>{if(e.target.id==="aparBox")$("#aparBox").hidden=true});
 /* ---------- escala de servos ---------- */
 const ES_RAPIDO=["Recepção","Som","Mídia","Louvor","Kids","Estacionamento","Intercessão","Limpeza","Segurança","Santa Ceia"];
 let esSB=null,esTodas=[],esAtual=null,esFuncs=[];
