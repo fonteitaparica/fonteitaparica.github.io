@@ -24,10 +24,10 @@
 <link rel="manifest" href="app.webmanifest"><link rel="icon" href="icone-v2-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://pplhwupjbrtzqdwzlcem.supabase.co" crossorigin><link rel="dns-prefetch" href="https://pplhwupjbrtzqdwzlcem.supabase.co"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=2026-12-22-1447">
+<link rel="stylesheet" href="app.css?v=2026-12-22-1515">
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-1447";window.FI_VER=V;
+(function(){var V="2026-12-22-1515";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -48,6 +48,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <section class="carr" id="carr" hidden aria-roledescription="carrossel" aria-label="Inscrições e programações"><div class="carrTrilho" id="carrTrilho"></div><button type="button" class="carrSeta ant" id="carrAnt" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="carrSeta prox" id="carrProx" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="carrDots" id="carrDots" aria-hidden="true"></div></section>
     <p class="rot" id="rotPx" hidden>Próximo culto</p>
     <a class="proximo" id="proximo" href="?agenda" hidden><span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="tx"><small>PRÓXIMO CULTO</small><b id="pxTit"></b><em id="pxQuando"></em></span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    <a class="vdia" id="vdia" href="?biblia" hidden><small>VERSÍCULO DO DIA</small><q id="vdTxt"></q><span><cite id="vdRef"></cite><em>Leitura de hoje ›</em></span></a>
     <div id="mural" hidden><p class="rot">Avisos</p><div id="muralLista"></div></div>
     <p class="rot">Acesso rápido</p>
     <nav class="grade g3" aria-label="Menu">
@@ -340,18 +341,73 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
 <section id="ofertasView" class="pg" hidden>
   <header class="pgh"><a href="./" id="ofVolta" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Dízimos e ofertas</h1></header>
   <div class="folha"><div class="dentro">
-    <h2 class="tit">Contribua com a obra</h2>
-    <p class="lead">“Cada um dê conforme determinou em seu coração, não com pesar ou por obrigação, pois Deus ama quem dá com alegria.” (2 Coríntios 9:7)</p>
-    <div id="ofBox"></div>
-    <form id="ofAdm" hidden novalidate class="ofadm">
-      <h2 class="lgr">Dados do Pix da igreja</h2>
-      <div class="field"><label for="ofChave">Chave Pix</label><input class="in" id="ofChave" placeholder="CNPJ, e-mail, telefone ou chave aleatória"></div>
-      <div class="field"><label for="ofNome">Nome do recebedor</label><input class="in" id="ofNome" maxlength="25" placeholder="Como aparece no banco"></div>
-      <div class="field"><label for="ofCidade">Cidade</label><input class="in" id="ofCidade" maxlength="15" value="VILA VELHA"></div>
-      <p class="err" id="ofErr" hidden></p>
-      <button class="send" type="submit">Salvar dados do Pix</button>
+    <div id="ofPub">
+    <p class="ofvers">“Cada um dê conforme determinou em seu coração, não com pesar ou por obrigação, pois Deus ama quem dá com alegria.” <cite>2 Coríntios 9:7</cite></p>
+    <form id="ofForm" novalidate>
+      <div class="ofseg" id="ofTipo" role="group" aria-label="Tipo"><button type="button" data-t="dizimo" aria-pressed="true">Dízimo</button><button type="button" data-t="oferta" aria-pressed="false">Oferta</button><button type="button" data-t="missoes" aria-pressed="false">Missões</button></div>
+      <div class="field"><span class="lab">Valor</span><div class="ofvals" id="ofVals"><button type="button" data-v="2000">R$ 20</button><button type="button" data-v="5000">R$ 50</button><button type="button" data-v="10000">R$ 100</button><button type="button" data-v="20000">R$ 200</button></div>
+        <div class="moeda"><span>R$</span><input class="in" id="ofValor" inputmode="decimal" placeholder="Outro valor" autocomplete="off"></div></div>
+      <div class="field"><label for="ofNomeC">Nome completo</label><input class="in" id="ofNomeC" autocomplete="name" autocapitalize="words"></div>
+      <div class="grid2"><div class="field"><label for="ofCpf">CPF</label><input class="in" id="ofCpf" inputmode="numeric" placeholder="000.000.000-00"></div><div class="field"><label for="ofTel">WhatsApp</label><input class="in" id="ofTel" type="tel" inputmode="numeric" placeholder="(27) 99999-9999"></div></div>
+      <div class="field"><label for="ofEmail">E-mail <small>(o comprovante vai para ele)</small></label><input class="in" id="ofEmail" type="email" inputmode="email" autocapitalize="off" autocomplete="email"></div>
+      <label class="orchk"><input type="checkbox" id="ofLembra" checked> Lembrar meus dados neste celular</label>
+      <p class="err" id="ofErr2" hidden></p>
+      <button class="send" type="button" id="ofPix"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l4.5 4.5a2 2 0 0 1 0 2.8L12 14.8 7.5 10.3a2 2 0 0 1 0-2.8zM12 9.2l4.5 4.5a2 2 0 0 1 0 2.8L12 21l-4.5-4.5a2 2 0 0 1 0-2.8z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Contribuir com Pix</button>
+      <button class="ghost" type="button" id="ofCartao">Contribuir com cartão de crédito</button>
+      <p class="seguro"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pagamento seguro pela Safe2Pay · comprovante na hora</p>
     </form>
+    <div id="ofPixBox" hidden class="ofpix">
+      <h2 class="tit" style="text-align:center">Pague com Pix</h2>
+      <p class="dica" style="text-align:center" id="ofPixValor"></p>
+      <div class="ofqr" id="ofQr2"></div>
+      <button class="send" type="button" id="ofCopia2">Copiar Pix copia e cola</button>
+      <p class="ofesp"><span class="giro"></span>Aguardando o pagamento… o comprovante aparece aqui sozinho.</p>
+      <button class="ghost" type="button" id="ofCancelaPix">Voltar</button>
+    </div>
+    <details class="ofmeus"><summary>Minhas contribuições</summary>
+      <div id="ofLocal"></div>
+      <p class="dica">Para ver todas, informe o WhatsApp e o e-mail usados.</p>
+      <div class="grid2"><input class="in" id="ofBTel" type="tel" inputmode="numeric" placeholder="WhatsApp"><input class="in" id="ofBEmail" type="email" inputmode="email" autocapitalize="off" placeholder="E-mail"></div>
+      <button class="ghost" type="button" id="ofBusca" style="margin-top:10px">Ver minhas contribuições</button>
+      <div id="ofHist"></div>
+    </details>
+    <div id="ofBox"></div>
+    </div>
+    <div id="ofAdmBox" hidden>
+      <h2 class="lgr">Relatório da tesouraria</h2>
+      <div class="ofmes"><button type="button" id="trAnt" aria-label="Mês anterior">‹</button><b id="trMes"></b><button type="button" id="trProx" aria-label="Próximo mês">›</button></div>
+      <div id="trResumo"></div>
+      <button class="send" type="button" id="trPdf">Relatório do mês em PDF</button>
+      <form id="ofAdm" novalidate class="ofadm">
+        <h2 class="lgr">Pix direto da igreja (opcional)</h2>
+        <p class="dica">Aparece como alternativa para quem prefere transferir direto. Essas transferências não entram no relatório automático.</p>
+        <div class="field"><label for="ofChave">Chave Pix</label><input class="in" id="ofChave" placeholder="CNPJ, e-mail, telefone ou chave aleatória"></div>
+        <div class="field"><label for="ofNome">Nome do recebedor</label><input class="in" id="ofNome" maxlength="25"></div>
+        <div class="field"><label for="ofCidade">Cidade</label><input class="in" id="ofCidade" maxlength="15" value="VILA VELHA"></div>
+        <p class="err" id="ofErr" hidden></p>
+        <button class="ghost" type="submit">Salvar Pix direto</button>
+      </form>
+    </div>
   </div></div>
+</section>
+<section id="bibliaView" class="pg" hidden>
+  <header class="pgh"><a href="./" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Bíblia</h1></header>
+  <div class="folha"><div class="dentro">
+    <blockquote class="versiculo" id="bbVers"></blockquote>
+    <div class="ofseg bbplanos" id="bbPlano" role="group" aria-label="Plano de leitura"><button type="button" data-p="ano" aria-pressed="true">Bíblia em 1 ano</button><button type="button" data-p="nt" aria-pressed="false">Novo Testamento</button><button type="button" data-p="daniel" aria-pressed="false">Daniel · FNV</button></div>
+    <div id="bbBox"></div>
+  </div></div>
+</section>
+<section id="anivView" class="pg" hidden>
+  <header class="pgh"><a href="?lider" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Aniversariantes</h1></header>
+  <div class="folha"><div class="dentro">
+    <p class="lead">Quem faz aniversário nos próximos 7 dias. Toque para mandar uma palavra pelo WhatsApp.</p>
+    <div id="anBox"></div>
+  </div></div>
+</section>
+<section id="comprovanteView" class="pg" hidden>
+  <header class="pgh"><a href="?ofertas" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Comprovante</h1></header>
+  <div class="folha"><div class="dentro" id="cpBox"><div class="esq"><i></i><b></b><b class="c"></b></div></div></div>
 </section>
 <section id="avisosView" class="pg" hidden>
   <header class="pgh"><a href="?lider" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Mural de avisos</h1></header>
@@ -467,12 +523,12 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <h2 class="lgr">Visitantes</h2><div class="lbox">
       <a class="lit" data-perm="painel" href="painel.html"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 8a4.2 4.2 0 0 1 7.5 2.5c0 5.4-7.5 10-7.5 10z"/></svg></span><span class="ltx"><b>Painel da Integração</b><small>Ver quem chegou e mandar as boas-vindas</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="mesinha" href="https://fontedevida-integracao.netlify.app/?mesinha"><span class="lico"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10 18h4"/></svg></span><span class="ltx"><b>Mesinha de cadastro</b><small>Abrir no celular ou tablet da recepção</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="mesinha" href="https://fontedevida-integracao.netlify.app/?mesinha&amp;jesus"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 3v18M6 8.5h12"/></svg></span><span class="ltx"><b>Mesinha · aceitou Jesus</b><small>Cadastro de quem se converteu no culto</small></span><i aria-hidden="true">›</i></a></div>
       <h2 class="lgr">Eventos e cultos</h2><div class="lbox">
-      <a class="lit" data-perm="inscricoes" href="?inscricoes&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h8M8 17h5"/></svg></span><span class="ltx"><b>Inscrições</b><small>Criar eventos, ver pagamentos e a lista</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="agenda" href="?agenda&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="1.6"/></svg></span><span class="ltx"><b>Agenda da semana</b><small>Cultos, encontros e o post de cada evento</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="inscricoes" href="?avisos&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="ltx"><b>Mural de avisos</b><small>Recados na tela inicial do app</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="inscricoes" href="?ofertas&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 9a3.8 3.8 0 0 1 7 2.5C19 16.6 12 21 12 21z"/></svg></span><span class="ltx"><b>Dízimos e ofertas</b><small>Chave Pix da igreja no app</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="aovivo" href="?aovivo&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span class="ltx"><b>Ao vivo</b><small>Colocar o link da transmissão</small></span><i aria-hidden="true">›</i></a></div>
+      <a class="lit" data-perm="inscricoes" href="?inscricoes&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h8M8 17h5"/></svg></span><span class="ltx"><b>Inscrições</b><small>Criar eventos, ver pagamentos e a lista</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="agenda" href="?agenda&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="1.6"/></svg></span><span class="ltx"><b>Agenda da semana</b><small>Cultos, encontros e o post de cada evento</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="inscricoes" href="?avisos&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="ltx"><b>Mural de avisos</b><small>Recados na tela inicial do app</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="inscricoes" href="?ofertas&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 9a3.8 3.8 0 0 1 7 2.5C19 16.6 12 21 12 21z"/></svg></span><span class="ltx"><b>Tesouraria</b><small>Dízimos, ofertas e relatório do mês</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="aovivo" href="?aovivo&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span class="ltx"><b>Ao vivo</b><small>Colocar o link da transmissão</small></span><i aria-hidden="true">›</i></a></div>
       <h2 class="lgr">Liderança</h2><div class="lbox">
       <a class="lit" data-perm="inscricoes" href="?acessos&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="ltx"><b>Pessoas e acessos</b><small>Quem entra no app e o que cada um pode fazer</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="inscricoes" href="?registro&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="ltx"><b>Registro de alterações</b><small>Quem mudou o quê, com dia e hora</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="ministerios" href="?lideres"><span class="lico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6.1 4.4 1.7 5 4.8"/></svg></span><span class="ltx"><b>Líderes dos ministérios</b><small>Foto do casal, texto e quem entra no painel</small></span><i aria-hidden="true">›</i></a>
       <a class="lit" data-perm="escala" href="?escalas&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6"/></svg></span><span class="ltx"><b>Escala de servos</b><small>Quem serve em cada culto, com confirmação</small></span><i aria-hidden="true">›</i></a></div>
       <h2 class="lgr">Pastoral</h2><div class="lbox">
-      <a class="lit" data-perm="gabinete" href="?oracoes&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 3c-1 2-1 4 0 6M8 21l1.5-6L7 12.5 9 8h6l2 4.5-2.5 2.5L16 21"/></svg></span><span class="ltx"><b>Pedidos de oração</b><small>Pedidos que chegam pelo app, em sigilo</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="gabinete" href="?gabinete"><span class="lico"><svg viewBox="0 0 24 24"><path d="M4 5.5h11a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3.5-3H12"/></svg></span><span class="ltx"><b>Gabinete pastoral</b><small>Conversas marcadas com os pastores</small></span><i aria-hidden="true">›</i></a></div>
+      <a class="lit" href="?aniversarios&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M4 21h16M5 21v-7h14v7M5 17.5c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 5 0M12 14v-3M12 8.5c-1 0-1.6-.8-1.2-1.8L12 4l1.2 2.7c.4 1-.2 1.8-1.2 1.8z"/></svg></span><span class="ltx"><b>Aniversariantes da semana</b><small>Mandar uma palavra de bênção</small></span><i aria-hidden="true">›</i></a>      <a class="lit" data-perm="gabinete" href="?oracoes&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 3c-1 2-1 4 0 6M8 21l1.5-6L7 12.5 9 8h6l2 4.5-2.5 2.5L16 21"/></svg></span><span class="ltx"><b>Pedidos de oração</b><small>Pedidos que chegam pelo app, em sigilo</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="gabinete" href="?gabinete"><span class="lico"><svg viewBox="0 0 24 24"><path d="M4 5.5h11a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3.5-3H12"/></svg></span><span class="ltx"><b>Gabinete pastoral</b><small>Conversas marcadas com os pastores</small></span><i aria-hidden="true">›</i></a></div>
     </nav>
     <button class="sair" id="sair" type="button">Sair da conta</button>
     <footer class="shift"><a href="?privacidade" class="privlink">Privacidade e uso dos seus dados</a><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
@@ -761,7 +817,7 @@ const fechou=e=>passou(e)||!!(e.inscricoes_ate&&e.inscricoes_ate<hojeISO());
 const dm=iso=>iso?iso.slice(8,10)+"/"+iso.slice(5,7):"";
 const FILTRO_DATA=()=>`&teste=is.false&and=(or(data.is.null,data.gte.${hojeISO()}),or(inscricoes_ate.is.null,inscricoes_ate.gte.${hojeISO()}))`;
 let ev=null;
-const VIEWS=["registroView","acessosView","oracaoView","oracoesView","ofertasView","avisosView","privView","escView","servirView","mlView","conversaView","gabineteView","recView","pixView","erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
+const VIEWS=["bibliaView","anivView","comprovanteView","registroView","acessosView","oracaoView","oracoesView","ofertasView","avisosView","privView","escView","servirView","mlView","conversaView","gabineteView","recView","pixView","erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
 const T0=Date.now();
 function mostra(id){
   VIEWS.forEach(x=>{$("#"+x).hidden=x!==id});
@@ -787,7 +843,7 @@ const cartao=e=>{const q=quandoDe(e);return `<a class="evc" href="?inscricao=${e
 async function home(){
   mostra("homeView");
   const hr=new Date().getHours();$("#saud").textContent=hr<5?"Boa noite":hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite";
-  carrossel();proximoCulto();mural();botaoAvisosGerais();
+  carrossel();proximoCulto();versiculoHome();mural();botaoAvisosGerais();
   try{const l=await rest("eventos?select=slug&ativo=eq.true&teste=is.false&ministerio=neq.Teste"+FILTRO_DATA());if(l.length){$("#qtdEventos").textContent=l.length;$("#qtdEventos").hidden=false}}catch(e){}
 }
 
@@ -1226,17 +1282,149 @@ $("#orLista").addEventListener("click",async e=>{const c=e.target.closest("[data
 function crc16(s){let c=0xFFFF;for(let i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,"0")}
 function pixEstatico(chave,nome,cidade){const f=(id,v)=>id+String(v.length).padStart(2,"0")+v;const sem=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
   const mai=f("00","br.gov.bcb.pix")+f("01",chave);let p=f("00","01")+f("26",mai)+f("52","0000")+f("53","986")+f("58","BR")+f("59",sem(nome).slice(0,25))+f("60",sem(cidade).slice(0,15))+f("62",f("05","***"))+"6304";return p+crc16(p)}
-async function ofertas(){mostra("ofertasView");$("#ofBox").innerHTML=ESQ(1);let c={};
-  try{const l=await rest("fonte_config?select=chave,valor&chave=in.(pix_chave,pix_nome,pix_cidade)");(l||[]).forEach(x=>c[x.chave]=x.valor)}catch(e){}
-  if(ADMIN){const sb=await conecta();if(!sb)return;const eu=await meuPerfil(sb);if(eu&&eu.geral){$("#ofAdm").hidden=false;$("#ofVolta").setAttribute("href","?lider");$("#ofChave").value=c.pix_chave||"";$("#ofNome").value=c.pix_nome||"";$("#ofCidade").value=c.pix_cidade||"VILA VELHA";
+const FN_C=API+"/functions/v1/contribuicoes";
+const TIPO_NOME={dizimo:"Dízimo",oferta:"Oferta",missoes:"Oferta de missões"};
+const MET_NOME=m=>({pix:"Pix",credit_card:"Cartão de crédito",debit_card:"Cartão de débito"})[m]||"—";
+let ofTipo="dizimo",ofPoll=null;
+async function fnC(body){const r=await fetch(FN_C,{method:"POST",headers:H,body:JSON.stringify(body)});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.erro||"falha"),{d});return d}
+const ofMeus=()=>{try{return JSON.parse(localStorage.getItem("fi_contribs")||"[]")}catch(e){return[]}};
+const ofGuarda=id=>{try{const l=ofMeus().filter(x=>x!==id);l.unshift(id);localStorage.setItem("fi_contribs",JSON.stringify(l.slice(0,30)))}catch(e){}};
+function ofValorCent(){const v=String($("#ofValor").value).replace(/[^\d,\.]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",",".");return Math.round(parseFloat(v||"0")*100)}
+async function ofertas(){mostra("ofertasView");
+  try{const d=JSON.parse(localStorage.getItem("fi_contrib_dados")||"null");if(d){$("#ofNomeC").value=d.nome||"";$("#ofCpf").value=d.cpf||"";$("#ofTel").value=d.tel||"";$("#ofEmail").value=d.email||"";$("#ofBTel").value=d.tel||"";$("#ofBEmail").value=d.email||""}}catch(e){}
+  ofLocal();
+  // contribuição com cartão que ficou aberta: confere ao voltar
+  const pend=localStorage.getItem("fi_contrib_pend");if(pend){fnC({acao:"checar",id:pend}).then(d=>{if(d.status==="pago"){localStorage.removeItem("fi_contrib_pend");location.href="?comprovante="+pend}}).catch(()=>{})}
+  let c={};try{const l=await rest("fonte_config?select=chave,valor&chave=in.(pix_chave,pix_nome,pix_cidade)");(l||[]).forEach(x=>c[x.chave]=x.valor)}catch(e){}
+  if(c.pix_chave){const emv=pixEstatico(c.pix_chave,c.pix_nome||"AD FONTE DE VIDA",c.pix_cidade||"VILA VELHA");
+    $("#ofBox").innerHTML=`<details class="ofmeus"><summary>Prefere transferir direto?</summary><div class="ofchave"><small>Chave Pix da igreja</small><b>${esc(c.pix_chave)}</b><span>${esc(c.pix_nome||"")}</span></div><button class="ghost" type="button" id="ofCopia" style="margin-top:10px">Copiar chave Pix</button><p class="dica" style="margin-top:8px">Transferências diretas não geram comprovante no app.</p></details>`;
+    $("#ofCopia").onclick=()=>ofCopiar(c.pix_chave,"Chave copiada ✓")}
+  if(ADMIN){const sb=await conecta();if(!sb)return;const eu=await meuPerfil(sb);if(eu&&eu.geral){$("#ofAdmBox").hidden=false;$("#ofPub").hidden=true;$("#ofVolta").setAttribute("href","?lider");
+    $("#ofChave").value=c.pix_chave||"";$("#ofNome").value=c.pix_nome||"";$("#ofCidade").value=c.pix_cidade||"VILA VELHA";
     $("#ofAdm").onsubmit=async e=>{e.preventDefault();const ch=$("#ofChave").value.trim(),nm=$("#ofNome").value.trim(),cd=$("#ofCidade").value.trim();if(!ch||!nm||!cd){$("#ofErr").textContent="Preencha a chave, o nome e a cidade.";$("#ofErr").hidden=false;return}
-      const{error}=await sb.from("fonte_config").upsert([{chave:"pix_chave",valor:ch},{chave:"pix_nome",valor:nm},{chave:"pix_cidade",valor:cd}]);if(error){$("#ofErr").textContent="Não foi possível salvar.";$("#ofErr").hidden=false;return}aviso("Pix salvo ✓");ofertas()}}}
-  if(!c.pix_chave){$("#ofBox").innerHTML=`<div class="vazio">Em breve você poderá contribuir por aqui.<br>Por enquanto, procure a secretaria da igreja.</div>`;return}
-  const emv=pixEstatico(c.pix_chave,c.pix_nome||"AD FONTE DE VIDA",c.pix_cidade||"VILA VELHA");
-  $("#ofBox").innerHTML=`<div class="ofcard"><div class="ofqr" id="ofQr"></div><p class="dica">Abra o app do seu banco, escolha Pix e aponte a câmera, ou copie a chave.</p><div class="ofchave"><small>Chave Pix</small><b>${esc(c.pix_chave)}</b><span>${esc(c.pix_nome||"")}</span></div><button class="send" type="button" id="ofCopia">Copiar chave Pix</button><button class="ghost" type="button" id="ofCopiaCod">Copiar Pix copia e cola</button></div>`;
-  try{$("#ofQr").innerHTML=await qrSvg(emv)}catch(e){}
-  const copia=async(t,m)=>{try{await navigator.clipboard.writeText(t);aviso(m)}catch(x){prompt("Copie:",t)}};
-  $("#ofCopia").onclick=()=>copia(c.pix_chave,"Chave copiada ✓");$("#ofCopiaCod").onclick=()=>copia(emv,"Código copiado ✓ Cole no app do banco.")}
+      const{error}=await sb.from("fonte_config").upsert([{chave:"pix_chave",valor:ch},{chave:"pix_nome",valor:nm},{chave:"pix_cidade",valor:cd}]);if(error){$("#ofErr").textContent="Não foi possível salvar.";$("#ofErr").hidden=false;return}aviso("Pix salvo ✓")};
+    trSB=sb;trMesD=0;tesouraria()}}}
+const ofCopiar=async(t,m)=>{try{await navigator.clipboard.writeText(t);aviso(m)}catch(x){prompt("Copie:",t)}};
+$("#ofTipo").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;ofTipo=b.dataset.t;$("#ofTipo").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("#ofVals").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;$("#ofValor").value=(+b.dataset.v/100).toFixed(2).replace(".",",");$("#ofVals").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$("#ofValor").addEventListener("input",()=>$("#ofVals").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false")));
+$("#ofCpf").addEventListener("input",e=>{let v=e.target.value.replace(/\D/g,"").slice(0,11);e.target.value=v.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2")});
+async function ofEnvia(metodo){const er=m=>{$("#ofErr2").textContent=m;$("#ofErr2").hidden=false};$("#ofErr2").hidden=true;
+  const valor=ofValorCent(),nome=$("#ofNomeC").value.trim().replace(/\s+/g," "),cpf=$("#ofCpf").value.replace(/\D/g,""),tel=$("#ofTel").value.replace(/\D/g,""),email=$("#ofEmail").value.trim();
+  if(valor<100)return er("Escolha ou digite o valor.");if(nome.length<3||!nome.includes(" "))return er("Digite o nome completo.");if(cpf.length!==11)return er("Digite o CPF.");if(tel.length<10)return er("Digite o WhatsApp com DDD.");if(!/^\S+@\S+\.\S+$/.test(email))return er("Digite um e-mail válido.");
+  if($("#ofLembra").checked){try{localStorage.setItem("fi_contrib_dados",JSON.stringify({nome,cpf:$("#ofCpf").value,tel:$("#ofTel").value,email}))}catch(e){}}else{try{localStorage.removeItem("fi_contrib_dados")}catch(e){}}
+  const b=metodo==="pix"?$("#ofPix"):$("#ofCartao"),t0=b.innerHTML;b.disabled=true;b.textContent=metodo==="pix"?"Gerando o Pix…":"Abrindo o pagamento…";
+  let d;try{d=await fnC({acao:"contribuir",tipo:ofTipo,valor,nome,cpf,telefone:tel,email,metodo})}catch(x){b.disabled=false;b.innerHTML=t0;return er((x.d&&x.d.erro)||"Sem conexão agora. Tente de novo.")}
+  b.disabled=false;b.innerHTML=t0;ofGuarda(d.id);
+  if(d.url){try{localStorage.setItem("fi_contrib_pend",d.id)}catch(e){}location.href=d.url;return}
+  $("#ofForm").hidden=true;$("#ofPixBox").hidden=false;$("#ofPixValor").textContent=`${TIPO_NOME[ofTipo]} · ${reais(d.valor)}`;window.scrollTo(0,0);
+  try{$("#ofQr2").innerHTML=await qrSvg(d.pix)}catch(e){}
+  $("#ofCopia2").onclick=()=>ofCopiar(d.pix,"Código copiado ✓ Cole no app do seu banco.");
+  clearInterval(ofPoll);const ini=Date.now();ofPoll=setInterval(async()=>{if(Date.now()-ini>30*60e3){clearInterval(ofPoll);return}
+    try{const st=await fnC({acao:"checar",id:d.id});if(st.status==="pago"){clearInterval(ofPoll);location.href="?comprovante="+d.id}}catch(e){}},4000)}
+$("#ofPix").addEventListener("click",()=>ofEnvia("pix"));$("#ofCartao").addEventListener("click",()=>ofEnvia("cartao"));
+$("#ofCancelaPix").addEventListener("click",()=>{clearInterval(ofPoll);$("#ofPixBox").hidden=true;$("#ofForm").hidden=false});
+async function ofLocal(){const ids=ofMeus().slice(0,8);if(!ids.length){$("#ofLocal").innerHTML="";return}
+  const l=(await Promise.all(ids.map(id=>rpc("contribuicao_status",{p_id:id}).then(d=>d&&d.status==="pago"?Object.assign(d,{id}):null).catch(()=>null)))).filter(Boolean);
+  $("#ofLocal").innerHTML=l.length?`<div class="lbox" style="margin:8px 0 12px">${l.map(ofLinha).join("")}</div>`:""}
+const ofLinha=c=>`<a class="mlp ofl" href="?comprovante=${esc(c.id)}"><span class="ltx"><b>${esc(TIPO_NOME[c.tipo]||c.tipo)} · ${reais(c.valor)}</b><small>${c.pago_em?new Date(c.pago_em).toLocaleDateString("pt-BR"):""} · ${esc(MET_NOME(c.metodo))}</small></span><i aria-hidden="true">›</i></a>`;
+$("#ofBusca").addEventListener("click",async()=>{const b=$("#ofBusca");b.disabled=true;let l=[];try{l=await rpc("minhas_contribuicoes",{p_tel:$("#ofBTel").value,p_email:$("#ofBEmail").value})}catch(e){}b.disabled=false;
+  const tot=(l||[]).reduce((t,c)=>t+c.valor,0);$("#ofHist").innerHTML=(l&&l.length)?`<p class="dica" style="margin:12px 0 6px">${l.length} contribuições · total ${reais(tot)}</p><div class="lbox">${l.map(ofLinha).join("")}</div>`:`<p class="dica" style="margin-top:10px">Nenhuma contribuição encontrada com esses dados.</p>`});
+async function comprovante(id){mostra("comprovanteView");let c=null;try{c=await rpc("contribuicao_status",{p_id:id})}catch(e){}
+  if(!c){falha("Comprovante não encontrado","Confira o link.");return}
+  if(c.status!=="pago"){try{const st=await fnC({acao:"checar",id});if(st.status==="pago")c=await rpc("contribuicao_status",{p_id:id})}catch(e){}}
+  if(c.status!=="pago"){$("#cpBox").innerHTML=`<div class="estado"><div class="selo espera"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div><h2>Aguardando o pagamento</h2><p>Assim que o banco confirmar, o comprovante aparece aqui.</p><div class="acoes"><button class="send" type="button" onclick="location.reload()">Atualizar</button></div></div>`;return}
+  ofGuarda(id);try{localStorage.removeItem("fi_contrib_pend")}catch(e){}
+  const dt=new Date(c.pago_em);
+  $("#cpBox").innerHTML=`<div class="cprec" id="cpRec"><div class="cptopo"><span class="fl" aria-hidden="true"></span><div><small>AD FONTE DE VIDA ITAPARICA</small><b>Comprovante de contribuição</b></div></div>
+    <div class="selo"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <p class="cpval">${reais(c.valor)}</p><p class="cptipo">${esc(TIPO_NOME[c.tipo]||c.tipo)}</p>
+    <dl><dt>Nome</dt><dd>${esc(c.nome_completo)}</dd><dt>CPF</dt><dd>***.***.***-${esc(c.cpf_final||"**")}</dd><dt>Data</dt><dd>${dt.toLocaleDateString("pt-BR")} às ${dt.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</dd><dt>Forma</dt><dd>${esc(MET_NOME(c.metodo))}${c.parcelas>1?` em ${c.parcelas}x`:""}</dd><dt>Código</dt><dd>${esc(id.slice(0,8).toUpperCase())}</dd></dl>
+    <p class="cpmsg">“Honra ao Senhor com os teus bens.” (Provérbios 3:9)<br>Muito obrigado pela sua fidelidade. Deus abençoe!</p></div>
+    <div class="acoes"><button class="send" type="button" id="cpPdf">Salvar em PDF</button><button class="ghost" type="button" id="cpShare">Enviar pelo WhatsApp</button><a class="ghost" href="?ofertas" style="text-decoration:none">Fazer outra contribuição</a></div>`;
+  $("#cpPdf").onclick=()=>{document.documentElement.classList.add("imprimeCp");setTimeout(()=>{print();setTimeout(()=>document.documentElement.classList.remove("imprimeCp"),500)},50)};
+  $("#cpShare").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(`Comprovante de ${TIPO_NOME[c.tipo]} · AD Fonte de Vida Itaparica\n${reais(c.valor)} em ${dt.toLocaleDateString("pt-BR")}\n${SITE}?comprovante=${id}`),"_blank")}
+/* ---------- Bíblia: versículo do dia e planos de leitura ---------- */
+const LIVROS=[["GEN","Gênesis",50],["EXO","Êxodo",40],["LEV","Levítico",27],["NUM","Números",36],["DEU","Deuteronômio",34],["JOS","Josué",24],["JDG","Juízes",21],["RUT","Rute",4],["1SA","1 Samuel",31],["2SA","2 Samuel",24],["1KI","1 Reis",22],["2KI","2 Reis",25],["1CH","1 Crônicas",29],["2CH","2 Crônicas",36],["EZR","Esdras",10],["NEH","Neemias",13],["EST","Ester",10],["JOB","Jó",42],["PSA","Salmos",150],["PRO","Provérbios",31],["ECC","Eclesiastes",12],["SNG","Cânticos",8],["ISA","Isaías",66],["JER","Jeremias",52],["LAM","Lamentações",5],["EZK","Ezequiel",48],["DAN","Daniel",12],["HOS","Oseias",14],["JOL","Joel",3],["AMO","Amós",9],["OBA","Obadias",1],["JON","Jonas",4],["MIC","Miqueias",7],["NAM","Naum",3],["HAB","Habacuque",3],["ZEP","Sofonias",3],["HAG","Ageu",2],["ZEC","Zacarias",14],["MAL","Malaquias",4],
+["MAT","Mateus",28],["MRK","Marcos",16],["LUK","Lucas",24],["JHN","João",21],["ACT","Atos",28],["ROM","Romanos",16],["1CO","1 Coríntios",16],["2CO","2 Coríntios",13],["GAL","Gálatas",6],["EPH","Efésios",6],["PHP","Filipenses",4],["COL","Colossenses",4],["1TH","1 Tessalonicenses",5],["2TH","2 Tessalonicenses",3],["1TI","1 Timóteo",6],["2TI","2 Timóteo",4],["TIT","Tito",3],["PHM","Filemom",1],["HEB","Hebreus",13],["JAS","Tiago",5],["1PE","1 Pedro",5],["2PE","2 Pedro",3],["1JN","1 João",5],["2JN","2 João",1],["3JN","3 João",1],["JUD","Judas",1],["REV","Apocalipse",22]];
+const CAPS=(()=>{const l=[];LIVROS.forEach(([c,n,q],i)=>{for(let k=1;k<=q;k++)l.push({c,n,k,nt:i>=39})});return l})();
+const PLANOS={ano:{nome:"Bíblia em 1 ano",dias:365,caps:CAPS},nt:{nome:"Novo Testamento em 90 dias",dias:90,caps:CAPS.filter(x=>x.nt)},daniel:{nome:"Daniel em 12 dias · Fogo na Vila",dias:12,caps:CAPS.filter(x=>x.c==="DAN")}};
+const VERSOS=[["O Senhor é o meu pastor; nada me faltará.","Salmos 23:1"],["Tudo posso naquele que me fortalece.","Filipenses 4:13"],["Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.","João 3:16"],["Lâmpada para os meus pés é tua palavra e luz para o meu caminho.","Salmos 119:105"],["Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.","Salmos 37:5"],["Não temas, porque eu sou contigo.","Isaías 41:10"],["Buscai primeiro o Reino de Deus, e a sua justiça, e todas essas coisas vos serão acrescentadas.","Mateus 6:33"],["E sabemos que todas as coisas contribuem juntamente para o bem daqueles que amam a Deus.","Romanos 8:28"],["Os que esperam no Senhor renovarão as suas forças.","Isaías 40:31"],["Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.","Mateus 11:28"],["Eu sou o caminho, e a verdade, e a vida.","João 14:6"],["Esforça-te e tem bom ânimo; não temas, nem te espantes, porque o Senhor, teu Deus, é contigo por onde quer que andares.","Josué 1:9"],["O choro pode durar uma noite, mas a alegria vem pela manhã.","Salmos 30:5"],["Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento.","Provérbios 3:5"],["Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.","Salmos 46:1"],["Lançando sobre ele toda a vossa ansiedade, porque ele tem cuidado de vós.","1 Pedro 5:7"],["As misericórdias do Senhor são a causa de não sermos consumidos; renovam-se cada manhã.","Lamentações 3:22-23"],["Alegrai-vos sempre no Senhor; outra vez digo: alegrai-vos.","Filipenses 4:4"],["Deixo-vos a paz, a minha paz vos dou.","João 14:27"],["Se Deus é por nós, quem será contra nós?","Romanos 8:31"],["Aquietai-vos e sabei que eu sou Deus.","Salmos 46:10"],["Eu e a minha casa serviremos ao Senhor.","Josué 24:15"],["O amor é sofredor, é benigno; o amor não é invejoso.","1 Coríntios 13:4"],["Não andeis ansiosos de coisa alguma; em tudo, porém, sejam conhecidas diante de Deus as vossas petições.","Filipenses 4:6"],["Bem-aventurados os limpos de coração, porque eles verão a Deus.","Mateus 5:8"],["Vós sois a luz do mundo.","Mateus 5:14"],["Ide por todo o mundo, pregai o evangelho a toda criatura.","Marcos 16:15"],["Mas recebereis a virtude do Espírito Santo, que há de vir sobre vós; e ser-me-eis testemunhas.","Atos 1:8"],["Se alguém está em Cristo, nova criatura é: as coisas velhas já passaram; eis que tudo se fez novo.","2 Coríntios 5:17"],["Pela graça sois salvos, por meio da fé; e isso não vem de vós; é dom de Deus.","Efésios 2:8"],["Ora, a fé é o firme fundamento das coisas que se esperam e a prova das coisas que se não veem.","Hebreus 11:1"],["Chegai-vos a Deus, e ele se chegará a vós.","Tiago 4:8"],["Clama a mim, e responder-te-ei e anunciar-te-ei coisas grandes e firmes que não sabes.","Jeremias 33:3"],["Porque eu bem sei os pensamentos que penso de vós, diz o Senhor; pensamentos de paz e não de mal, para vos dar o fim que esperais.","Jeremias 29:11"],["O Senhor é a minha luz e a minha salvação; a quem temerei?","Salmos 27:1"],["Bendize, ó minha alma, ao Senhor, e não te esqueças de nenhum de seus benefícios.","Salmos 103:2"],["Este é o dia que fez o Senhor; regozijemo-nos e alegremo-nos nele.","Salmos 118:24"],["Daniel, porém, propôs no seu coração não se contaminar.","Daniel 1:8"],["Os que forem sábios resplandecerão como o resplendor do firmamento.","Daniel 12:3"],["Ninguém despreze a tua mocidade; mas sê o exemplo dos fiéis.","1 Timóteo 4:12"],["Lembra-te do teu Criador nos dias da tua mocidade.","Eclesiastes 12:1"],["Antes de te formar no ventre, eu te conheci.","Jeremias 1:5"],["Sede fortes no Senhor e na força do seu poder.","Efésios 6:10"],["Em paz também me deitarei e dormirei, porque só tu, Senhor, me fazes habitar em segurança.","Salmos 4:8"],["Porque onde estiverem dois ou três reunidos em meu nome, aí estou eu no meio deles.","Mateus 18:20"],["Eis que estou à porta e bato; se alguém ouvir a minha voz e abrir a porta, entrarei em sua casa.","Apocalipse 3:20"],["Jesus Cristo é o mesmo ontem, e hoje, e eternamente.","Hebreus 13:8"],["Não vos conformeis com este mundo, mas transformai-vos pela renovação do vosso entendimento.","Romanos 12:2"],["O fruto do Espírito é: amor, gozo, paz, longanimidade, benignidade, bondade, fé, mansidão, temperança.","Gálatas 5:22"],["Ensina-nos a contar os nossos dias, de tal maneira que alcancemos coração sábio.","Salmos 90:12"]];
+const diaDoAno=(d=new Date())=>Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/864e5);
+const versoHoje=()=>VERSOS[(diaDoAno()+new Date().getFullYear()*7)%VERSOS.length];
+function versiculoHome(){const[t,r]=versoHoje();const v=$("#vdia");if(!v)return;$("#vdTxt").textContent=t;$("#vdRef").textContent=r;v.hidden=false}
+const bbGet=()=>{try{return JSON.parse(localStorage.getItem("fi_biblia")||"{}")}catch(e){return{}}};
+const bbSet=o=>{try{localStorage.setItem("fi_biblia",JSON.stringify(o))}catch(e){}};
+const capUrl=c=>`https://www.bible.com/pt/bible/212/${c.c}.${c.k}.ARC`;
+function leituraDoDia(pl,dia){const P=PLANOS[pl],n=P.caps.length,a=Math.floor(dia*n/P.dias),b=Math.floor((dia+1)*n/P.dias);return P.caps.slice(a,b)}
+function rotuloCaps(l){const g=[];l.forEach(c=>{const u=g[g.length-1];if(u&&u.n===c.n&&u.b===c.k-1)u.b=c.k;else g.push({n:c.n,a:c.k,b:c.k})});return g.map(x=>x.a===x.b?`${x.n} ${x.a}`:`${x.n} ${x.a}–${x.b}`).join(" · ")}
+let bbPl="ano";
+function biblia(){mostra("bibliaView");const[t,r]=versoHoje();$("#bbVers").innerHTML=`${esc(t)}<cite>${esc(r)}</cite>`;const st=bbGet();bbPl=st.plano||"ano";bbPinta()}
+$("#bbPlano").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;bbPl=b.dataset.p;const st=bbGet();st.plano=bbPl;bbSet(st);bbPinta()});
+function bbPinta(){$("#bbPlano").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.p===bbPl));
+  const st=bbGet(),P=PLANOS[bbPl],pr=(st.p||{})[bbPl];
+  if(!pr){$("#bbBox").innerHTML=`<div class="bbini"><h2 class="tit">${esc(P.nome)}</h2><p class="lead">${P.caps.length} capítulos em ${P.dias} dias, cerca de ${Math.max(1,Math.round(P.caps.length/P.dias*10)/10).toString().replace(".",",")} por dia. Seu progresso fica salvo neste celular.</p><button class="send" type="button" id="bbComeca">Começar hoje</button></div>`;
+    $("#bbComeca").onclick=()=>{const s=bbGet();s.p=s.p||{};s.p[bbPl]={ini:new Date().toISOString().slice(0,10),feitos:[]};bbSet(s);bbPinta()};return}
+  const ini=new Date(pr.ini+"T12:00:00"),hoje=new Date();hoje.setHours(12,0,0,0);
+  const diaAtual=Math.min(P.dias-1,Math.max(0,Math.round((hoje-ini)/864e5)));
+  const feitos=new Set(pr.feitos||[]);const prox=[...Array(P.dias).keys()].find(d=>!feitos.has(d));
+  const atras=Math.max(0,[...Array(diaAtual+1).keys()].filter(d=>!feitos.has(d)).length-1);
+  let seq=0;for(let d=diaAtual;d>=0&&feitos.has(d);d--)seq++;
+  const pct=Math.round(feitos.size/P.dias*100);
+  const mostrar=prox==null?null:(feitos.has(diaAtual)?prox:Math.min(prox,diaAtual));
+  const lista=mostrar==null?[]:leituraDoDia(bbPl,mostrar);
+  $("#bbBox").innerHTML=`<div class="bbprog"><div class="bbbar"><i style="width:${pct}%"></i></div><div class="bbnum"><span><b>${feitos.size}</b> de ${P.dias} dias</span><span><b>${pct}%</b></span><span>🔥 <b>${seq}</b> ${seq===1?"dia":"dias"} seguidos</span></div></div>
+   ${mostrar==null?`<div class="estado"><div class="selo"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Plano concluído!</h2><p>Glória a Deus pela sua constância na Palavra.</p></div>`:
+   `<div class="bbhoje"><small>${mostrar===diaAtual?"LEITURA DE HOJE":mostrar<diaAtual?"CONTINUE DE ONDE PAROU":"PRÓXIMA LEITURA"} · DIA ${mostrar+1}</small><h2>${esc(rotuloCaps(lista))}</h2>
+   <div class="bbcaps">${lista.map(c=>`<a href="${capUrl(c)}" target="_blank" rel="noopener">${esc(c.n)} ${c.k}</a>`).join("")}</div>
+   <button class="send" type="button" id="bbLi">Li a leitura do dia ${mostrar+1}</button>
+   ${atras>0?`<p class="dica" style="text-align:center;margin:10px 0 0">Você está ${atras} ${atras===1?"dia":"dias"} atrás. Sem culpa: siga no seu ritmo.</p>`:""}</div>`}
+   <details class="ofmeus"><summary>Ver todos os dias</summary><div class="bbdias">${[...Array(P.dias).keys()].map(d=>`<button type="button" data-d="${d}" class="${feitos.has(d)?"ok":""}${d===diaAtual?" hj":""}" title="${esc(rotuloCaps(leituraDoDia(bbPl,d)))}">${d+1}</button>`).join("")}</div><p class="dica">Toque num dia para marcar ou desmarcar.</p><button class="ghost" type="button" id="bbReinicia" style="margin-top:8px">Recomeçar este plano</button></details>`;
+  const marca=d=>{const s=bbGet(),q=s.p[bbPl],f=new Set(q.feitos||[]);f.has(d)?f.delete(d):f.add(d);q.feitos=[...f].sort((a,b)=>a-b);bbSet(s);bbPinta()};
+  if($("#bbLi"))$("#bbLi").onclick=()=>{marca(mostrar);aviso("Leitura marcada ✓ Deus abençoe!")};
+  $("#bbBox").querySelector(".bbdias").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(b)marca(+b.dataset.d)});
+  $("#bbReinicia").onclick=()=>{if(!confirm("Recomeçar este plano do dia 1?"))return;const s=bbGet();delete s.p[bbPl];bbSet(s);bbPinta()}}
+/* ---------- aniversariantes da semana ---------- */
+async function aniversarios(){mostra("anivView");$("#anBox").innerHTML=ESQ(3);const sb=await conecta();if(!sb)return;const eu=await meuPerfil(sb);if(!eu){location.replace("?lider");return}
+  const{data,error}=await sb.from("visitantes").select("id,nome,nascimento,telefone").not("nascimento","is",null).limit(5000);
+  if(error){$("#anBox").innerHTML='<div class="vazio">Sem conexão agora.</div>';return}
+  const hoje=new Date();hoje.setHours(0,0,0,0);
+  const l=(data||[]).map(v=>{const[y,m,d]=v.nascimento.split("-").map(Number);let p=new Date(hoje.getFullYear(),m-1,d);if(p<hoje)p=new Date(hoje.getFullYear()+1,m-1,d);return{...v,prox:p,dias:Math.round((p-hoje)/864e5),idade:p.getFullYear()-y}}).filter(v=>v.dias<=7).sort((a,b)=>a.dias-b.dias||a.nome.localeCompare(b.nome));
+  if(!l.length){$("#anBox").innerHTML='<div class="vazio">Ninguém faz aniversário nos próximos 7 dias.</div>';return}
+  const quando=v=>v.dias===0?"Hoje 🎉":v.dias===1?"Amanhã":v.prox.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"numeric"});
+  const msg=v=>`A paz do Senhor, ${v.nome.split(" ")[0]}! ${v.dias===0?"Hoje é o seu dia":"Seu aniversário está chegando"} e a família AD Fonte de Vida Itaparica quer celebrar com você! Que o Senhor te abençoe e te guarde, faça resplandecer o rosto sobre ti e te dê a paz (Números 6:24-26). Feliz aniversário! 🎂`;
+  $("#anBox").innerHTML=`<div class="lista">${l.map(v=>{const t=String(v.telefone||"").replace(/\D/g,"");return`<div class="li"><span class="av">${esc(v.nome.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase())}</span><span class="tx"><b>${esc(v.nome)}</b><small>${esc(quando(v))} · faz ${v.idade} anos</small></span>${t.length>=10?`<a class="wa" target="_blank" rel="noopener" aria-label="Mandar mensagem" href="https://wa.me/55${t.slice(-11)}?text=${encodeURIComponent(msg(v))}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>`:""}</div>`}).join("")}</div><p class="dica" style="margin-top:12px">A lista vem do cadastro da Integração, conforme o seu acesso.</p>`}
+
+/* ---------- relatório mensal da tesouraria ---------- */
+let trSB=null,trMesD=0,trDados=null;
+async function tesouraria(){const d0=new Date(),ini=new Date(d0.getFullYear(),d0.getMonth()+trMesD,1),fim=new Date(d0.getFullYear(),d0.getMonth()+trMesD+1,1);
+  const nm=ini.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});$("#trMes").textContent=nm.charAt(0).toUpperCase()+nm.slice(1);$("#trProx").disabled=trMesD>=0;$("#trResumo").innerHTML=ESQ(2);
+  const[a,b,e]=await Promise.all([trSB.from("contribuicoes").select("*").eq("status","pago").gte("pago_em",ini.toISOString()).lt("pago_em",fim.toISOString()).order("pago_em"),
+    trSB.from("inscricoes").select("evento,nome,valor_centavos,metodo,pago_em,qtd").eq("status","pago").gte("pago_em",ini.toISOString()).lt("pago_em",fim.toISOString()).order("pago_em"),
+    trSB.from("eventos").select("slug,nome")]);
+  if(a.error||b.error){$("#trResumo").innerHTML='<div class="vazio">Sem conexão agora.</div>';return}
+  const evn={};(e.data||[]).forEach(x=>evn[x.slug]=x.nome);const C=a.data||[],I=(b.data||[]).filter(x=>x.valor_centavos>0);
+  const soma=l=>l.reduce((t,x)=>t+(x.valor_centavos||0),0);
+  const porTipo=["dizimo","oferta","missoes"].map(t=>({t,l:C.filter(x=>x.tipo===t)}));
+  const porEv={};I.forEach(x=>{(porEv[x.evento]=porEv[x.evento]||[]).push(x)});
+  const met=l=>({pix:soma(l.filter(x=>x.metodo==="pix")),cartao:soma(l.filter(x=>x.metodo==="credit_card"||x.metodo==="debit_card"))});
+  const mC=met(C),mI=met(I),total=soma(C)+soma(I);
+  trDados={nm:$("#trMes").textContent,C,I,porTipo,porEv,evn,soma,mC,mI,total};
+  $("#trResumo").innerHTML=`<div class="trkp"><div><span>Total do mês</span><b>${reais(total)}</b></div><div><span>Dízimos e ofertas</span><b>${reais(soma(C))}</b></div><div><span>Inscrições</span><b>${reais(soma(I))}</b></div></div>
+    <div class="lbox">${porTipo.map(x=>`<div class="mlp"><span class="ltx"><b>${TIPO_NOME[x.t]}</b><small>${x.l.length} ${x.l.length===1?"contribuição":"contribuições"}</small></span><b>${reais(soma(x.l))}</b></div>`).join("")}
+    ${Object.keys(porEv).map(k=>`<div class="mlp"><span class="ltx"><b>Inscrições · ${esc(evn[k]||k)}</b><small>${porEv[k].length} ${porEv[k].length===1?"pagamento":"pagamentos"}</small></span><b>${reais(soma(porEv[k]))}</b></div>`).join("")}</div>
+    <p class="dica" style="margin:8px 2px 12px">Pix: ${reais(mC.pix+mI.pix)} · Cartão: ${reais(mC.cartao+mI.cartao)}</p>`}
+$("#trAnt").addEventListener("click",()=>{trMesD--;tesouraria()});$("#trProx").addEventListener("click",()=>{if(trMesD<0){trMesD++;tesouraria()}});
+$("#trPdf").addEventListener("click",()=>{const D=trDados;if(!D)return;const lin=(a,b)=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`;
+  const html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tesouraria · ${esc(D.nm)}</title><style>body{font:14px/1.45 system-ui,sans-serif;color:#111827;margin:24px;max-width:780px}h1{font-size:20px;margin:0}h2{font-size:13px;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.08em;color:#374151}.top{display:flex;justify-content:space-between;border-bottom:2px solid #0B1240;padding-bottom:10px}.top small{color:#6B7280}table{width:100%;border-collapse:collapse}td,th{padding:7px 6px;border-bottom:1px solid #E5E7EB;text-align:left}th{font-size:12px;color:#6B7280;text-transform:uppercase}.n{text-align:right;white-space:nowrap}tfoot td{font-weight:700;border-top:2px solid #111827}.ass{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px}.ass div{border-top:1px solid #111827;padding-top:6px;text-align:center}@media print{.np{display:none}}</style></head><body>
+  <div class="top"><div><h1>Relatório da tesouraria · ${esc(D.nm)}</h1><small>AD Fonte de Vida Itaparica · recebimentos pelo app (Safe2Pay)</small></div><small>Gerado em<br>${new Date().toLocaleString("pt-BR")}</small></div>
+  <h2>Resumo</h2><table><tbody>${D.porTipo.map(x=>lin(TIPO_NOME[x.t]+` (${x.l.length})`,reais(D.soma(x.l)))).join("")}${Object.keys(D.porEv).map(k=>lin("Inscrições · "+esc(D.evn[k]||k)+` (${D.porEv[k].length})`,reais(D.soma(D.porEv[k])))).join("")}</tbody><tfoot>${lin("Total do mês",reais(D.total))}</tfoot></table>
+  <h2>Por forma de pagamento</h2><table><tbody>${lin("Pix",reais(D.mC.pix+D.mI.pix))}${lin("Cartão",reais(D.mC.cartao+D.mI.cartao))}</tbody></table>
+  <h2>Dízimos e ofertas</h2><table><thead><tr><th>Data</th><th>Nome</th><th>Tipo</th><th>Forma</th><th class="n">Valor</th></tr></thead><tbody>${D.C.map(c=>`<tr><td>${new Date(c.pago_em).toLocaleDateString("pt-BR")}</td><td>${esc(c.nome)}</td><td>${TIPO_NOME[c.tipo]}</td><td>${MET_NOME(c.metodo)}</td><td class="n">${reais(c.valor_centavos)}</td></tr>`).join("")||'<tr><td colspan="5">Nenhuma no mês.</td></tr>'}</tbody></table>
+  <p style="color:#6B7280;font-size:12px;margin-top:14px">Transferências feitas direto para a conta da igreja não aparecem aqui.</p>
+  <div class="ass"><div>Tesoureiro(a)</div><div>Pastor presidente</div></div><p class="np" style="margin-top:24px"><button onclick="print()" style="padding:12px 18px;font:600 15px system-ui;border-radius:10px;border:0;background:#0B1240;color:#fff">Salvar em PDF / Imprimir</button></p></body></html>`;
+  const w=window.open("","_blank");if(!w){aviso("Permita abrir janelas para ver o relatório.");return}w.document.open();w.document.write(html);w.document.close()});
+
 
 /* ---------- relatório financeiro do evento ---------- */
 $("#lRel").addEventListener("click",()=>{const e=evLista||{},hoje=new Date().toLocaleString("pt-BR");
@@ -2226,6 +2414,9 @@ document.addEventListener("click",e=>{const a=e.target.closest(".pgh>a:first-chi
   if(P.has("oracao")){oracao();return}
   if(P.has("oracoes")){oracoesAdmin().catch(erroRede);return}
   if(P.has("ofertas")){ofertas().catch(erroRede);return}
+  if(P.get("comprovante")){comprovante(P.get("comprovante"));return}
+  if(P.has("biblia")){biblia();return}
+  if(P.has("aniversarios")){aniversarios().catch(erroRede);return}
   if(P.has("avisos")){avisosAdmin().catch(erroRede);return}
   if(P.has("privacidade")){mostra("privView");return}
   if(P.has("acessos")){acessos().catch(erroRede);return}
