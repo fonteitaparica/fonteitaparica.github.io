@@ -839,10 +839,33 @@ body{background:var(--fundo)}
 .mlnovo summary{padding:12px 0;font:700 15px var(--f);color:var(--azul2,#0B6FA4);cursor:pointer;list-style:none}
 .mlnovo[open]{display:grid;gap:12px;padding-bottom:14px}
 .mlapaga{width:100%;padding:13px;border-radius:14px;border:1.5px solid #F3C4C4;background:#FFF5F5;color:#B42318;font:700 15px var(--f);cursor:pointer}
+
+.sairbox{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;background:rgba(11,18,64,.45);animation:sbF .2s ease}
+.sairbox[hidden]{display:none}
+.sairfolha{width:100%;max-width:520px;padding:26px 22px calc(22px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:#fff;text-align:center;display:grid;gap:10px;animation:sbS .28s cubic-bezier(.2,.8,.2,1)}
+.sairlogo{justify-self:center;width:58px;height:58px;border-radius:16px;background:#0B1240 url(icone-v2-192.png) center/cover}
+.sairfolha h2{margin:6px 0 0;font:700 21px var(--fm);color:var(--navy)}.sairfolha p{margin:0 0 8px;color:#6B7280}
+.sairsim{padding:14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:700 16px var(--f);color:#B42318;cursor:pointer}
+@keyframes sbF{from{opacity:0}}@keyframes sbS{from{transform:translateY(40px);opacity:.4}}
+/* foto do casal no formato do feed do Instagram (4:5) */
+.lcf{aspect-ratio:4/5!important}
+#mlEd .pgfoto{aspect-ratio:4/5!important}
+.recorte{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;background:#0B0F1A;color:#fff}
+.recorte[hidden]{display:none}
+.rctop{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 16px 10px}
+.rctop b{font:700 17px var(--fm)}.rctop button{background:none;border:0;color:#fff;font:600 16px var(--f);padding:8px;cursor:pointer}
+.rcarea{flex:1;display:grid;place-items:center;padding:8px 16px;min-height:0}
+.rcjan{position:relative;width:min(100%,calc((100vh - 230px)*.8));aspect-ratio:4/5;overflow:hidden;border-radius:6px;touch-action:none;background:#000}
+.rcjan img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;pointer-events:none;max-width:none}
+.rcjan::after{content:"";position:absolute;inset:0;pointer-events:none;border:2px solid rgba(255,255,255,.9);background:linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)) 33.33% 0/1px 100% no-repeat,linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)) 66.66% 0/1px 100% no-repeat,linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)) 0 33.33%/100% 1px no-repeat,linear-gradient(rgba(255,255,255,.25),rgba(255,255,255,.25)) 0 66.66%/100% 1px no-repeat}
+.rcbase{padding:12px 20px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px}
+.rcbase p{margin:0;text-align:center;color:#C7CCD8;font-size:14px}
+.rcbase input[type=range]{width:100%;accent-color:#fff}
+.rcbase .send{width:100%}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-18";window.FI_VER=V;
+(function(){var V="2026-12-22-19";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -1086,7 +1109,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <form id="mlEd" hidden novalidate>
       <div class="mlhead" id="mlHead"></div>
       <h2 class="lgr">Como aparece no app</h2>
-      <label class="pgfoto" id="mlFotoBox"><img id="mlFotoImg" alt="" hidden><span class="pgfv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Foto do casal</b><small>Toque para escolher. De preferência os dois juntos, com a foto deitada.</small></span><input type="file" id="mlFoto" accept="image/*" hidden></label>
+      <label class="pgfoto" id="mlFotoBox"><img id="mlFotoImg" alt="" hidden><span class="pgfv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Foto do casal</b><small>Toque para escolher. Depois você ajusta o recorte no formato do feed do Instagram.</small></span><input type="file" id="mlFoto" accept="image/*" hidden></label>
       <div class="field"><label for="mlCasal">Nome do casal</label><input class="in" id="mlCasal" autocapitalize="words" placeholder="Ex.: Elton & Dayana Terci"></div>
       <div class="field"><label for="mlTexto">Sobre vocês e o ministério</label><textarea class="in" id="mlTexto" rows="6" maxlength="700" placeholder="Conte um pouco de vocês, há quanto tempo cuidam do ministério, o que acontece nos encontros e como a pessoa pode chegar."></textarea><small class="mlconta" id="mlConta">0 de 700</small></div>
       <div class="field"><label for="mlWa">WhatsApp para contato</label><input class="in" id="mlWa" type="tel" inputmode="numeric" placeholder="(27) 99999-9999"></div>
@@ -1109,6 +1132,8 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     </form>
   </div></div>
 </section>
+<div id="sairBox" class="sairbox" hidden role="dialog" aria-modal="true" aria-labelledby="sairTit"><div class="sairfolha"><span class="sairlogo" aria-hidden="true"></span><h2 id="sairTit">Sair do app?</h2><p id="sairTxt">Você pode voltar quando quiser pelo ícone da Fonte.</p><button type="button" class="send" id="sairFica">Continuar no app</button><button type="button" class="sairsim" id="sairSim">Sair</button></div></div>
+<div class="recorte" id="recorte" hidden role="dialog" aria-modal="true" aria-label="Ajustar a foto"><div class="rctop"><button type="button" id="rcCancela">Cancelar</button><b>Ajustar a foto</b><span style="width:70px"></span></div><div class="rcarea"><div class="rcjan" id="rcJan"><img id="rcImg" alt=""></div></div><div class="rcbase"><p>Arraste para posicionar. Use dois dedos ou a barra para aproximar.</p><input type="range" id="rcZoom" min="1" max="4" step="0.01" value="1" aria-label="Aproximar"><button type="button" class="send" id="rcOk">Usar esta foto</button></div></div>
 <!-- GABINETE (líderes) -->
 <section id="gabineteView" class="pg" hidden>
   <header class="pgh"><a href="?lider" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Gabinete pastoral</h1></header>
@@ -1438,6 +1463,7 @@ const VIEWS=["mlView","conversaView","gabineteView","recView","pixView","erroVie
 const T0=Date.now();
 function mostra(id){
   VIEWS.forEach(x=>{$("#"+x).hidden=x!==id});
+  if((id==="homeView"||id==="liderView")&&!(history.state&&history.state.fica))try{history.pushState({fica:1},"",location.href)}catch(e){}
   const escura=["homeView","liderView"].includes(id);
   document.querySelector('meta[name="theme-color"]').content="#F6F8FB";
   window.scrollTo(0,0);
@@ -1772,6 +1798,35 @@ function pedeLogin(sb){
 $("#lOlho").addEventListener("click",()=>{const i=$("#lSenha");i.type=i.type==="password"?"text":"password"});
 
 
+
+/* ---------- não fechar o app sem querer: o voltar do celular pergunta antes ---------- */
+(function(){const box=$("#sairBox");const fica=()=>{try{history.pushState({fica:1},"",location.href)}catch(x){}};
+  const raiz=()=>!$("#homeView").hidden||!$("#liderView").hidden;
+  window.addEventListener("popstate",e=>{if(e.state&&e.state.fica)return;if(!box.hidden)return;if(raiz()){box.hidden=false;$("#sairTxt").textContent="Você pode voltar quando quiser pelo ícone da Fonte."}});
+  const continua=()=>{box.hidden=true;fica()};
+  $("#sairFica").addEventListener("click",continua);
+  box.addEventListener("click",e=>{if(e.target===box)continua()});
+  $("#sairSim").addEventListener("click",()=>{try{window.close()}catch(x){}setTimeout(()=>{$("#sairTxt").textContent="Agora toque no botão voltar do celular para fechar."},250)});
+})();
+
+/* ---------- recorte 4:5 (feed do Instagram) ---------- */
+function recortaFoto(file){return new Promise((ok,no)=>{const box=$("#recorte"),jan=$("#rcJan"),img=$("#rcImg"),zm=$("#rcZoom");const url=URL.createObjectURL(file);
+  let W=0,H=0,base=1,z=1,x=0,y=0;const ptr=new Map();let pin=null;
+  const lim=()=>{const jw=jan.clientWidth,jh=jan.clientHeight,s=base*z;x=Math.min(0,Math.max(jw-W*s,x));y=Math.min(0,Math.max(jh-H*s,y))};
+  const pinta=()=>{lim();img.style.transform=`translate(${x}px,${y}px) scale(${base*z})`};
+  const zoomEm=(nz,cx,cy)=>{nz=Math.min(4,Math.max(1,nz));const s0=base*z,s1=base*nz;x=cx-(cx-x)*s1/s0;y=cy-(cy-y)*s1/s0;z=nz;zm.value=z;pinta()};
+  img.onload=()=>{W=img.naturalWidth;H=img.naturalHeight;box.hidden=false;requestAnimationFrame(()=>{const jw=jan.clientWidth,jh=jan.clientHeight;base=Math.max(jw/W,jh/H);z=1;zm.value=1;x=(jw-W*base)/2;y=(jh-H*base)/2;img.style.width=W+"px";img.style.height=H+"px";pinta()})};
+  img.onerror=()=>{fecha();no(new Error("foto"))};img.src=url;
+  const down=e=>{jan.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptr.size===2){const[a,b]=[...ptr.values()];pin={d:Math.hypot(a.x-b.x,a.y-b.y),z}}};
+  const move=e=>{if(!ptr.has(e.pointerId))return;const p=ptr.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptr.size===2&&pin){const[a,b]=[...ptr.values()],r=jan.getBoundingClientRect();zoomEm(pin.z*Math.hypot(a.x-b.x,a.y-b.y)/pin.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top)}else if(ptr.size===1){x+=dx;y+=dy;pinta()}};
+  const up=e=>{ptr.delete(e.pointerId);if(ptr.size<2)pin=null};
+  const zin=()=>zoomEm(+zm.value,jan.clientWidth/2,jan.clientHeight/2);
+  jan.addEventListener("pointerdown",down);jan.addEventListener("pointermove",move);jan.addEventListener("pointerup",up);jan.addEventListener("pointercancel",up);zm.addEventListener("input",zin);
+  function fecha(){box.hidden=true;jan.removeEventListener("pointerdown",down);jan.removeEventListener("pointermove",move);jan.removeEventListener("pointerup",up);jan.removeEventListener("pointercancel",up);zm.removeEventListener("input",zin);$("#rcOk").onclick=null;$("#rcCancela").onclick=null;URL.revokeObjectURL(url)}
+  $("#rcCancela").onclick=()=>{fecha();ok(null)};
+  $("#rcOk").onclick=()=>{const s=base*z,jw=jan.clientWidth,jh=jan.clientHeight,c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(img,-x/s,-y/s,jw/s,jh/s,0,0,1080,1350);c.toBlob(b=>{fecha();b?ok(b):no(new Error("foto"))},"image/jpeg",.88)};
+})}
 /* ---------- líderes dos ministérios ---------- */
 let mlSB=null,mlEu=null,mlTodos=[],mlPags={},mlDep="",mlFotoNova=null;
 const ML_INTRO="Aqui fica a página de cada ministério no app: a foto do casal líder, um texto sobre vocês e o WhatsApp.";
@@ -1815,7 +1870,7 @@ $("#mlApaga").addEventListener("click",async()=>{if(!confirm("Apagar a foto, o n
   b.disabled=false;b.textContent="Apagar foto e texto deste ministério";if(error)return aviso("Não foi possível apagar agora. Tente de novo.");
   mlPags[mlDep]={dept:mlDep};mlFotoNova=null;$("#mlCasal").value="";$("#mlTexto").value="";$("#mlWa").value="";$("#mlConta").textContent="0 de 700";$("#mlFotoImg").hidden=true;$("#mlFotoBox").classList.remove("tem");aviso("Apagado ✓")});
 $("#mlTexto").addEventListener("input",()=>$("#mlConta").textContent=$("#mlTexto").value.length+" de 700");
-$("#mlFoto").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{mlFotoNova=await fotoMenor(f);$("#mlFotoImg").src=URL.createObjectURL(mlFotoNova);$("#mlFotoImg").hidden=false;$("#mlFotoBox").classList.add("tem")}catch(x){aviso("Não foi possível abrir essa foto.")}});
+$("#mlFoto").addEventListener("change",async e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;try{const b=await recortaFoto(f);if(!b)return;mlFotoNova=b;$("#mlFotoImg").src=URL.createObjectURL(mlFotoNova);$("#mlFotoImg").hidden=false;$("#mlFotoBox").classList.add("tem")}catch(x){aviso("Não foi possível abrir essa foto.")}});
 $("#mlEd").addEventListener("submit",async e=>{e.preventDefault();const er=m=>{$("#mlErr").textContent=m;$("#mlErr").hidden=false};$("#mlErr").hidden=true;
   const casal=$("#mlCasal").value.trim().replace(/\s+/g," "),texto=$("#mlTexto").value.trim(),w=$("#mlWa").value.replace(/\D/g,"");
   if(!casal)return er("Escreva o nome do casal.");if(w&&w.length<10)return er("Confira o WhatsApp com DDD.");
