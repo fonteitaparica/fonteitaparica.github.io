@@ -950,6 +950,9 @@ img,video,svg{max-width:100%}
 .acsw{flex-basis:100%;display:grid;gap:8px;margin:8px 0 0 52px}.acsw label{display:flex;align-items:center;gap:8px;font:600 13.5px var(--f);color:#374151}.acsw input{width:20px;height:20px;accent-color:var(--azul,#0E9BD3);flex:none}
 .gbnota{background:#FFFBEB!important;border:1px solid #FDE68A;border-radius:12px;padding:10px 12px!important;color:#78350F!important}.gbnota b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
 #blCom .fchip[aria-pressed="true"],#blDias .fchip[aria-pressed="true"]{background:var(--azul,#0E9BD3);border-color:var(--azul,#0E9BD3);color:#fff}
+.edteste{margin-top:-4px}.tag.tst{background:#FFF4E5;color:#9A5B00;margin-right:6px}.edteste small{color:#6B7280;font-weight:500}
+.rgit{display:grid;grid-template-columns:48px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.rgh{font:700 13px var(--fm);color:#6B7280;padding-top:2px}
+.rgit small{display:block;color:#0B5C99;font:700 12px var(--f)}.rgit p{margin:2px 0 0;color:#374151;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.rgit p b{color:var(--navy)}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
@@ -1311,6 +1314,15 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <p class="dica" style="margin-top:14px">Para cadastrar líder de ministério, use <b>Líderes dos ministérios</b>. Para a equipe da Integração, use o Painel da Integração. O acesso geral só é dado pela Shift Apps, por segurança.</p>
   </div></div>
 </section>
+<section id="registroView" class="pg" hidden>
+  <header class="pgh"><a href="?lider" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Registro de alterações</h1></header>
+  <div class="folha"><div class="dentro">
+    <p class="lead" style="text-align:left;margin-left:0">Quem mudou o quê no app. Pagamentos confirmados aparecem como "sistema".</p>
+    <div class="filtros gbseg" id="rgFil"><button type="button" class="fchip" data-rg="" aria-pressed="true">Tudo</button><button type="button" class="fchip" data-rg="eventos,inscricoes,cupons" aria-pressed="false">Eventos e dinheiro</button><button type="button" class="fchip" data-rg="lideres,app_config" aria-pressed="false">Acessos</button><button type="button" class="fchip" data-rg="agendamentos,agenda_bloqueios,escalas,avisos,ministerio_pagina,fonte_config" aria-pressed="false">Outros</button></div>
+    <div id="rgLista" style="margin-top:14px"></div>
+    <button type="button" class="ghost esbtn" id="rgMais" hidden>Ver mais antigos</button>
+  </div></div>
+</section>
 <!-- ESCALA DE SERVOS -->
 <section id="escView" class="pg" hidden>
   <header class="pgh"><a href="./" id="escVolta" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1 id="escTit">Escala de servos</h1></header>
@@ -1380,7 +1392,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <h2 class="lgr">Eventos e cultos</h2><div class="lbox">
       <a class="lit" data-perm="inscricoes" href="?inscricoes&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h8M8 17h5"/></svg></span><span class="ltx"><b>Inscrições</b><small>Criar eventos, ver pagamentos e a lista</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="agenda" href="?agenda&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="1.6"/></svg></span><span class="ltx"><b>Agenda da semana</b><small>Cultos, encontros e o post de cada evento</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="inscricoes" href="?avisos&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="ltx"><b>Mural de avisos</b><small>Recados na tela inicial do app</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="inscricoes" href="?ofertas&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 9a3.8 3.8 0 0 1 7 2.5C19 16.6 12 21 12 21z"/></svg></span><span class="ltx"><b>Dízimos e ofertas</b><small>Chave Pix da igreja no app</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="aovivo" href="?aovivo&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span class="ltx"><b>Ao vivo</b><small>Colocar o link da transmissão</small></span><i aria-hidden="true">›</i></a></div>
       <h2 class="lgr">Liderança</h2><div class="lbox">
-      <a class="lit" data-perm="inscricoes" href="?acessos&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="ltx"><b>Pessoas e acessos</b><small>Quem entra no app e o que cada um pode fazer</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="ministerios" href="?lideres"><span class="lico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6.1 4.4 1.7 5 4.8"/></svg></span><span class="ltx"><b>Líderes dos ministérios</b><small>Foto do casal, texto e quem entra no painel</small></span><i aria-hidden="true">›</i></a>
+      <a class="lit" data-perm="inscricoes" href="?acessos&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="ltx"><b>Pessoas e acessos</b><small>Quem entra no app e o que cada um pode fazer</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="inscricoes" href="?registro&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="ltx"><b>Registro de alterações</b><small>Quem mudou o quê, com dia e hora</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="ministerios" href="?lideres"><span class="lico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6.1 4.4 1.7 5 4.8"/></svg></span><span class="ltx"><b>Líderes dos ministérios</b><small>Foto do casal, texto e quem entra no painel</small></span><i aria-hidden="true">›</i></a>
       <a class="lit" data-perm="escala" href="?escalas&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6"/></svg></span><span class="ltx"><b>Escala de servos</b><small>Quem serve em cada culto, com confirmação</small></span><i aria-hidden="true">›</i></a></div>
       <h2 class="lgr">Pastoral</h2><div class="lbox">
       <a class="lit" data-perm="gabinete" href="?oracoes&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 3c-1 2-1 4 0 6M8 21l1.5-6L7 12.5 9 8h6l2 4.5-2.5 2.5L16 21"/></svg></span><span class="ltx"><b>Pedidos de oração</b><small>Pedidos que chegam pelo app, em sigilo</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="gabinete" href="?gabinete"><span class="lico"><svg viewBox="0 0 24 24"><path d="M4 5.5h11a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3.5-3H12"/></svg></span><span class="ltx"><b>Gabinete pastoral</b><small>Conversas marcadas com os pastores</small></span><i aria-hidden="true">›</i></a></div>
@@ -1466,6 +1478,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <input type="file" id="edFoto" accept="image/*" hidden>
     <div class="edsec"><h3><i>1</i>Sobre o evento</h3>
       <div class="field"><span class="lab">Ministério</span><div class="chips" id="edMins"></div></div>
+      <label class="orchk edteste"><input type="checkbox" id="edTeste"> Evento de teste <small>(não aparece para o público; só abre pelo link)</small></label>
       <div class="field"><label for="edNome">Nome do evento</label><input class="in" id="edNome" maxlength="80" placeholder="Ex.: Retiro Legacy 2027"></div>
       <div class="field"><label for="edSub">Frase curta <small>(opcional)</small></label><input class="in" id="edSub" maxlength="100" placeholder="Ex.: Três dias de presença e comunhão"></div>
     </div>
@@ -1668,9 +1681,9 @@ function quandoDe(e){
 const passou=e=>!!(e.data&&e.data<hojeISO());
 const fechou=e=>passou(e)||!!(e.inscricoes_ate&&e.inscricoes_ate<hojeISO());
 const dm=iso=>iso?iso.slice(8,10)+"/"+iso.slice(5,7):"";
-const FILTRO_DATA=()=>`&and=(or(data.is.null,data.gte.${hojeISO()}),or(inscricoes_ate.is.null,inscricoes_ate.gte.${hojeISO()}))`;
+const FILTRO_DATA=()=>`&teste=is.false&and=(or(data.is.null,data.gte.${hojeISO()}),or(inscricoes_ate.is.null,inscricoes_ate.gte.${hojeISO()}))`;
 let ev=null;
-const VIEWS=["acessosView","oracaoView","oracoesView","ofertasView","avisosView","privView","escView","servirView","mlView","conversaView","gabineteView","recView","pixView","erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
+const VIEWS=["registroView","acessosView","oracaoView","oracoesView","ofertasView","avisosView","privView","escView","servirView","mlView","conversaView","gabineteView","recView","pixView","erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
 const T0=Date.now();
 function mostra(id){
   VIEWS.forEach(x=>{$("#"+x).hidden=x!==id});
@@ -1697,7 +1710,7 @@ async function home(){
   mostra("homeView");
   const hr=new Date().getHours();$("#saud").textContent=hr<5?"Boa noite":hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite";
   proximoCulto();mural();
-  try{const l=await rest("eventos?select=slug&ativo=eq.true&ministerio=neq.Teste"+FILTRO_DATA());if(l.length){$("#qtdEventos").textContent=l.length;$("#qtdEventos").hidden=false}}catch(e){}
+  try{const l=await rest("eventos?select=slug&ativo=eq.true&teste=is.false&ministerio=neq.Teste"+FILTRO_DATA());if(l.length){$("#qtdEventos").textContent=l.length;$("#qtdEventos").hidden=false}}catch(e){}
 }
 
 async function proximoCulto(){
@@ -1732,7 +1745,7 @@ async function destaques(){
 /* ---------- ministérios ---------- */
 const MINS_INFO=[["Kids","K","Crianças de 7 a 12 anos","O ministério das crianças de 7 a 12 anos da nossa igreja."],["Next","N","Adolescentes de 13 a 17 anos","O Next é o ministério dos adolescentes de 13 a 17 anos."],["DEEP","D","Jovens de 18 a 25 anos","O DEEP é o ministério dos jovens de 18 a 25 anos."],["Inspire","I","De 26 a 39 anos","O Inspire é o ministério de 26 a 39 anos."],["Mulheres da Fonte","MF","O ministério das mulheres","Mulheres da Fonte é o ministério das mulheres da nossa igreja."],["Legacy","L","O ministério dos homens","O Legacy é o ministério dos homens da nossa igreja."],["Fogo na Vila","FV","Vigília de jovens · de 3 em 3 meses","O Fogo na Vila é a nossa vigília de jovens. Acontece de 3 em 3 meses, numa sexta-feira, das 22h às 6h da manhã, e reúne mais de 1.200 jovens."]];
 const MIN_DEPT={kids:"Kids",next:"Next",deep:"DEEP",insp:"Inspire",mul:"Mulheres da Fonte",hom:"Legacy",fnv:"Fogo na Vila"};
-async function contaPorMin(){const c={};try{(await rest("eventos?select=ministerio&ativo=eq.true&ministerio=neq.Teste"+FILTRO_DATA())).forEach(e=>{c[e.ministerio]=(c[e.ministerio]||0)+1})}catch(e){}return c}
+async function contaPorMin(){const c={};try{(await rest("eventos?select=ministerio&ativo=eq.true&teste=is.false&ministerio=neq.Teste"+FILTRO_DATA())).forEach(e=>{c[e.ministerio]=(c[e.ministerio]||0)+1})}catch(e){}return c}
 async function ministerios(){
   mostra("ministeriosView");
   const pinta=c=>{$("#minLista").innerHTML=MINS_INFO.map(([n,s,d])=>`<a class="minc" href="?ministerio=${encodeURIComponent(n)}" style="${cor(n)}">${LOGO[n]?logo(n,"mi"):`<span class="mi">${s}</span>`}<span class="tx"><b>${esc(n)}</b><small>${esc(d)}</small></span>${c[n]?`<span class="n">${c[n]} ${c[n]===1?"evento":"eventos"}</span>`:""}<i aria-hidden="true">›</i></a>`).join("")};
@@ -2201,6 +2214,20 @@ $("#blOk").addEventListener("click",async()=>{const temos=gbTodas.filter(a=>a.da
   const b=$("#blOk");b.disabled=true;const{error}=await SB.from("agenda_bloqueios").insert({data:blDia,com:blCom,motivo:$("#blMot").value.trim()||null,criado_por:(meuPerfil.c||{}).email||null});b.disabled=false;
   if(error){$("#blErr").textContent="Não foi possível bloquear agora.";$("#blErr").hidden=false;return}$("#blBox").hidden=true;aviso("Dia bloqueado ✓");gbCarregaBloq()});
 $("#gbBloqs").addEventListener("click",async e=>{const b=e.target.closest("[data-desbloq]");if(!b)return;if(!confirm("Liberar este dia para marcar conversas de novo?"))return;await SB.from("agenda_bloqueios").delete().eq("id",b.dataset.desbloq);aviso("Dia liberado");gbCarregaBloq()});
+
+/* ---------- registro de alterações (acesso geral) ---------- */
+let rgSB=null,rgFiltro="",rgAte=null,rgItens=[];
+const RG_TAB={eventos:"Evento",inscricoes:"Inscrição",cupons:"Cupom",lideres:"Pessoa/acesso",app_config:"Configuração",fonte_config:"Configuração do app",ministerio_pagina:"Página do ministério",avisos:"Mural",escalas:"Escala",agendamentos:"Agenda pastoral",agenda_bloqueios:"Bloqueio da agenda"};
+const RG_CAMPO={preco_centavos:"preço",status:"situação",ativo:"no ar",nome:"nome",data:"data",hora_ini:"horário",vagas:"vagas",valor:"valor",gabinete:"agenda pastoral",escala:"escala de servos",depts:"ministérios",papel:"função",admin:"coordenação",reembolso:"devolução",inscricoes_ate:"inscrições até",teste:"teste",casal:"nome do casal",texto:"texto",foto_url:"foto",contatos:"contatos",titulo:"título",obs:"recado",nota:"anotação",cancelado_em:"cancelado em",pago_em:"pago em",metodo:"forma de pagamento",desconto_centavos:"desconto",valor_centavos:"valor"};
+const rgVal=(c,v)=>{if(v==null||v==="")return"—";if(/centavos$/.test(c)&&/^\d+$/.test(v))return reais(+v);if(v==="true")return"sim";if(v==="false")return"não";if(/^\d{4}-\d\d-\d\dT/.test(v))return new Date(v).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});return String(v).length>60?String(v).slice(0,60)+"…":v};
+async function registro(){const sb=await conecta();if(!sb)return;rgSB=sb;const eu=await meuPerfil(sb);if(eu&&!eu.geral){falha("Sem acesso","O registro é da coordenação geral.");return}mostra("registroView");rgItens=[];rgAte=null;rgCarrega()}
+async function rgCarrega(){if(!rgItens.length)$("#rgLista").innerHTML=ESQ(3);let q=rgSB.from("auditoria").select("*").order("em",{ascending:false}).limit(80);if(rgFiltro)q=q.in("tabela",rgFiltro.split(","));if(rgAte)q=q.lt("em",rgAte);
+  const{data,error}=await q;if(error){$("#rgLista").innerHTML='<div class="vazio">Sem conexão agora.</div>';return}rgItens=rgItens.concat(data||[]);if(data&&data.length)rgAte=data[data.length-1].em;$("#rgMais").hidden=!(data&&data.length===80);rgPinta()}
+function rgPinta(){let dia="";$("#rgLista").innerHTML=rgItens.length?rgItens.map(a=>{const d=new Date(a.em),dd=d.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"2-digit"});let h="";if(dd!==dia){dia=dd;h=`<h2 class="lgr">${esc(dd)}</h2>`}
+    const quem=a.quem==="sistema"?"Sistema":String(a.quem).split("@")[0];const oq=a.campo==="(criado)"?`criou: <b>${esc(a.depois||"")}</b>`:a.campo==="(apagado)"?`apagou: <b>${esc(a.antes||"")}</b>`:`mudou <b>${esc(RG_CAMPO[a.campo]||a.campo)}</b>: ${esc(rgVal(a.campo,a.antes))} → <b>${esc(rgVal(a.campo,a.depois))}</b>`;
+    return h+`<div class="rgit"><span class="rgh">${d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</span><div><small>${esc(RG_TAB[a.tabela]||a.tabela)} · ${esc(quem)}</small><p>${oq}</p></div></div>`}).join(""):`<div class="vazio">Nenhuma alteração registrada ainda.</div>`}
+$("#rgFil").addEventListener("click",e=>{const b=e.target.closest("[data-rg]");if(!b)return;rgFiltro=b.dataset.rg;$("#rgFil").querySelectorAll(".fchip").forEach(x=>x.setAttribute("aria-pressed",x===b));rgItens=[];rgAte=null;rgCarrega()});
+$("#rgMais").addEventListener("click",rgCarrega);
 /* ---------- escala de servos ---------- */
 const ES_RAPIDO=["Recepção","Som","Mídia","Louvor","Kids","Estacionamento","Intercessão","Limpeza","Segurança","Santa Ceia"];
 let esSB=null,esTodas=[],esAtual=null,esFuncs=[];
@@ -2436,7 +2463,7 @@ function pintaAdmin(){
   const vis=eventos.filter(e=>grupoDe(e)===aba);
   $("#admLista").innerHTML=vis.length?vis.map(e=>{const pg=contas.pg[e.slug]||0,pd=contas.pd[e.slug]||0,q=quandoDe(e),g=grupoDe(e);
     return `<div class="ade" style="${cor(e.ministerio)}">${e.imagem_url?`<div class="capa" style="background-image:url(&quot;${esc(e.imagem_url)}&quot;)"></div>`:`<div class="faixa"></div>`}<div class="in2">
-      <div class="l1"><div class="tx"><span class="min">${logo(e.ministerio,"ml")}${esc(e.ministerio||"Igreja toda")}</span><b>${esc(e.nome)}</b><small>${[reais(e.preco_centavos),q,e.local].filter(Boolean).map(esc).join(" · ")}</small></div><span class="tag ${g==="abertos"?"on":"off"}">${g==="abertos"?"Aberta":g==="arquivados"?"Arquivada":passou(e)?"Já passou":"Encerrada"}</span></div>
+      <div class="l1"><div class="tx"><span class="min">${logo(e.ministerio,"ml")}${esc(e.ministerio||"Igreja toda")}</span><b>${esc(e.nome)}</b><small>${[reais(e.preco_centavos),q,e.local].filter(Boolean).map(esc).join(" · ")}</small></div>${e.teste?`<span class="tag tst">Teste</span>`:""}<span class="tag ${g==="abertos"?"on":"off"}">${g==="abertos"?"Aberta":g==="arquivados"?"Arquivada":passou(e)?"Já passou":"Encerrada"}</span></div>
       <div class="nums"><span><b>${pg}</b> ${pg===1?"pago":"pagos"}${e.vagas?` de ${e.vagas}`:""}</span><span><b>${pd}</b> ${pd===1?"pendente":"pendentes"}</span><span><b>${reaisC(contas.soma[e.slug]||0)}</b></span></div>
       ${e.vagas?`<div class="barra"><i style="width:${Math.min(100,pg/e.vagas*100).toFixed(1)}%"></i></div>`:""}
       <div class="btns"><a class="pri" href="?inscricao=${esc(e.slug)}&lista">Ver inscritos</a>${g==="abertos"?`<button type="button" data-comp="${esc(e.slug)}">Compartilhar</button>`:""}<button type="button" data-edita="${esc(e.slug)}">Editar</button><button type="button" class="mais" data-mais="${esc(e.slug)}" aria-label="Mais opções">⋯</button></div>
@@ -2501,7 +2528,7 @@ $("#edPreco").addEventListener("input",e=>{e.target.value=mascMoeda(centDe(e.tar
 function abreEditor(e){
   editando=e||null;fotoNova=null;fotoTirada=false;fotoAtual=e&&e.imagem_url||"";
   $("#edTit").textContent=e?"Editar evento":"Novo evento";$("#edErr").hidden=true;
-  minSel=e&&e.ministerio&&MIN[e.ministerio]?e.ministerio:"Igreja toda";pintaMins();
+  minSel=e&&e.ministerio&&MIN[e.ministerio]?e.ministerio:"Igreja toda";pintaMins();$("#edTeste").checked=!!(e&&e.teste);
   $("#edNome").value=e?e.nome:"";$("#edSub").value=e&&e.subtitulo||"";
   $("#edData").value=e&&e.data||"";$("#edIni").value=e&&e.hora_ini||"";$("#edFim").value=e&&e.hora_fim||"";
   $("#edQuandoAntigo").hidden=!(e&&!e.data&&e.quando);$("#edQuandoAntigo").textContent=e&&e.quando?`Antes estava escrito: "${e.quando}". Escolha a data no calendário.`:"";
@@ -2529,7 +2556,7 @@ $("#edFoto").addEventListener("change",async e=>{
   }catch(x){edErro("Não foi possível abrir essa foto. Tente outra.")}
 });
 const numOuNulo=v=>{const d=String(v).replace(/\D/g,"");return d===""?null:parseInt(d,10)};
-function dadosEd(){return{inscricoes_ate:$("#edAte").value||null,publico:$("#edPublico").value,idade_min:numOuNulo($("#edIdMin").value),idade_max:numOuNulo($("#edIdMax").value),idade_gratis:numOuNulo($("#edGratis").value),nome:$("#edNome").value.trim().replace(/\s+/g," "),ministerio:minSel,subtitulo:$("#edSub").value.trim()||null,data:$("#edData").value||null,hora_ini:$("#edIni").value||null,hora_fim:$("#edFim").value||null,local:$("#edLocal").value.trim()||null,preco_centavos:centDe($("#edPreco").value),vagas:parseInt($("#edVagas").value.replace(/\D/g,""),10)||null,descricao:$("#edDesc").value.trim()||null,ativo:$("#edAtivo").checked}}
+function dadosEd(){return{inscricoes_ate:$("#edAte").value||null,publico:$("#edPublico").value,idade_min:numOuNulo($("#edIdMin").value),idade_max:numOuNulo($("#edIdMax").value),idade_gratis:numOuNulo($("#edGratis").value),nome:$("#edNome").value.trim().replace(/\s+/g," "),ministerio:minSel,teste:$("#edTeste").checked,subtitulo:$("#edSub").value.trim()||null,data:$("#edData").value||null,hora_ini:$("#edIni").value||null,hora_fim:$("#edFim").value||null,local:$("#edLocal").value.trim()||null,preco_centavos:centDe($("#edPreco").value),vagas:parseInt($("#edVagas").value.replace(/\D/g,""),10)||null,descricao:$("#edDesc").value.trim()||null,ativo:$("#edAtivo").checked}}
 function prevEd(){const d=dadosEd();d.slug="previa";d.nome=d.nome||"Nome do evento";d.imagem_url=fotoAtual||null;$("#edPrev").innerHTML=cartao(d).replace(/^<a /,"<div ").replace(/<\/a>$/,"</div>")}
 function edErro(m,id){$("#edErr").textContent=m;$("#edErr").hidden=false;const el=id&&$("#"+id);if(el){el.focus();el.scrollIntoView({block:"center",behavior:"smooth"})}else $("#edErr").scrollIntoView({block:"center",behavior:"smooth"})}
 $("#edSalvar").addEventListener("click",async()=>{
@@ -2590,7 +2617,7 @@ async function agenda(){
   mostra("agendaView");
   const hoje=new Date();hoje.setHours(12,0,0,0);const lim=new Date(hoje);lim.setDate(lim.getDate()+35);
   let ag=[],evs=[];
-  try{[ag,evs]=await Promise.all([rest("fonte_agenda?select=*&ativo=eq.true"),rest(`eventos?select=${CAMPOS_PUB}&ativo=eq.true&ministerio=neq.Teste&data=gte.${isoDe(hoje)}&data=lte.${isoDe(lim)}`)])}
+  try{[ag,evs]=await Promise.all([rest("fonte_agenda?select=*&ativo=eq.true"),rest(`eventos?select=${CAMPOS_PUB}&ativo=eq.true&teste=is.false&ministerio=neq.Teste&data=gte.${isoDe(hoje)}&data=lte.${isoDe(lim)}`)])}
   catch(e){$("#agLista").innerHTML='<div class="vazio">Sem conexão agora. Tente de novo.</div>';return}
   const it=[];
   for(let d=new Date(hoje);d<=lim;d.setDate(d.getDate()+1)){
@@ -3044,6 +3071,7 @@ document.addEventListener("click",e=>{const a=e.target.closest(".pgh>a:first-chi
   if(P.has("avisos")){avisosAdmin().catch(erroRede);return}
   if(P.has("privacidade")){mostra("privView");return}
   if(P.has("acessos")){acessos().catch(erroRede);return}
+  if(P.has("registro")){registro().catch(erroRede);return}
   if(P.has("escalas")){escalas().catch(erroRede);return}
   if(P.has("conversa")){conversa();return}
   if(AGENDA&&ADMIN){agendaAdmin().catch(erroRede);return}
