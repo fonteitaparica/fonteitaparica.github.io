@@ -613,7 +613,7 @@ body{background:var(--fundo)}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-1";window.FI_VER=V;
+(function(){var V="2026-12-22-2";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -1156,14 +1156,15 @@ $("#f").addEventListener("submit",async e=>{
   if(!cpfOk(cpf))return erro("fCpf","Confira o CPF. Ele é pedido pela Safe2Pay para gerar o pagamento.");
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return erro("fEmail","Digite um e-mail válido para receber o comprovante.");
   if(!$("#consent").checked)return erro("fCons","Marque a autorização para continuar.");
-  const b=$("#send");b.disabled=true;b.textContent="Abrindo o pagamento…";
+  const b=$("#send");b.disabled=true;b.textContent="Gerando o pagamento…";
+  const msgs=["Gerando o pagamento…","A Safe2Pay está preparando…","Quase lá, não feche a tela…"];let mi=0;const tm=setInterval(()=>{mi=Math.min(mi+1,msgs.length-1);b.textContent=msgs[mi]},4000);
   try{
     const d=await func({acao:"criar",evento:SLUG,nome,telefone:t,email,cpf});
     if(d.status==="pago"){location.replace(`?inscricao=${SLUG}&volta=${d.id}`);return}
     try{localStorage.setItem(PEND+SLUG,JSON.stringify({id:d.id,t:Date.now()}))}catch(x){}
     history.replaceState(null,"",`?inscricao=${SLUG}&volta=${d.id}`);
     location.href=d.url;
-  }catch(err){erro(err.campo||null,err.msg||"Sem conexão agora. Confira a internet e tente de novo.");b.disabled=false;b.textContent="Ir para o pagamento"}
+  }catch(err){clearInterval(tm);erro(err.campo||null,err.msg||"Sem conexão agora. Confira a internet e tente de novo.");b.disabled=false;b.textContent="Ir para o pagamento"}
 });
 
 /* ---------- volta do pagamento ---------- */
@@ -1704,7 +1705,7 @@ $("#sair").addEventListener("click",async()=>{try{const sb=await sbBase();await 
   try{ev=await carregaEvento()}catch(e){erroRede();return}
   if(VOLTA){volta();return}
   if(!ev||fechou(ev)){falha("Inscrições encerradas",ev&&ev.inscricoes_ate&&!passou(ev)?`As inscrições foram até ${dm(ev.inscricoes_ate)}.`:"Esta inscrição não está aberta no momento.");return}
-  pintaEvento();mostra("formView");vagas();
+  pintaEvento();mostra("formView");vagas();func({acao:"ping"}).catch(()=>{});
   const pd=pendente();if(pd){const v=document.createElement("a");v.className="aviso";v.href=`?inscricao=${SLUG}&volta=${pd}`;v.style.cssText="display:block;text-decoration:none";v.innerHTML="Você já começou uma inscrição aqui. <b>Ver se o pagamento foi confirmado ›</b>";$("#fCard").before(v)}
 })();
 try{console.log("%cShift Apps%c\n© 2026 Shift Apps (Elton Terci). Todos os direitos reservados.\nID SA-EGT-2026-FDVI-8A0C5D6A","font:700 22px system-ui;color:#1d4ed8","font:12px system-ui;color:#64748b")}catch(e){}
