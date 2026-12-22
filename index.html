@@ -885,7 +885,7 @@ body{background:var(--fundo)}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-20";window.FI_VER=V;
+(function(){var V="2026-12-22-21";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -1487,7 +1487,6 @@ const VIEWS=["mlView","conversaView","gabineteView","recView","pixView","erroVie
 const T0=Date.now();
 function mostra(id){
   VIEWS.forEach(x=>{$("#"+x).hidden=x!==id});
-  if((id==="homeView"||id==="liderView")&&!(history.state&&history.state.fica))try{history.pushState({fica:1},"",location.href)}catch(e){}
   const escura=["homeView","liderView"].includes(id);
   document.querySelector('meta[name="theme-color"]').content="#F6F8FB";
   window.scrollTo(0,0);
@@ -1826,13 +1825,33 @@ $("#lOlho").addEventListener("click",()=>{const i=$("#lSenha");i.type=i.type==="
 
 
 /* ---------- não fechar o app sem querer: o voltar do celular pergunta antes ---------- */
-(function(){const box=$("#sairBox");const fica=()=>{try{history.pushState({fica:1},"",location.href)}catch(x){}};
+(function(){
+  /* No app instalado, o histórico fica "achatado": cada tela ocupa só uma posição.
+     Assim o voltar do celular leva à tela anterior do app e, na tela inicial, pergunta antes de fechar. */
+  const APP=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+  const box=$("#sairBox");
   const raiz=()=>!$("#homeView").hidden||!$("#liderView").hidden;
-  window.addEventListener("popstate",e=>{if(e.state&&e.state.fica)return;if(!box.hidden)return;if(raiz()){box.hidden=false;$("#sairTxt").textContent="Você pode voltar quando quiser pelo ícone da Fonte."}});
-  const continua=()=>{box.hidden=true;fica()};
-  $("#sairFica").addEventListener("click",continua);
-  box.addEventListener("click",e=>{if(e.target===box)continua()});
-  $("#sairSim").addEventListener("click",()=>{try{window.close()}catch(x){}setTimeout(()=>{$("#sairTxt").textContent="Agora toque no botão voltar do celular para fechar."},250)});
+  const trava=()=>{try{history.pushState({fica:1},"",location.href)}catch(x){}};
+  $("#sairFica").addEventListener("click",()=>{box.hidden=true;if(APP)trava()});
+  box.addEventListener("click",e=>{if(e.target===box){box.hidden=true;if(APP)trava()}});
+  $("#sairSim").addEventListener("click",()=>{try{window.close()}catch(x){}setTimeout(()=>{$("#sairTxt").innerHTML="<b>Toque no voltar do celular</b> e o app fecha."},200)});
+  if(!APP)return;
+  if(!(history.state&&history.state.fica))trava();
+  const vaiPara=url=>{try{sessionStorage.setItem("fi_ir",url)}catch(x){location.href=url;return}history.back();setTimeout(()=>{const u=sessionStorage.getItem("fi_ir");if(u){sessionStorage.removeItem("fi_ir");location.replace(u)}},450)};
+  window.fiVai=vaiPara;
+  document.addEventListener("click",e=>{const a=e.target.closest("a[href]");if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
+    let u;try{u=new URL(a.getAttribute("href"),location.href)}catch(x){return}
+    if(u.origin!==location.origin||u.href===location.href)return;
+    e.preventDefault();e.stopImmediatePropagation();vaiPara(u.href)},true);
+  window.addEventListener("popstate",e=>{
+    const ir=sessionStorage.getItem("fi_ir");if(ir){sessionStorage.removeItem("fi_ir");location.replace(ir);return}
+    if(e.state&&e.state.fica)return;
+    const abertos=[...document.querySelectorAll(".sairbox:not([hidden]),.recorte:not([hidden])")].filter(x=>x!==box);
+    if(abertos.length){abertos.forEach(x=>x.hidden=true);trava();return}
+    if(raiz()){box.hidden=false;$("#sairTxt").textContent="Toque em voltar de novo para fechar, ou continue no app.";return}
+    const v=VIEWS.map(id=>$("#"+id)).find(x=>x&&!x.hidden);const pa=v&&v.querySelector(".pgh a[href]");
+    location.replace(pa?new URL(pa.getAttribute("href"),location.href).href:"./");
+  });
 })();
 
 /* ---------- recorte 4:5 (feed do Instagram) ---------- */
