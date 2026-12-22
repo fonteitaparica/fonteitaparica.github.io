@@ -24,10 +24,10 @@
 <link rel="manifest" href="app.webmanifest"><link rel="icon" href="icone-v2-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://pplhwupjbrtzqdwzlcem.supabase.co" crossorigin><link rel="dns-prefetch" href="https://pplhwupjbrtzqdwzlcem.supabase.co"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=2026-12-22-1409">
+<link rel="stylesheet" href="app.css?v=2026-12-22-1428">
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-1409";window.FI_VER=V;
+(function(){var V="2026-12-22-1428";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -1345,12 +1345,13 @@ async function carrossel(){
 function carrFalta(e){if(!e.data)return"";const h=new Date(hojeISO()+"T12:00"),d=new Date(e.data+"T12:00"),n=Math.round((d-h)/864e5);return n<=0?"É hoje!":n===1?"É amanhã!":`Faltam ${n} dias`}
 function carrPinta(l){const box=$("#carr");if(!l||!l.length){box.hidden=true;return}
   let meus={};try{meus=JSON.parse(localStorage.getItem("fi_ing")||"{}")}catch(e){}
-  $("#carrTrilho").innerHTML=l.map((e,i)=>{const ja=meus[e.slug],q=quandoDe(e),falta=carrFalta(e);
+  $("#carrTrilho").innerHTML=l.map((e,i)=>{const ja=meus[e.slug],falta=carrFalta(e);
     const urg=e.restam===0?`<em class="csurg esg">Esgotado</em>`:(e.restam!=null&&e.vagas&&e.restam<=Math.max(10,Math.round(e.vagas*.15)))?`<em class="csurg">Últimas ${e.restam} vagas</em>`:"";
-    return `<article class="cs" style="${cor(e.ministerio)}" aria-label="${i+1} de ${l.length}: ${esc(e.nome)}">
-      <button type="button" class="csimg" ${e.imagem_url?`data-full="${esc(e.imagem_url)}" aria-label="Ver a arte inteira de ${esc(e.nome)}"`:'tabindex="-1"'}>${e.imagem_url?`<img class="csbg" src="${esc(e.imagem_url)}" alt="" aria-hidden="true" ${i?'loading="lazy"':''} decoding="async"><img class="csfg" src="${esc(e.imagem_url)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async">`:`<span class="csfb">${logo(e.ministerio,"cl")}</span>`}</button>
-      <div class="csinfo"><div class="cstx"><b>${esc(e.nome)}</b><small>${esc([q,e.preco_centavos?reaisC(e.preco_centavos):"Gratuito"].filter(Boolean).join(" · "))}</small>${falta||urg?`<span class="cstags">${falta?`<em>${falta}</em>`:""}${urg}</span>`:""}</div>
-      <div class="csbts">${ja?`<a class="csbtn" href="?ingresso=${esc(ja)}">Ver meu ingresso</a>`:e.restam===0?`<span class="csbtn off">Esgotado</span>`:`<a class="csbtn" href="?inscricao=${esc(e.slug)}">Inscrever-se</a>`}<button type="button" class="csshare" data-share="${esc(e.slug)}" data-nome="${esc(e.nome)}" aria-label="Compartilhar ${esc(e.nome)}">${WA}</button></div></div></article>`}).join("");
+    const href=ja?`?ingresso=${esc(ja)}`:`?inscricao=${esc(e.slug)}`;
+    return `<a class="cs" href="${href}" style="${cor(e.ministerio)}" aria-label="${esc(e.nome)}${ja?" · ver meu ingresso":" · fazer inscrição"}">
+      ${e.imagem_url?`<img class="csfg" src="${esc(e.imagem_url)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async">`:`<span class="csfb">${logo(e.ministerio,"cl")}</span>`}
+      ${falta||urg?`<span class="cstags">${falta?`<em>${falta}</em>`:""}${urg}</span>`:""}
+      <span class="csov"><span class="csic" aria-hidden="true">${ja?'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>'}</span><span class="cstx"><b>${esc(e.nome)}</b><small>${ja?"Ver meu ingresso":esc([quandoDe(e),e.preco_centavos?reaisC(e.preco_centavos):"Gratuito"].filter(Boolean).join(" · "))}</small></span></span></a>`}).join("");
   $("#carrDots").innerHTML=l.length>1?l.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join(""):"";
   box.hidden=false;carrObserva();carrAuto(l.length)}
 function carrObserva(){const tr=$("#carrTrilho"),cards=[...tr.children],dots=[...$("#carrDots").children];
@@ -1359,10 +1360,7 @@ function carrObserva(){const tr=$("#carrTrilho"),cards=[...tr.children],dots=[..
   cards.forEach(c=>io.observe(c))}
 function carrAuto(n){clearInterval(carrTimer);if(n<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const tr=$("#carrTrilho");["pointerdown","touchstart","wheel"].forEach(ev=>tr.addEventListener(ev,()=>{carrPausa=Date.now()+9000},{passive:true}));
-  carrTimer=setInterval(()=>{if(document.hidden||$("#homeView").hidden||Date.now()<carrPausa)return;const cards=[...tr.children];let i=cards.findIndex(c=>c.classList.contains("ativo"));i=(i+1)%cards.length;tr.scrollTo({left:cards[i].offsetLeft-(tr.clientWidth-cards[i].clientWidth)/2,behavior:"smooth"})},5000)}
-$("#carrTrilho").addEventListener("click",async e=>{const f=e.target.closest("[data-full]");if(f){abrePost(f.dataset.full);return}
-  const sh=e.target.closest("[data-share]");if(sh){const url=SITE+"?inscricao="+sh.dataset.share,txt=`${sh.dataset.nome} · AD Fonte de Vida Itaparica\nFaça sua inscrição: ${url}`;
-    if(navigator.share){try{await navigator.share({title:sh.dataset.nome,text:txt});return}catch(x){if(x&&x.name==="AbortError")return}}window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank")}});
+  carrTimer=setInterval(()=>{if(document.hidden||$("#homeView").hidden||Date.now()<carrPausa)return;const cards=[...tr.children];let i=cards.findIndex(c=>c.classList.contains("ativo"));i=(i+1)%cards.length;tr.scrollTo({left:cards[i].offsetLeft-(tr.clientWidth-cards[i].clientWidth)/2,behavior:"smooth"})},4000)}
 /* ---------- escala de servos ---------- */
 const ES_RAPIDO=["Recepção","Som","Mídia","Louvor","Kids","Estacionamento","Intercessão","Limpeza","Segurança","Santa Ceia"];
 let esSB=null,esTodas=[],esAtual=null,esFuncs=[];
