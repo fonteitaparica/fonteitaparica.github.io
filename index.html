@@ -900,10 +900,39 @@ img,video,svg{max-width:100%}
 .lcf.sem+.lcb .lck,.lcf.sem+.lcb h3{display:block;text-align:center}
 .lcb p{text-align:left}
 #erroView .acoes button[hidden]{display:none}
+
+/* ===== escala de servos ===== */
+.escard{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;margin-bottom:10px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 2px 10px rgba(11,18,64,.05);text-align:left;font:inherit;color:inherit}
+.esbt{cursor:pointer}.escard>i{font-style:normal;font-size:22px;color:#9CA3AF;margin-left:auto}
+.esdia{flex:none;width:52px;height:56px;border-radius:14px;background:#EAF4FB;color:var(--navy);display:grid;place-content:center;text-align:center;line-height:1}
+.esdia b{font:800 22px var(--fm)}.esdia span{font:700 11px var(--f);text-transform:uppercase;letter-spacing:.08em;color:#0B5C99;margin-top:3px}
+.estx{flex:1;min-width:0}.estx b{display:block;font:700 16px/1.25 var(--fm);color:var(--navy)}.estx small{display:block;color:#6B7280;font-size:13.5px;margin-top:2px}
+.esst{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.esst em{font:700 11.5px var(--f);font-style:normal;padding:3px 8px;border-radius:999px;background:#F3F4F6;color:#4B5563}
+.esst em.ok{background:#E7F6EC;color:#147A3D}.esst em.falta{background:#FFF4E5;color:#9A5B00}.esst em.no{background:#FDECEC;color:#B42318}
+.eseq{display:grid;gap:4px;margin-top:8px;font-size:14px;color:#374151}.eseq em{font-style:normal;font-weight:700;color:var(--navy)}
+#escEd{display:grid;gap:14px}#escEd[hidden]{display:none}
+.eslinha{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}.eslinha .in{padding-left:10px;padding-right:6px}
+.esf{border:1px solid var(--line);border-radius:18px;background:#fff;padding:12px;display:grid;gap:8px;margin-bottom:10px}
+.esfh{display:flex;gap:8px;align-items:center}.esfh .esfn{flex:1;font-weight:700}
+.esqtd{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
+.esqtd button{width:40px;height:46px;border:0;background:#F6F8FB;font:700 20px var(--f);color:var(--navy);cursor:pointer}.esqtd b{min-width:30px;text-align:center;font:800 16px var(--fm)}
+.esx{flex:none;width:40px;height:46px;border-radius:12px;border:1px solid #F3C4C4;background:#FFF5F5;color:#B42318;font:700 20px var(--f);cursor:pointer}
+.esv{display:grid;grid-template-columns:24px minmax(0,1.3fr) minmax(0,1fr) auto;gap:6px;align-items:center}
+.esv .in{padding:12px 10px;font-size:15px}.esn{font:700 12px var(--fm);color:#9CA3AF;text-align:center}
+.esok,.esno{font-style:normal;font-weight:800;width:22px;text-align:center}.esok{color:#147A3D}.esno{color:#B42318}
+.esrapido{display:grid;gap:8px}.esrapido>span{font:700 12px var(--f);letter-spacing:.08em;text-transform:uppercase;color:#6B7280}
+#eRapido{display:flex;flex-wrap:wrap;gap:8px}
+.esbtn{width:100%;min-height:48px}
+.esacoes{display:grid;gap:10px;margin-top:10px}
+.eswa{display:inline-flex;align-items:center;padding:8px 14px;border-radius:10px;background:#1FAF55;color:#fff!important;font:700 13.5px var(--f);text-decoration:none}
+.svtopo{text-align:center;margin:6px 0 16px}.svtopo h2{margin:8px 0 4px;font:700 22px var(--fm);color:var(--navy)}.svtopo p{margin:0;color:#6B7280}
+.svf{display:inline-block;padding:6px 14px;border-radius:999px;background:#EAF4FB;color:#0B5C99;font:800 13px var(--f);letter-spacing:.06em;text-transform:uppercase}
+.svres{margin:16px 0}.svbts{display:grid;gap:10px}.svbts [hidden]{display:none}
+.svok{text-align:center;color:#147A3D;font-weight:700;background:#E7F6EC;padding:12px;border-radius:14px}.svno{text-align:center;color:#9A5B00;font-weight:700;background:#FFF4E5;padding:12px;border-radius:14px}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-22";window.FI_VER=V;
+(function(){var V="2026-12-22-23";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -948,6 +977,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <div class="sec"><h2>Informações</h2></div>
     <div class="info">
       <div class="inf"><span class="bol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Cultos</b><span>Domingo às 10h e às 19h</span><a class="contorno" href="?agenda">Ver agenda</a></div></div>
+      <div class="inf"><span class="bol"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6.1 4.4 1.7 5 4.8"/></svg></span><div><b>Escala de servos</b><span>Quem serve nos próximos cultos</span><a class="contorno" href="?escalas">Ver escala</a></div></div>
       <div class="inf"><span class="bol"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Endereço</b><span>Av. Est. José Júlio de Souza, 3650<br>Praia de Itaparica · Vila Velha - ES</span><a class="contorno" href="https://www.google.com/maps/search/?api=1&amp;query=AD+Fonte+de+Vida+Itaparica+Av.+Estudante+Jos%C3%A9+J%C3%BAlio+de+Souza+3650+Vila+Velha" target="_blank" rel="noopener">Abrir mapa</a></div></div>
       <div class="inf"><span class="bol"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.8 7.2h.01"/></svg></span><div><b>Instagram</b><span>@adfontedevidaitaparica</span><a class="contorno" href="https://instagram.com/adfontedevidaitaparica" target="_blank" rel="noopener">Seguir</a></div></div>
     </div>
@@ -1176,6 +1206,35 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
 <div id="sairBox" class="sairbox" hidden role="dialog" aria-modal="true" aria-labelledby="sairTit"><div class="sairfolha"><span class="sairlogo" aria-hidden="true"></span><h2 id="sairTit">Sair do app?</h2><p id="sairTxt">Você pode voltar quando quiser pelo ícone da Fonte.</p><button type="button" class="send" id="sairFica">Continuar no app</button><button type="button" class="sairsim" id="sairSim">Sair</button></div></div>
 <div id="rmBox" class="sairbox" hidden role="dialog" aria-modal="true" aria-labelledby="rmTit"><div class="sairfolha rmfolha"><h2 id="rmTit">Remarcar conversa</h2><p id="rmQuem"></p><span class="gblab">Novo dia</span><div class="rmdias" id="rmDias"></div><span class="gblab">Horário</span><div class="rmhoras" id="rmHoras"><p class="dica">Escolha o dia primeiro.</p></div><p class="err" id="rmErr" hidden></p><button type="button" class="send" id="rmOk" disabled>Remarcar</button><button type="button" class="sairsim" id="rmFecha" style="color:var(--navy)">Voltar</button></div></div>
 <div class="recorte" id="recorte" hidden role="dialog" aria-modal="true" aria-label="Ajustar a foto"><div class="rctop"><button type="button" id="rcCancela">Cancelar</button><b>Ajustar a foto</b><span style="width:70px"></span></div><div class="rcarea"><div class="rcjan" id="rcJan"><img id="rcImg" alt=""></div></div><div class="rcbase"><p>Arraste para posicionar. Use dois dedos ou a barra para aproximar.</p><input type="range" id="rcZoom" min="1" max="4" step="0.01" value="1" aria-label="Aproximar"><button type="button" class="send" id="rcOk">Usar esta foto</button></div></div>
+<!-- ESCALA DE SERVOS -->
+<section id="escView" class="pg" hidden>
+  <header class="pgh"><a href="./" id="escVolta" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1 id="escTit">Escala de servos</h1></header>
+  <div class="folha"><div class="dentro">
+    <div id="escLista"></div>
+    <form id="escEd" hidden novalidate>
+      <div class="field"><label for="eTitulo">Nome da escala</label><input class="in" id="eTitulo" placeholder="Ex.: Culto de Domingo · Noite"></div>
+      <div class="eslinha"><div class="field"><label for="eData">Data</label><input class="in" id="eData" type="date"></div><div class="field"><label for="eIni">Chegar às</label><input class="in" id="eIni" type="time"></div><div class="field"><label for="eFim">Até</label><input class="in" id="eFim" type="time"></div></div>
+      <div class="field"><label for="eLocal">Local <small>(opcional)</small></label><input class="in" id="eLocal" placeholder="Ex.: Templo"></div>
+      <div class="field"><label for="eObs">Recado para a equipe <small>(opcional)</small></label><textarea class="in" id="eObs" rows="2" placeholder="Ex.: Usar camisa preta. Oração às 18h30."></textarea></div>
+      <h2 class="lgr">Funções e pessoas</h2>
+      <div id="eFuncs"></div>
+      <div class="esrapido"><span>Adicionar função:</span><div id="eRapido"></div></div>
+      <button type="button" class="ghost esbtn" id="eNovaF">+ Outra função</button>
+      <p class="err" id="eErr" hidden></p>
+      <button class="send" type="submit" id="eSalvar">Salvar escala</button>
+      <div id="eDepois" hidden>
+        <h2 class="lgr" style="margin-top:20px">Avisar a equipe</h2>
+        <p class="dica">Cada servo recebe pelo WhatsApp um link só dele para confirmar a presença.</p>
+        <div class="lbox" id="eAvisos"></div>
+      </div>
+      <div class="esacoes"><button type="button" class="ghost esbtn" id="eDup">Copiar para a semana seguinte</button><button type="button" class="mlapaga" id="eApaga">Apagar escala</button><button type="button" class="ghost esbtn" id="eVoltaLista">‹ Todas as escalas</button></div>
+    </form>
+  </div></div>
+</section>
+<section id="servirView" class="pg" hidden>
+  <header class="pgh"><a href="./" aria-label="Início"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Sua escala</h1></header>
+  <div class="folha"><div class="dentro" id="servirBox"><div class="esq"><i></i><b></b><b class="c"></b></div></div></div>
+</section>
 <!-- GABINETE (líderes) -->
 <section id="gabineteView" class="pg" hidden>
   <header class="pgh"><a href="?lider" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Gabinete pastoral</h1></header>
@@ -1213,7 +1272,8 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <h2 class="lgr">Eventos e cultos</h2><div class="lbox">
       <a class="lit" data-perm="inscricoes" href="?inscricoes&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h8M8 17h5"/></svg></span><span class="ltx"><b>Inscrições</b><small>Criar eventos, ver pagamentos e a lista</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="agenda" href="?agenda&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="1.6"/></svg></span><span class="ltx"><b>Agenda da semana</b><small>Cultos, encontros e o post de cada evento</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="aovivo" href="?aovivo&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span class="ltx"><b>Ao vivo</b><small>Colocar o link da transmissão</small></span><i aria-hidden="true">›</i></a></div>
       <h2 class="lgr">Liderança</h2><div class="lbox">
-      <a class="lit" data-perm="ministerios" href="?lideres"><span class="lico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6.1 4.4 1.7 5 4.8"/></svg></span><span class="ltx"><b>Líderes dos ministérios</b><small>Foto do casal, texto e quem entra no painel</small></span><i aria-hidden="true">›</i></a></div>
+      <a class="lit" data-perm="ministerios" href="?lideres"><span class="lico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6.1 4.4 1.7 5 4.8"/></svg></span><span class="ltx"><b>Líderes dos ministérios</b><small>Foto do casal, texto e quem entra no painel</small></span><i aria-hidden="true">›</i></a>
+      <a class="lit" data-perm="escala" href="?escalas&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6"/></svg></span><span class="ltx"><b>Escala de servos</b><small>Quem serve em cada culto, com confirmação</small></span><i aria-hidden="true">›</i></a></div>
       <h2 class="lgr">Pastoral</h2><div class="lbox">
       <a class="lit" data-perm="gabinete" href="?gabinete"><span class="lico"><svg viewBox="0 0 24 24"><path d="M4 5.5h11a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3.5-3H12"/></svg></span><span class="ltx"><b>Gabinete pastoral</b><small>Conversas marcadas com os pastores</small></span><i aria-hidden="true">›</i></a></div>
     </nav>
@@ -1501,7 +1561,7 @@ const fechou=e=>passou(e)||!!(e.inscricoes_ate&&e.inscricoes_ate<hojeISO());
 const dm=iso=>iso?iso.slice(8,10)+"/"+iso.slice(5,7):"";
 const FILTRO_DATA=()=>`&and=(or(data.is.null,data.gte.${hojeISO()}),or(inscricoes_ate.is.null,inscricoes_ate.gte.${hojeISO()}))`;
 let ev=null;
-const VIEWS=["mlView","conversaView","gabineteView","recView","pixView","erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
+const VIEWS=["escView","servirView","mlView","conversaView","gabineteView","recView","pixView","erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
 const T0=Date.now();
 function mostra(id){
   VIEWS.forEach(x=>{$("#"+x).hidden=x!==id});
@@ -1921,7 +1981,7 @@ async function liderInicio(){
   const eu=await meuPerfil(sb);
   if(eu===null){falha("Sem acesso","Seu e-mail não está cadastrado na liderança. Fale com a coordenação.");return}
   if(eu){const g=!!eu.geral,integ=g||eu.papel==="lider_integ"||eu.papel==="integrante"||eu.admin,dept=(eu.depts||[]).length>0,gab=g||!!eu.gabinete;
-    const pode={painel:true,mesinha:integ,inscricoes:g,agenda:g,aovivo:g,ministerios:g||dept,gabinete:gab};
+    const pode={painel:true,mesinha:integ,inscricoes:g,agenda:g,aovivo:g,ministerios:g||dept,gabinete:gab,escala:g||!!eu.escala};
     document.querySelectorAll("#liderView [data-perm]").forEach(a=>a.hidden=!pode[a.dataset.perm]);
     document.querySelectorAll("#liderView .lbox").forEach(bx=>{const vis=[...bx.querySelectorAll(".lit")].some(a=>!a.hidden);bx.hidden=!vis;const h=bx.previousElementSibling;if(h&&h.classList.contains("lgr"))h.hidden=!vis});
     const pn=document.querySelector('#liderView [data-perm="painel"] small');if(pn)pn.textContent=integ?"Ver quem chegou e mandar as boas-vindas":"Visitantes do seu ministério que já foram recebidos";
@@ -1929,6 +1989,76 @@ async function liderInicio(){
     const nm=String(eu.nome||"").split(" ")[0];if(nm)$("#liderView .saud h1").textContent=`Olá, ${nm}! O que vamos cuidar hoje?`}
   mostra("liderView");
 }
+
+/* ---------- escala de servos ---------- */
+const ES_RAPIDO=["Recepção","Som","Mídia","Louvor","Kids","Estacionamento","Intercessão","Limpeza","Segurança","Santa Ceia"];
+let esSB=null,esTodas=[],esAtual=null,esFuncs=[];
+const esUrl=t=>`https://fonteitaparica.github.io/?servir=${t}`;
+const esQuando=e=>`${diaLongo(e.data)}, às ${hhmm(e.hora_ini)}${e.hora_fim?" até "+hhmm(e.hora_fim):""}`;
+async function escalas(){
+  if(!ADMIN){ // público: só primeiros nomes
+    $("#escTit").textContent="Escala de servos";$("#escEd").hidden=true;$("#escLista").innerHTML=ESQ(2);mostra("escView");
+    let l=[];try{l=await rpc("escalas_publicas",{})||[]}catch(e){$("#escLista").innerHTML='<div class="vazio">Sem conexão agora. Tente de novo.</div>';return}
+    $("#escLista").innerHTML=`<p class="lead">Quem serve nos próximos cultos e encontros. Obrigado por servir com alegria!</p>`+(l.length?l.map(e=>`<article class="escard"><div class="esdia"><b>${new Date(e.data+"T12:00").getDate()}</b><span>${["dom","seg","ter","qua","qui","sex","sáb"][new Date(e.data+"T12:00").getDay()]}</span></div><div class="estx"><b>${esc(e.titulo)}</b><small>${esc(esQuando(e))}${e.local?" · "+esc(e.local):""}</small>${esEquipe(e.equipe)}</div></article>`).join(""):`<div class="vazio">Nenhuma escala publicada para as próximas semanas.</div>`);return}
+  const sb=await conecta();if(!sb)return;esSB=sb;
+  const eu=await meuPerfil(sb);if(eu&&!(eu.geral||eu.escala)){falha("Sem acesso","A escala de servos é montada pela coordenação.");return}
+  $("#escVolta").setAttribute("href","?lider");await esCarrega();esLista();mostra("escView");
+}
+function esEquipe(eq){if(!eq||!eq.length)return"";const g={};eq.forEach(x=>{(g[x.funcao]=g[x.funcao]||[]).push(x.nome)});return `<div class="eseq">`+Object.keys(g).map(f=>`<span><em>${esc(f)}</em> ${g[f].map(esc).join(", ")}</span>`).join("")+`</div>`}
+async function esCarrega(){const h=isoDe(new Date(Date.now()-864e5*7));
+  for(let t=0;t<3;t++){const{data,error}=await esSB.from("escalas").select("*,escala_vagas(*)").gte("data",h).order("data").order("hora_ini");if(!error){esTodas=data||[];return true}await espera(1200*(t+1))}aviso("Sem conexão agora.");return false}
+function esLista(){$("#escEd").hidden=true;$("#escLista").hidden=false;$("#escTit").textContent="Escala de servos";const hj=hojeISO();
+  const fut=esTodas.filter(e=>e.data>=hj),pas=esTodas.filter(e=>e.data<hj).reverse();
+  const card=e=>{const v=e.escala_vagas||[],ch=v.filter(x=>x.nome).length,ok=v.filter(x=>x.confirmado_em).length,no=v.filter(x=>x.recusou_em).length;
+    return `<button type="button" class="escard esbt" data-e="${e.id}"><div class="esdia"><b>${new Date(e.data+"T12:00").getDate()}</b><span>${["dom","seg","ter","qua","qui","sex","sáb"][new Date(e.data+"T12:00").getDay()]}</span></div><div class="estx"><b>${esc(e.titulo)}</b><small>${esc(esQuando(e))}</small><span class="esst"><em class="${ch<v.length?"falta":"ok"}">${ch} de ${v.length} vagas</em><em class="ok">${ok} confirmaram</em>${no?`<em class="no">${no} não podem</em>`:""}</span></div><i aria-hidden="true">›</i></button>`};
+  $("#escLista").innerHTML=`<button type="button" class="send" id="escNova">+ Nova escala</button>`+(fut.length?`<h2 class="lgr">Próximas</h2>`+fut.map(card).join(""):`<div class="vazio" style="margin-top:14px"><b>Nenhuma escala ainda</b><br>Toque em “Nova escala” para montar a primeira.</div>`)+(pas.length?`<h2 class="lgr">Da última semana</h2>`+pas.map(card).join(""):"")+`<p class="dica" style="margin-top:14px">A equipe vê a escala pública em <b>fonteitaparica.github.io/?escalas</b>.</p>`;
+}
+$("#escLista").addEventListener("click",e=>{if(e.target.closest("#escNova")){esAbre(null);return}const b=e.target.closest("[data-e]");if(b)esAbre(esTodas.find(x=>x.id===b.dataset.e))});
+function esAbre(e,copia){esAtual=e&&!copia?e:null;$("#escLista").hidden=true;$("#escEd").hidden=false;$("#eErr").hidden=true;window.scrollTo(0,0);
+  $("#escTit").textContent=esAtual?"Editar escala":"Nova escala";
+  const base=e||{};let d=base.data||"";if(copia&&d){const x=new Date(d+"T12:00");x.setDate(x.getDate()+7);d=isoDe(x)}
+  $("#eTitulo").value=base.titulo||"";$("#eData").value=d;$("#eIni").value=base.hora_ini||"";$("#eFim").value=base.hora_fim||"";$("#eLocal").value=base.local||"";$("#eObs").value=base.obs||"";
+  esFuncs=[];(base.escala_vagas||[]).slice().sort((a,b)=>a.ordem-b.ordem).forEach(v=>{let f=esFuncs.find(x=>x.nome===v.funcao);if(!f){f={nome:v.funcao,vagas:[]};esFuncs.push(f)}f.vagas.push(copia?{nome:v.nome||"",whatsapp:v.whatsapp||""}:v)});
+  esPinta();$("#eDepois").hidden=!esAtual;$("#eApaga").hidden=!esAtual;$("#eDup").hidden=!esAtual;if(esAtual)esAvisos()}
+const fw=w=>String(w||"").replace(/\D/g,"").replace(/^(\d{2})(\d{4,5})(\d{4})$/,"($1) $2-$3");
+function esPinta(){
+  $("#eRapido").innerHTML=ES_RAPIDO.filter(n=>!esFuncs.some(f=>f.nome===n)).map(n=>`<button type="button" class="fchip" data-rap="${esc(n)}">${esc(n)}</button>`).join("");
+  $("#eFuncs").innerHTML=esFuncs.length?esFuncs.map((f,i)=>`<div class="esf" data-f="${i}"><div class="esfh"><input class="in esfn" value="${esc(f.nome)}" aria-label="Nome da função" placeholder="Função"><div class="esqtd" role="group" aria-label="Quantidade de pessoas"><button type="button" data-q="-1" aria-label="Menos uma pessoa">−</button><b>${f.vagas.length}</b><button type="button" data-q="1" aria-label="Mais uma pessoa">+</button></div><button type="button" class="esx" data-tira="${i}" aria-label="Tirar função">×</button></div>`+f.vagas.map((v,j)=>`<div class="esv" data-v="${j}"><span class="esn">${j+1}</span><input class="in esvn" value="${esc(v.nome||"")}" placeholder="Nome" autocapitalize="words"><input class="in esvw" value="${esc(fw(v.whatsapp))}" placeholder="WhatsApp" type="tel" inputmode="numeric">${v.confirmado_em?`<em class="esok" title="Confirmou">✓</em>`:v.recusou_em?`<em class="esno" title="Não pode">✕</em>`:""}</div>`).join("")+`</div>`).join(""):`<p class="dica">Escolha abaixo as funções desta escala. Em cada uma, use − e + para dizer quantas pessoas servem.</p>`}
+function esLe(){document.querySelectorAll("#eFuncs .esf").forEach(el=>{const f=esFuncs[+el.dataset.f];f.nome=el.querySelector(".esfn").value.trim();el.querySelectorAll(".esv").forEach(r=>{const v=f.vagas[+r.dataset.v];v.nome=r.querySelector(".esvn").value.trim();v.whatsapp=r.querySelector(".esvw").value.replace(/\D/g,"")})})}
+$("#eRapido").addEventListener("click",e=>{const b=e.target.closest("[data-rap]");if(!b)return;esLe();esFuncs.push({nome:b.dataset.rap,vagas:[{},{}]});esPinta()});
+$("#eNovaF").addEventListener("click",()=>{esLe();esFuncs.push({nome:"",vagas:[{}]});esPinta();const ins=document.querySelectorAll("#eFuncs .esfn");ins[ins.length-1].focus()});
+$("#eFuncs").addEventListener("click",e=>{const q=e.target.closest("[data-q]"),x=e.target.closest("[data-tira]");if(!q&&!x)return;esLe();
+  if(x){esFuncs.splice(+x.dataset.tira,1);esPinta();return}
+  const f=esFuncs[+q.closest(".esf").dataset.f];if(+q.dataset.q>0){if(f.vagas.length<30)f.vagas.push({})}else if(f.vagas.length>1){const ult=f.vagas[f.vagas.length-1];if(ult.nome&&!confirm(`Tirar ${ult.nome} da escala?`))return;f.vagas.pop()}esPinta()});
+$("#escEd").addEventListener("submit",async e=>{e.preventDefault();esLe();const er=m=>{$("#eErr").textContent=m;$("#eErr").hidden=false};$("#eErr").hidden=true;
+  if(!$("#eTitulo").value.trim())return er("Dê um nome para a escala.");if(!$("#eData").value||!$("#eIni").value)return er("Escolha a data e o horário de chegada.");
+  if(!esFuncs.length)return er("Adicione pelo menos uma função.");if(esFuncs.some(f=>!f.nome))return er("Escreva o nome de cada função.");
+  for(const f of esFuncs)for(const v of f.vagas)if(v.whatsapp&&v.whatsapp.length<10)return er(`Confira o WhatsApp de ${v.nome||f.nome} com DDD.`);
+  const b=$("#eSalvar");b.disabled=true;b.textContent="Salvando…";
+  const corpo={id:esAtual&&esAtual.id,titulo:$("#eTitulo").value,data:$("#eData").value,hora_ini:$("#eIni").value,hora_fim:$("#eFim").value,local:$("#eLocal").value,obs:$("#eObs").value,vagas:esFuncs.flatMap(f=>f.vagas.map(v=>({id:v.id||"",funcao:f.nome,nome:v.nome||"",whatsapp:v.whatsapp||""})))};
+  const{data,error}=await esSB.rpc("salvar_escala",{p:corpo});b.disabled=false;b.textContent="Salvar escala";
+  if(error||!data||data.erro)return er((data&&data.erro)||"Não foi possível salvar agora. Tente de novo.");
+  await esCarrega();esAbre(esTodas.find(x=>x.id===data.id));aviso("Escala salva ✓ Agora avise a equipe abaixo.")});
+function esAvisos(){const e=esAtual,vs=(e.escala_vagas||[]).filter(v=>v.nome).sort((a,b)=>a.ordem-b.ordem);
+  $("#eAvisos").innerHTML=vs.length?vs.map(v=>{const st=v.confirmado_em?`<em class="mlst ok">Confirmou</em>`:v.recusou_em?`<em class="mlst falta">Não pode</em>`:v.lembrado_em?`<em class="mlst">Avisado</em>`:"";
+    const msg=`Olá, ${v.nome.split(" ")[0]}! A paz do Senhor. Você está na escala de *${v.funcao}* · ${e.titulo}, ${esQuando(e)}${e.local?" ("+e.local+")":""}.${e.obs?"\n\n"+e.obs:""}\n\nConfirme aqui, por favor: ${esUrl(v.token)}`;
+    return `<div class="mlp"><span class="lico">${esc(ini(v.nome))}</span><span class="ltx"><b>${esc(v.nome)}</b><small>${esc(v.funcao)}</small>${st}</span><span class="mlpb">${v.whatsapp?`<a class="mini eswa" data-lem="${v.id}" href="https://wa.me/55${v.whatsapp}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Avisar</a>`:`<span class="dica">sem WhatsApp</span>`}</span></div>`}).join(""):`<div class="mlp vz">Coloque os nomes acima e salve.</div>`}
+$("#eAvisos").addEventListener("click",async e=>{const a=e.target.closest("[data-lem]");if(!a)return;const id=a.dataset.lem;const v=(esAtual.escala_vagas||[]).find(x=>x.id===id);if(v){v.lembrado_em=new Date().toISOString();esSB.from("escala_vagas").update({lembrado_em:v.lembrado_em}).eq("id",id).then(()=>{});setTimeout(esAvisos,400)}});
+$("#eVoltaLista").addEventListener("click",()=>{esLista();window.scrollTo(0,0)});
+$("#eDup").addEventListener("click",()=>{esLe();const base=Object.assign({},esAtual,{escala_vagas:esFuncs.flatMap(f=>f.vagas.map((v,i)=>({funcao:f.nome,ordem:i,nome:v.nome,whatsapp:v.whatsapp})))});esAbre(base,true);aviso("Cópia pronta para a semana seguinte. Confira e salve.")});
+$("#eApaga").addEventListener("click",async()=>{if(!esAtual||!confirm("Apagar esta escala inteira?"))return;const{error}=await esSB.from("escalas").delete().eq("id",esAtual.id);if(error)return aviso("Não foi possível apagar agora.");await esCarrega();esLista();aviso("Escala apagada")});
+async function servir(tk){mostra("servirView");let d=null;try{d=await rpc("minha_escala",{p_token:tk})}catch(e){falha("Sem conexão","Confira a internet e tente de novo.");return}
+  if(!d){falha("Link não encontrado","Peça um link novo para quem montou a escala.");return}
+  const e=d.escala,v=d.vaga,eq=(d.equipe||[]);
+  const pinta=()=>{$("#servirBox").innerHTML=`<div class="svtopo"><span class="svf">${esc(v.funcao)}</span><h2>${esc(v.nome?v.nome.split(" ")[0]+", que bom ter você na equipe!":"Que bom ter você na equipe!")}</h2><p>${esc(e.titulo)}</p></div>
+    <div class="info"><div class="inf"><span class="bol"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div><b>${esc(diaLongo(e.data))}</b><span>Chegar às ${hhmm(e.hora_ini)}${e.hora_fim?" · até "+hhmm(e.hora_fim):""}${e.local?" · "+esc(e.local):""}</span></div></div>${e.obs?`<div class="inf"><span class="bol"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><b>Recado</b><span>${esc(e.obs)}</span></div></div>`:""}</div>
+    <div class="svres">${v.confirmado?`<p class="svok">✓ Presença confirmada. Até lá!</p>`:v.recusou?`<p class="svno">Você avisou que não pode. Obrigado por avisar!</p>`:`<p class="dica" style="text-align:center">Você vai poder servir?</p>`}
+    <div class="svbts"><button class="send" type="button" id="svSim"${v.confirmado?" hidden":""}>Confirmo, vou servir</button><button class="ghost" type="button" id="svNao"${v.recusou?" hidden":""}>Não poderei</button><button class="ghost" type="button" id="svCal">Pôr na minha agenda</button></div></div>
+    ${eq.length?`<h2 class="lgr">Equipe</h2><div class="lbox">${eq.map(x=>`<div class="mlp"><span class="lico">${esc(ini(x.nome||"?"))}</span><span class="ltx"><b>${esc(x.nome)}</b><small>${esc(x.funcao)}</small></span>${x.ok?`<em class="mlst ok">Confirmou</em>`:""}</div>`).join("")}</div>`:""}`;
+    const resp=async sim=>{const{data,error}=await (async()=>{try{return{data:await rpc("responder_escala",{p_token:tk,p_vou:sim})}}catch(x){return{error:x}}})();if(error||!data||data.erro)return aviso("Não foi possível agora. Tente de novo.");v.confirmado=sim;v.recusou=!sim;pinta();aviso(sim?"Presença confirmada ✓":"Recebido. Obrigado por avisar.")};
+    $("#svSim").onclick=()=>resp(true);$("#svNao").onclick=()=>{if(confirm("Avisar que você não poderá servir?"))resp(false)};
+    $("#svCal").onclick=()=>addCalendario({titulo:`Servir: ${v.funcao} · ${e.titulo}`,data:e.data,hora_ini:e.hora_ini,hora_fim:e.hora_fim,local:e.local,descricao:e.obs||""})};
+  pinta()}
 /* ---------- líderes dos ministérios ---------- */
 let mlSB=null,mlEu=null,mlTodos=[],mlPags={},mlDep="",mlFotoNova=null;
 const ML_INTRO="Aqui fica a página de cada ministério no app: a foto do casal líder, um texto sobre vocês e o WhatsApp.";
@@ -2694,6 +2824,8 @@ document.addEventListener("click",e=>{const a=e.target.closest(".pgh>a:first-chi
   if(LIDER){liderInicio().catch(erroRede);return}
   if(P.has("gabinete")){gabinete().catch(erroRede);return}
   if(P.has("lideres")){mlInicio().catch(erroRede);return}
+  if(P.get("servir")){servir(P.get("servir"));return}
+  if(P.has("escalas")){escalas().catch(erroRede);return}
   if(P.has("conversa")){conversa();return}
   if(AGENDA&&ADMIN){agendaAdmin().catch(erroRede);return}
   if(AGENDA){agenda();return}
