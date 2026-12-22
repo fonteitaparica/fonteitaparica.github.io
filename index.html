@@ -24,10 +24,10 @@
 <link rel="manifest" href="app.webmanifest"><link rel="icon" href="icone-v2-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://pplhwupjbrtzqdwzlcem.supabase.co" crossorigin><link rel="dns-prefetch" href="https://pplhwupjbrtzqdwzlcem.supabase.co"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=2026-12-22-1428">
+<link rel="stylesheet" href="app.css?v=2026-12-22-1447">
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-1428";window.FI_VER=V;
+(function(){var V="2026-12-22-1447";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -45,7 +45,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
   <div class="conteudo">
     <header class="topo"><div class="marca"><span class="fl" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><span class="nm"><small>AD FONTE DE VIDA</small><b>ITAPARICA</b></span></div></header>
     <div class="saud"><span id="saud">Bem-vindo</span><h1>Seja bem-vindo à nossa casa</h1></div>
-    <section class="carr" id="carr" hidden aria-roledescription="carrossel" aria-label="Inscrições abertas"><div class="carrTrilho" id="carrTrilho"></div><div class="carrDots" id="carrDots" aria-hidden="true"></div></section>
+    <section class="carr" id="carr" hidden aria-roledescription="carrossel" aria-label="Inscrições e programações"><div class="carrTrilho" id="carrTrilho"></div><button type="button" class="carrSeta ant" id="carrAnt" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="carrSeta prox" id="carrProx" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="carrDots" id="carrDots" aria-hidden="true"></div></section>
     <p class="rot" id="rotPx" hidden>Próximo culto</p>
     <a class="proximo" id="proximo" href="?agenda" hidden><span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="tx"><small>PRÓXIMO CULTO</small><b id="pxTit"></b><em id="pxQuando"></em></span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></a>
     <div id="mural" hidden><p class="rot">Avisos</p><div id="muralLista"></div></div>
@@ -1333,34 +1333,57 @@ $("#aparTema").addEventListener("click",e=>{const b=e.target.closest("[data-t]")
 $("#aparLetra").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;try{localStorage.setItem("fi_letra",b.dataset.l)}catch(x){}aplicaApar()});
 $("#aparOk").addEventListener("click",()=>$("#aparBox").hidden=true);$("#aparBox").addEventListener("click",e=>{if(e.target.id==="aparBox")$("#aparBox").hidden=true});
 
-/* ---------- carrossel de inscrições abertas (tela inicial) ---------- */
-let carrTimer=null,carrPausa=0;
+/* ---------- carrossel da tela inicial: inscrições abertas + próximas programações ---------- */
+let carrTimer=null,carrPausa=0,carrN=0,carrIO=null;
 async function carrossel(){
-  const ck=cacheLe("carr");if(ck)carrPinta(ck);
-  let l=[];try{l=await rest(`eventos?select=${CAMPOS_PUB},vagas,descricao&ativo=eq.true&ministerio=neq.Teste${FILTRO_DATA()}&order=data.asc.nullslast,criado_em.desc&limit=8`)}catch(e){return}
-  const vg=await Promise.all(l.map(e=>e.vagas?rpc("evento_vagas",{p_slug:e.slug}).catch(()=>null):Promise.resolve(null)));
-  l=l.map((e,i)=>Object.assign({},e,{restam:vg[i]}));cacheGrava("carr",l);
-  if(JSON.stringify(l)!==JSON.stringify(ck))carrPinta(l);
+  const ck=cacheLe("carr2");if(ck)carrPinta(ck);
+  let ev=[],ag=[];
+  try{[ev,ag]=await Promise.all([rest(`eventos?select=${CAMPOS_PUB},vagas&ativo=eq.true&ministerio=neq.Teste${FILTRO_DATA()}&order=data.asc.nullslast,criado_em.desc&limit=8`),rest("fonte_agenda?select=*&ativo=eq.true").catch(()=>[])])}catch(e){return}
+  const vg=await Promise.all(ev.map(e=>e.vagas?rpc("evento_vagas",{p_slug:e.slug}).catch(()=>null):Promise.resolve(null)));
+  const itens=ev.map((e,i)=>({tipo:"ev",slug:e.slug,nome:e.nome,img:e.imagem_url,ministerio:e.ministerio,data:e.data,hora_ini:e.hora_ini,preco:e.preco_centavos,vagas:e.vagas,restam:vg[i],quando:quandoDe(e)}));
+  // próximas programações da agenda (14 dias), sem repetir as que já são evento
+  const hoje=new Date(),nomes=new Set(ev.map(e=>String(e.nome).toLowerCase()));const prox=[];
+  for(let k=0;k<14;k++){const d=new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()+k),iso=isoDe(d);
+    (ag||[]).filter(a=>(a.dia_semana!=null&&+a.dia_semana===d.getDay()&&!a.data)||a.data===iso).forEach(a=>{
+      if(k===0&&a.hora_fim){const[h,m]=a.hora_fim.split(":").map(Number);if(h*60+m<hoje.getHours()*60+hoje.getMinutes())return}
+      if(nomes.has(String(a.titulo).toLowerCase())||prox.some(x=>x.nome===a.titulo))return;
+      prox.push({tipo:"ag",nome:a.titulo,img:a.imagem_url||null,ministerio:a.ministerio,data:iso,hora_ini:a.hora_ini,local:a.local,k})})}
+  prox.sort((x,y)=>(x.data+(x.hora_ini||"")).localeCompare(y.data+(y.hora_ini||"")));
+  const l=itens.concat(prox.slice(0,Math.max(2,8-itens.length)));
+  cacheGrava("carr2",l);if(JSON.stringify(l)!==JSON.stringify(ck))carrPinta(l);
 }
-function carrFalta(e){if(!e.data)return"";const h=new Date(hojeISO()+"T12:00"),d=new Date(e.data+"T12:00"),n=Math.round((d-h)/864e5);return n<=0?"É hoje!":n===1?"É amanhã!":`Faltam ${n} dias`}
+function carrFalta(e){if(!e.data)return"";const h=new Date(hojeISO()+"T12:00"),d=new Date(e.data+"T12:00"),n=Math.round((d-h)/864e5);return n<=0?"Hoje":n===1?"Amanhã":`Faltam ${n} dias`}
+const DSEM=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+function carrCard(e,i,meus){
+  if(e.tipo==="ev"){const ja=meus[e.slug],falta=carrFalta(e);
+    const urg=e.restam===0?`<em class="csurg esg">Esgotado</em>`:(e.restam!=null&&e.vagas&&e.restam<=Math.max(10,Math.round(e.vagas*.15)))?`<em class="csurg">Últimas ${e.restam} vagas</em>`:"";
+    return `<a class="cs" href="${ja?`?ingresso=${esc(ja)}`:`?inscricao=${esc(e.slug)}`}" style="${cor(e.ministerio)}" aria-label="${esc(e.nome)}">${e.img?`<img class="csfg" src="${esc(e.img)}" alt="" loading="${i?"lazy":"eager"}" decoding="async">`:`<span class="csgen"><span>${logo(e.ministerio,"cl")}</span></span>`}
+      <span class="cstags"><em>Inscrições abertas</em>${falta?`<em>${falta}</em>`:""}${urg}</span>
+      <span class="csov"><span class="csic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/></svg></span><span class="cstx"><b>${esc(e.nome)}</b><small>${ja?"Ver meu ingresso":esc([e.quando,e.preco?reaisC(e.preco):"Gratuito"].filter(Boolean).join(" · "))}</small></span></span></a>`}
+  const d=new Date(e.data+"T12:00"),dia=e.k===0?"Hoje":e.k===1?"Amanhã":DSEM[d.getDay()],quando=`${dia}${e.hora_ini?" · "+hh(e.hora_ini):""}`;
+  return `<a class="cs csag" href="?agenda" style="${cor(e.ministerio||"Igreja toda")}" aria-label="${esc(e.nome)}, ${esc(quando)}">${e.img?`<img class="csfg" src="${esc(e.img)}" alt="" loading="lazy" decoding="async">`:`<span class="csgen"><span class="csdia"><b>${d.getDate()}</b><small>${["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][d.getMonth()]}</small></span><span class="cstit">${esc(e.nome)}</span></span>`}
+    ${e.img?`<span class="cstags"><em>${e.k===0?"Hoje":"Programação"}</em></span>`:""}
+    <span class="csov"><span class="csic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="cstx">${e.img?`<b>${esc(e.nome)}</b>`:""}<small class="${e.img?"":"csq"}">${esc(quando)}${e.local?" · "+esc(e.local):""}</small></span></span></a>`}
 function carrPinta(l){const box=$("#carr");if(!l||!l.length){box.hidden=true;return}
   let meus={};try{meus=JSON.parse(localStorage.getItem("fi_ing")||"{}")}catch(e){}
-  $("#carrTrilho").innerHTML=l.map((e,i)=>{const ja=meus[e.slug],falta=carrFalta(e);
-    const urg=e.restam===0?`<em class="csurg esg">Esgotado</em>`:(e.restam!=null&&e.vagas&&e.restam<=Math.max(10,Math.round(e.vagas*.15)))?`<em class="csurg">Últimas ${e.restam} vagas</em>`:"";
-    const href=ja?`?ingresso=${esc(ja)}`:`?inscricao=${esc(e.slug)}`;
-    return `<a class="cs" href="${href}" style="${cor(e.ministerio)}" aria-label="${esc(e.nome)}${ja?" · ver meu ingresso":" · fazer inscrição"}">
-      ${e.imagem_url?`<img class="csfg" src="${esc(e.imagem_url)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async">`:`<span class="csfb">${logo(e.ministerio,"cl")}</span>`}
-      ${falta||urg?`<span class="cstags">${falta?`<em>${falta}</em>`:""}${urg}</span>`:""}
-      <span class="csov"><span class="csic" aria-hidden="true">${ja?'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>'}</span><span class="cstx"><b>${esc(e.nome)}</b><small>${ja?"Ver meu ingresso":esc([quandoDe(e),e.preco_centavos?reaisC(e.preco_centavos):"Gratuito"].filter(Boolean).join(" · "))}</small></span></span></a>`}).join("");
-  $("#carrDots").innerHTML=l.length>1?l.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join(""):"";
-  box.hidden=false;carrObserva();carrAuto(l.length)}
-function carrObserva(){const tr=$("#carrTrilho"),cards=[...tr.children],dots=[...$("#carrDots").children];
-  if(!("IntersectionObserver" in window)){cards.forEach(c=>c.classList.add("ativo"));return}
-  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.6){const i=cards.indexOf(en.target);cards.forEach((c,k)=>c.classList.toggle("ativo",k===i));dots.forEach((d,k)=>d.classList.toggle("on",k===i))}}),{root:tr,threshold:[.6]});
-  cards.forEach(c=>io.observe(c))}
-function carrAuto(n){clearInterval(carrTimer);if(n<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const tr=$("#carrTrilho");["pointerdown","touchstart","wheel"].forEach(ev=>tr.addEventListener(ev,()=>{carrPausa=Date.now()+9000},{passive:true}));
-  carrTimer=setInterval(()=>{if(document.hidden||$("#homeView").hidden||Date.now()<carrPausa)return;const cards=[...tr.children];let i=cards.findIndex(c=>c.classList.contains("ativo"));i=(i+1)%cards.length;tr.scrollTo({left:cards[i].offsetLeft-(tr.clientWidth-cards[i].clientWidth)/2,behavior:"smooth"})},4000)}
+  carrN=l.length;const cards=l.map((e,i)=>carrCard(e,i,meus));
+  // repete a lista dos dois lados: dá para rolar sem fim e sempre aparece um vizinho de cada lado
+  $("#carrTrilho").innerHTML=carrN>1?[...cards,...cards,...cards].join(""):cards[0];
+  $("#carrDots").innerHTML=carrN>1?l.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join(""):"";
+  $("#carrAnt").hidden=$("#carrProx").hidden=carrN<2;
+  box.hidden=false;
+  requestAnimationFrame(()=>{carrVai(carrN>1?carrN:0,false);carrObserva();carrAuto()})}
+function carrIdx(){const tr=$("#carrTrilho"),c=tr.scrollLeft+tr.clientWidth/2;let m=0,md=1e9;[...tr.children].forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.offsetWidth/2-c);if(d<md){md=d;m=i}});return m}
+function carrVai(i,suave){const tr=$("#carrTrilho"),el=tr.children[i];if(!el)return;tr.scrollTo({left:el.offsetLeft-(tr.clientWidth-el.offsetWidth)/2,behavior:suave?"smooth":"auto"})}
+function carrMarca(){const tr=$("#carrTrilho"),i=carrIdx();[...tr.children].forEach((c,k)=>c.classList.toggle("ativo",k===i));if(carrN>1)[...$("#carrDots").children].forEach((d,k)=>d.classList.toggle("on",k===i%carrN))}
+function carrObserva(){const tr=$("#carrTrilho");carrMarca();if(tr._ok)return;tr._ok=1;let t=null;
+  tr.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(()=>{carrMarca();if(carrN>1){const i=carrIdx();if(i<carrN||i>=2*carrN){carrVai(carrN+(i%carrN),false);carrMarca()}}},120)},{passive:true});
+  ["pointerdown","touchstart","wheel"].forEach(ev=>tr.addEventListener(ev,()=>{carrPausa=Date.now()+8000},{passive:true}));
+  $("#carrAnt").addEventListener("click",()=>{carrPausa=Date.now()+8000;carrVai(carrIdx()-1,true)});
+  $("#carrProx").addEventListener("click",()=>{carrPausa=Date.now()+8000;carrVai(carrIdx()+1,true)});
+  addEventListener("resize",()=>carrVai(carrIdx(),false))}
+function carrAuto(){clearInterval(carrTimer);if(carrN<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  carrTimer=setInterval(()=>{if(document.hidden||$("#homeView").hidden||Date.now()<carrPausa)return;carrVai(carrIdx()+1,true)},4000)}
 /* ---------- escala de servos ---------- */
 const ES_RAPIDO=["Recepção","Som","Mídia","Louvor","Kids","Estacionamento","Intercessão","Limpeza","Segurança","Santa Ceia"];
 let esSB=null,esTodas=[],esAtual=null,esFuncs=[];

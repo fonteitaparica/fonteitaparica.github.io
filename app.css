@@ -3,7 +3,7 @@
 .carr{margin:18px -20px 4px;position:relative}
 .carrTrilho{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 20px 6px;scroll-padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .carrTrilho::-webkit-scrollbar{display:none}
-.cs{position:relative;flex:0 0 calc(100% - 52px);max-width:520px;aspect-ratio:16/9;scroll-snap-align:center;border-radius:22px;overflow:hidden;background:var(--c,#0B1240);box-shadow:0 8px 22px rgba(11,18,64,.16);text-decoration:none;color:#fff;display:block;transform:scale(.96);transition:transform .35s ease}
+.cs{position:relative;flex:0 0 calc(100% - 64px);max-width:520px;aspect-ratio:16/9;scroll-snap-align:center;border-radius:22px;overflow:hidden;background:var(--c,#0B1240);box-shadow:0 8px 22px rgba(11,18,64,.16);text-decoration:none;color:#fff;display:block;transform:scale(.96);transition:transform .35s ease}
 .cs.ativo{transform:scale(1)}
 .cs .csfg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 26%}
 .csfb{position:absolute;inset:0;display:grid;place-items:center}.csfb img{width:72px;height:72px;border-radius:18px}
@@ -20,3 +20,15 @@
 @media (prefers-reduced-motion:reduce){.cs{transition:none;transform:none}}
 .proximo.agora{border-color:#FECDD3!important;background:#FFF1F2!important}
 html.escuro .cs{filter:invert(1) hue-rotate(180deg)}
+
+.csgen{position:absolute;inset:0;display:flex;align-items:center;gap:14px;padding:18px 18px 64px;background:radial-gradient(120% 90% at 85% 10%,color-mix(in srgb,var(--c,#0E9BD3) 70%,#fff 0%),transparent 60%),linear-gradient(135deg,#0B1240,#132A6B)}
+.csgen img.cl{width:64px;height:64px;border-radius:16px}
+.csdia{flex:none;width:64px;height:68px;border-radius:16px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);display:grid;place-content:center;text-align:center;line-height:1;color:#fff}
+.csdia b{font:800 26px var(--fm)}.csdia small{font:700 12px var(--f);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+.cstit{font:800 22px/1.15 var(--fm);color:#fff;text-transform:uppercase;letter-spacing:.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.csag .csov b{font-size:15px}
+.carrSeta{position:absolute;top:calc(50% - 22px);z-index:2;width:36px;height:36px;margin-top:-18px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 4px 12px rgba(0,0,0,.18);display:grid;place-items:center;cursor:pointer}
+.carrSeta svg{width:18px;height:18px;stroke:#0B1240;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.carrSeta.ant{left:10px}.carrSeta.prox{right:10px}.carrSeta[hidden]{display:none}
+.csov small.csq{font:700 15px var(--f);opacity:1}
+.csgen{padding:16px 18px 66px}
