@@ -755,10 +755,26 @@ body{background:var(--fundo)}
 #postBox img{max-width:100%;max-height:86vh;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.5);transform:scale(.94);transition:transform .25s var(--ease)}
 #postBox.on img{transform:none}
 #postBox button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font:400 28px/1 var(--f);cursor:pointer}
+
+/* esqueleto de carregamento (aparece na hora, sem tela em branco) */
+.esq{position:relative;overflow:hidden;display:grid;grid-template-columns:56px 1fr;grid-template-rows:auto auto;gap:10px 14px;padding:16px;margin-bottom:12px;border:1px solid var(--line);border-radius:var(--r-card);background:#fff}
+.esq i{grid-row:1/3;width:56px;height:56px;border-radius:14px;background:#EEF2F7}
+.esq b{display:block;height:14px;border-radius:7px;background:#EEF2F7;width:70%;align-self:end}
+.esq b.c{width:45%;align-self:start}
+.esq::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:esqBrilho 1.2s ease-in-out infinite}
+@keyframes esqBrilho{to{transform:translateX(100%)}}
+
+/* post do evento em destaque na agenda */
+.agi.compost{flex-wrap:wrap}
+.agpostg{flex-basis:100%;position:relative;display:block;margin-top:12px;padding:0;border:0;border-radius:14px;overflow:hidden;background:#0B1240;cursor:pointer;box-shadow:0 8px 22px rgba(11,18,64,.16)}
+.agpostg img{display:block;width:100%;max-height:none;object-fit:contain}
+.agpostg .pv{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;background:var(--navy);color:#fff;font:700 15px var(--f)}
+.agpostg .pv svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.agpostg:active{transform:scale(.99)}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-13";window.FI_VER=V;
+(function(){var V="2026-12-22-14";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -1148,7 +1164,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
   <div class="folha"><div class="dentro">
     <h2 class="tit">Próximos dias</h2>
     <p class="sub">Cultos, encontros e eventos da igreja. Toque no calendário para não esquecer.</p>
-    <div id="agLista"><div class="giro" style="margin:24px auto"></div></div>
+    <div id="agLista"><div class="esq"><i></i><b></b><b class="c"></b></div><div class="esq"><i></i><b></b><b class="c"></b></div><div class="esq"><i></i><b></b><b class="c"></b></div></div>
   </div></div>
 </section>
 <section id="aovivoView" class="pg" hidden>
@@ -1324,7 +1340,7 @@ function mostra(id){
   document.querySelector('meta[name="theme-color"]').content="#F6F8FB";
   window.scrollTo(0,0);
   const c=$("#carregando");
-  if(c&&!c.classList.contains("sai"))setTimeout(()=>{c.classList.add("sai");setTimeout(()=>c.remove(),500)},Math.max(0,900-(Date.now()-T0)));
+  if(c&&!c.classList.contains("sai"))setTimeout(()=>{c.classList.add("sai");setTimeout(()=>c.remove(),500)},Math.max(0,650-(Date.now()-T0)));
 }
 function falha(t,x){$("#erroTit").textContent=t;$("#erroTxt").textContent=x||"";mostra("erroView")}
 let toastT;function aviso(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),2200)}
@@ -1388,21 +1404,32 @@ async function minDetalhe(){
   rpc("lideres_publicos",{}).then(l=>{const meus=(l||[]).filter(x=>MIN_DEPT[x.dept]===m[0]);if(!meus.length)return;
     $("#mvLidSec").hidden=false;$("#mvLid").innerHTML=meus.map(x=>{const w=String(x.whatsapp||"").replace(/\D/g,"");return `<div class="mlid">${x.foto_url?`<img src="${esc(x.foto_url)}" alt="">`:`<span class="mlav">${esc(ini(x.nome))}</span>`}<div class="tx"><b>${esc(x.nome)}</b><small>Líder · ${esc(m[0])}</small></div>${w.length>=10?`<a class="mlwa" href="https://wa.me/55${w.replace(/^55(?=\d{10,11}$)/,"")}?text=${encodeURIComponent("Olá, "+x.nome.split(" ")[0]+"! Vi o "+m[0]+" no app da Fonte Itaparica e queria saber mais.")}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">${WA}WhatsApp</a>`:""}</div>`}).join("")}).catch(()=>{});
   mostra("minView");
-  $("#mvEventos").innerHTML='<div class="giro" style="margin:10px auto"></div>';
+  $("#mvEventos").innerHTML=ESQ(2);
   try{const l=await rest(`eventos?select=${CAMPOS_PUB}&ativo=eq.true&ministerio=eq.${encodeURIComponent(m[0])}${FILTRO_DATA()}&order=data.asc.nullslast,criado_em.desc`);
     $("#mvEventos").innerHTML=l.length?l.map(cartao).join(""):`<div class="vazio">Nenhum evento com inscrição aberta agora.<br>Fique de olho: quando abrir, aparece aqui.</div>`;
   }catch(e){$("#mvEventos").innerHTML=`<div class="vazio">Sem conexão agora. Tente de novo.</div>`}
 }
 
+/* ---------- cache rápido: mostra o último conteúdo na hora e atualiza por trás ---------- */
+const cacheLe=k=>{try{const v=JSON.parse(localStorage.getItem("fc_"+k)||"null");return v&&Date.now()-v.t<864e5?v.d:null}catch(e){return null}};
+const cacheGrava=(k,d)=>{try{localStorage.setItem("fc_"+k,JSON.stringify({t:Date.now(),d}))}catch(e){}};
+const ESQ=n=>Array.from({length:n},()=>'<div class="esq"><i></i><b></b><b class="c"></b></div>').join("");
 /* ---------- lista pública de eventos ---------- */
 async function hub(){
-  let l=[];try{l=await rest(`eventos?select=${CAMPOS_PUB}&ativo=eq.true&ministerio=neq.Teste${FILTRO_DATA()}&order=data.asc.nullslast,criado_em.desc`)}catch(e){falha("Sem conexão","Confira a internet e tente de novo.");return}
-  $("#hubLista").innerHTML=l.length?l.map(cartao).join(""):`<div class="vazio">Nenhuma inscrição aberta no momento.<br>Quando houver um evento, ele aparece aqui.</div>`;
-  mostra("hubView");
+  const c=cacheLe("hub"),pinta=l=>{$("#hubLista").innerHTML=l.length?l.map(cartao).join(""):`<div class="vazio">Nenhuma inscrição aberta no momento.<br>Quando houver um evento, ele aparece aqui.</div>`};
+  if(c){pinta(c);mostra("hubView")}else{$("#hubLista").innerHTML=ESQ(3);mostra("hubView")}
+  let l=[];try{l=await rest(`eventos?select=${CAMPOS_PUB}&ativo=eq.true&ministerio=neq.Teste${FILTRO_DATA()}&order=data.asc.nullslast,criado_em.desc`)}catch(e){if(!c)falha("Sem conexão","Confira a internet e tente de novo.");return}
+  cacheGrava("hub",l);if(JSON.stringify(l)!==JSON.stringify(c))pinta(l);
 }
 
 /* ---------- página do evento ---------- */
 async function carregaEvento(){
+  const c=cacheLe("ev_"+SLUG);
+  const fresco=rest(`eventos?select=slug,nome,subtitulo,descricao,quando,local,preco_centavos,vagas,ministerio,imagem_url,data,hora_ini,hora_fim,inscricoes_ate,idade_gratis,publico,idade_min,idade_max&ativo=eq.true&slug=eq.${encodeURIComponent(SLUG)}`).then(d=>{const e=d&&d[0]||null;cacheGrava("ev_"+SLUG,e);return e});
+  if(c&&!VOLTA&&!P.get("pix")){fresco.then(e=>{if(e&&JSON.stringify(e)!==JSON.stringify(c)&&!$("#formView").hidden&&!$("#nome").value){ev=e;pintaEvento()}else if(!e&&!$("#formView").hidden)falha("Inscrições encerradas","Esta inscrição não está aberta no momento.")}).catch(()=>{});return c}
+  return await fresco;
+}
+async function carregaEventoAntigo(){
   const d=await rest(`eventos?select=slug,nome,subtitulo,descricao,quando,local,preco_centavos,vagas,ministerio,imagem_url,data,hora_ini,hora_fim,inscricoes_ate,idade_gratis,publico,idade_min,idade_max&ativo=eq.true&slug=eq.${encodeURIComponent(SLUG)}`);
   return d&&d[0]||null;
 }
@@ -1884,7 +1911,7 @@ async function agenda(){
   let h="",dia="";const hj=isoDe(new Date()),am=isoDe(new Date(Date.now()+864e5));
   it.forEach((x,i)=>{
     if(x.data!==dia){dia=x.data;const d=new Date(dia+"T12:00");const nome=dia===hj?"Hoje":dia===am?"Amanhã":DIAS[d.getDay()];h+=`<div class="agdia${dia===hj?" hoje":""}">${nome} · ${d.getDate()} ${MESES[d.getMonth()]}</div>`}
-    h+=`<div class="agi" style="${cor(x.ministerio)}"><span class="hr">${x.hora_ini?hh(x.hora_ini):"—"}${x.hora_fim?`<small>até ${hh(x.hora_fim)}</small>`:""}</span><div class="tx">${x.ministerio&&x.ministerio!=="Igreja toda"?`<span class="min">${logo(x.ministerio,"ml")}${esc(x.ministerio)}</span>`:""}<b>${esc(x.titulo)}</b>${x.local?`<small>${esc(x.local)}</small>`:""}${x.evento?`<a href="?inscricao=${esc(x.evento)}">Fazer inscrição →</a>`:""}${x.img?`<button type="button" class="agthumb" data-post="${esc(x.img)}" aria-label="Ver o post"><img src="${esc(x.img)}" alt="" loading="lazy"><span>Ver o post</span></button>`:""}</div><button class="cal" type="button" data-cal="${i}" aria-label="Adicionar ao calendário"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M12 13v5M9.5 15.5h5"/></svg></button></div>`;
+    h+=`<div class="agi${x.img?" compost":""}" style="${cor(x.ministerio)}"><span class="hr">${x.hora_ini?hh(x.hora_ini):"—"}${x.hora_fim?`<small>até ${hh(x.hora_fim)}</small>`:""}</span><div class="tx">${x.ministerio&&x.ministerio!=="Igreja toda"?`<span class="min">${logo(x.ministerio,"ml")}${esc(x.ministerio)}</span>`:""}<b>${esc(x.titulo)}</b>${x.local?`<small>${esc(x.local)}</small>`:""}${x.evento?`<a href="?inscricao=${esc(x.evento)}">Fazer inscrição →</a>`:""}</div><button class="cal" type="button" data-cal="${i}" aria-label="Adicionar ao calendário"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M12 13v5M9.5 15.5h5"/></svg></button>${x.img?`<button type="button" class="agpostg" data-post="${esc(x.img)}" aria-label="Ver o post do evento"><img src="${esc(x.img)}" alt="Post do evento" loading="lazy"><span class="pv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Ver o post inteiro</span></button>`:""}</div>`;
   });
   $("#agLista").innerHTML=h;
 }
