@@ -630,7 +630,7 @@ body{background:var(--fundo)}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-4";window.FI_VER=V;
+(function(){var V="2026-12-22-5";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -768,9 +768,10 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     </div>
     <div id="vPend" hidden style="display:grid;justify-items:center;gap:10px">
       <div class="selo espera"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-      <h2>Ainda não recebemos a confirmação</h2>
-      <p>Se você já pagou, a confirmação chega em alguns minutos. Pode fechar esta página.</p>
-      <div class="acoes"><button class="ghost" id="vDeNovo" type="button">Tentar o pagamento de novo</button></div>
+      <h2 id="vPendTit">Pagamento ainda não identificado</h2>
+      <p id="vPendTx">Se você já pagou, deixe esta tela aberta: ela atualiza sozinha assim que o pagamento cair. Se ainda não pagou, toque abaixo.</p>
+      <div style="display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px"><div class="giro" aria-hidden="true" style="width:16px;height:16px;border-width:2px"></div>Conferindo…</div>
+      <div class="acoes"><button class="send" id="vDeNovo" type="button">Pagar agora</button><a class="ghost" href="./">Voltar ao início</a></div>
     </div>
   </div></div>
 </section>
@@ -1339,21 +1340,24 @@ async function mostraPix(d,dados){
 /* ---------- volta do pagamento ---------- */
 async function volta(){
   mostra("voltaView");
-  const fim=Date.now()+9e4;let n=0;
+  const ini=Date.now(),fim=ini+20*6e4;let n=0;
   (async function olha(){
     let s=null;
-    if(n++%3===0){try{await func({acao:"checar",id:VOLTA})}catch(e){}}
+    const checa=n++%4===0?func({acao:"checar",id:VOLTA}).catch(()=>{}):null;
+    if(n===1&&checa)await Promise.race([checa,new Promise(r=>setTimeout(r,4000))]);
     try{const r=await fetch(API+"/rest/v1/rpc/inscricao_status",{method:"POST",headers:H,body:JSON.stringify({p_id:VOLTA})});const d=await r.json();s=d&&d[0]}catch(e){}
     if(s&&s.status==="pago"){
       try{localStorage.removeItem(PEND+SLUG)}catch(e){}
-      $("#vEspera").hidden=true;$("#vOk").hidden=false;$("#vIngresso").href="?ingresso="+VOLTA;
+      $("#vEspera").hidden=true;$("#vPend").hidden=true;$("#vOk").hidden=false;$("#vIngresso").href="?ingresso="+VOLTA;
       $("#vOkTxt").textContent=`${s.nome}, sua vaga em ${ev?ev.nome:"o evento"} está garantida. Guarde esta tela ou o recibo.`;
       const rc=s.recibo_url||P.get("receipt_url");if(rc&&/^https:\/\//.test(rc)){$("#vRecibo").href=rc;$("#vRecibo").hidden=false}
       return;
     }
     if(!s){falha("Inscrição não encontrada","Confira o link que você recebeu.");return}
-    if(Date.now()>fim){$("#vEspera").hidden=true;$("#vPend").hidden=false;return}
-    setTimeout(olha,3000);
+    if(s.status==="cancelado"){$("#vEspera").hidden=true;$("#vPend").hidden=false;$("#vPendTit").textContent="Este pagamento expirou";$("#vPendTx").textContent="Passaram os 20 minutos para pagar. Faça a inscrição de novo, leva menos de um minuto.";$("#vDeNovo").textContent="Fazer a inscrição de novo";return}
+    // depois de 5 segundos, mostra as opções e continua conferindo sozinho
+    if(Date.now()-ini>5000){$("#vEspera").hidden=true;$("#vPend").hidden=false}
+    if(Date.now()<fim)setTimeout(olha,3000);
   })();
 }
 $("#vDeNovo").addEventListener("click",()=>{try{localStorage.removeItem(PEND+SLUG)}catch(e){}location.replace("?inscricao="+SLUG)});
