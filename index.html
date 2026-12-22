@@ -953,6 +953,7 @@ img,video,svg{max-width:100%}
 .edteste{margin-top:-4px}.tag.tst{background:#FFF4E5;color:#9A5B00;margin-right:6px}.edteste small{color:#6B7280;font-weight:500}
 .rgit{display:grid;grid-template-columns:48px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.rgh{font:700 13px var(--fm);color:#6B7280;padding-top:2px}
 .rgit small{display:block;color:#0B5C99;font:700 12px var(--f)}.rgit p{margin:2px 0 0;color:#374151;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.rgit p b{color:var(--navy)}
+.avisosig{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:14px 0 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--navy);font:600 14.5px var(--f);cursor:pointer}.avisosig[hidden]{display:none}.avisosig svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
@@ -989,6 +990,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <a class="ico" href="?escalas"><span class="cir"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6"/></svg></span><span>Servos</span></a>
     </nav>
     
+    <button class="avisosig" id="avisosIgreja" type="button" hidden><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Receber avisos de novas inscrições</button>
     <button class="instalar" id="instalar" type="button" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Instalar o app</button>
     <footer class="shift"><a href="?privacidade" class="privlink">Privacidade e uso dos seus dados</a><a href="https://instagram.com/shift_apps" target="_blank" rel="noopener">Desenvolvido por <b>Shift Apps</b></a><span>© 2026 Shift Apps · Licença de uso: AD Fonte de Vida Itaparica</span></footer>
   </div>
@@ -1185,6 +1187,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <div class="acoes" style="width:100%">
         <a class="send" id="cvWa" target="_blank" rel="noopener">Guardar no meu WhatsApp</a>
         <button class="ghost" id="cvIcs" type="button">Colocar na agenda do celular</button>
+        <button class="ghost" id="cvLembra" type="button" hidden>Me lembrar na véspera</button>
         <button class="ghost" id="cvCanc" type="button" style="border-color:var(--err);color:var(--err)">Cancelar a conversa</button>
       </div>
       <div class="box" id="cvCancBox" hidden style="width:100%;text-align:left">
@@ -1597,6 +1600,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     </div>
     <p class="dica" style="text-align:center;margin-top:14px">Mostre este QR Code na entrada. Dica: tire um print desta tela.</p>
     <a class="ghost" id="tkWa" target="_blank" rel="noopener" style="margin-top:10px;width:100%">Guardar o link no meu WhatsApp</a>
+    <button class="ghost" id="tkLembra" type="button" style="margin-top:10px;width:100%" hidden>Me lembrar na véspera</button>
     <button class="ghost" id="tkCanc" type="button" style="margin-top:10px;border-color:var(--err);color:var(--err)" hidden>Cancelar minha inscrição</button>
     <div class="box" id="tkCancBox" hidden>
       <h3>Cancelar inscrição</h3>
@@ -1709,7 +1713,7 @@ const cartao=e=>{const q=quandoDe(e);return `<a class="evc" href="?inscricao=${e
 async function home(){
   mostra("homeView");
   const hr=new Date().getHours();$("#saud").textContent=hr<5?"Boa noite":hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite";
-  proximoCulto();mural();
+  proximoCulto();mural();botaoAvisosGerais();
   try{const l=await rest("eventos?select=slug&ativo=eq.true&teste=is.false&ministerio=neq.Teste"+FILTRO_DATA());if(l.length){$("#qtdEventos").textContent=l.length;$("#qtdEventos").hidden=false}}catch(e){}
 }
 
@@ -2228,6 +2232,21 @@ function rgPinta(){let dia="";$("#rgLista").innerHTML=rgItens.length?rgItens.map
     return h+`<div class="rgit"><span class="rgh">${d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</span><div><small>${esc(RG_TAB[a.tabela]||a.tabela)} · ${esc(quem)}</small><p>${oq}</p></div></div>`}).join(""):`<div class="vazio">Nenhuma alteração registrada ainda.</div>`}
 $("#rgFil").addEventListener("click",e=>{const b=e.target.closest("[data-rg]");if(!b)return;rgFiltro=b.dataset.rg;$("#rgFil").querySelectorAll(".fchip").forEach(x=>x.setAttribute("aria-pressed",x===b));rgItens=[];rgAte=null;rgCarrega()});
 $("#rgMais").addEventListener("click",rgCarrega);
+
+/* ---------- avisos no celular (véspera e inscrições novas) ---------- */
+const VAPID_PUB="BKclpHcWNlMLXGipIk7ms6TAMj4gOdE7n5ArkIvJ9DktOh_JdiffNg_NOAqHb81hL2DnIapNAXw6kWXlQf0Ij-U";
+const pushOk=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const b64u=s=>{const p="=".repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...b].map(c=>c.charCodeAt(0)))};
+async function minhaAssinatura(criar){if(!pushOk())return null;let reg=await navigator.serviceWorker.getRegistration();if(!reg){reg=await navigator.serviceWorker.register("sw.js")}await navigator.serviceWorker.ready;
+  let sub=await reg.pushManager.getSubscription();if(!sub&&criar){if(Notification.permission!=="granted"){const p=await Notification.requestPermission();if(p!=="granted")throw new Error("negado")}sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUB)})}return sub}
+async function ligaAvisos(ref,geral){const sub=await minhaAssinatura(true);const j=sub.toJSON();const d=await rpc("push_assinar",{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_ref:ref||null,p_geral:geral==null?null:geral});if(!d||d.erro)throw new Error("salvar");return true}
+async function botaoLembrete(btn,ref){if(!btn)return;if(!pushOk()){btn.hidden=true;return}btn.hidden=false;
+  try{const sub=await minhaAssinatura(false);if(sub){const st=await rpc("push_status",{p_endpoint:sub.endpoint});if(st&&Array.isArray(st.refs)&&st.refs.includes(ref)){btn.textContent="✓ Vamos te lembrar na véspera";btn.disabled=true;return}}}catch(e){}
+  btn.textContent="Me lembrar na véspera";btn.disabled=false;
+  btn.onclick=async()=>{btn.disabled=true;btn.textContent="Ligando…";try{await ligaAvisos(ref,null);btn.textContent="✓ Vamos te lembrar na véspera";aviso("Lembrete ligado ✓")}catch(e){btn.disabled=false;btn.textContent="Me lembrar na véspera";aviso(e.message==="negado"?"Permita as notificações do app nas configurações do celular.":"Não foi possível ligar agora.")}}}
+async function botaoAvisosGerais(){const b=$("#avisosIgreja");if(!b||!pushOk())return;
+  try{const sub=await minhaAssinatura(false);if(sub){const st=await rpc("push_status",{p_endpoint:sub.endpoint});if(st&&st.geral){b.hidden=true;return}}}catch(e){}
+  b.hidden=false;b.onclick=async()=>{b.disabled=true;try{await ligaAvisos(null,true);b.innerHTML="✓ Você vai receber as novidades da igreja";aviso("Avisos ligados ✓")}catch(e){b.disabled=false;aviso(e.message==="negado"?"Permita as notificações do app nas configurações do celular.":"Não foi possível ligar agora.")}}}
 /* ---------- escala de servos ---------- */
 const ES_RAPIDO=["Recepção","Som","Mídia","Louvor","Kids","Estacionamento","Intercessão","Limpeza","Segurança","Santa Ceia"];
 let esSB=null,esTodas=[],esAtual=null,esFuncs=[];
@@ -2797,6 +2816,7 @@ async function ingresso(){
   else if(d.status!=="pago"){st.textContent="Pagamento ainda não confirmado";st.className="tkst pend";$("#tkQr").innerHTML=""}
   else{
     $("#tkQr").innerHTML=await qrSvg(linkIngresso(INGRESSO));
+    if(!d.checkin_em&&!passou(d)&&d.data)botaoLembrete($("#tkLembra"),INGRESSO);
     if(d.checkin_em){st.textContent="Entrada registrada às "+new Date(d.checkin_em).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});st.className="tkst usado"}
     else{st.textContent="Pago · Ingresso válido";st.className="tkst"}
   }
@@ -2976,9 +2996,9 @@ async function cvTicket(id,novo){
   const can=a.status==="cancelado";
   $("#cvOkTit").textContent=can?"Conversa cancelada":novo?`Pronto, ${a.nome}!`:`Sua conversa, ${a.nome}`;
   $("#cvOk .selo").className="selo"+(can?" espera":"");
-  $("#cvTicket").innerHTML=`<div class="tp"><small>CONVERSA PASTORAL</small><b>${esc(diaLongo(a.data))} · ${hhmm(a.hora)}</b></div><dl><dt>Com</dt><dd>${esc(COM[a.com])}</dd><dt>Local</dt><dd>Gabinete pastoral · AD Fonte de Vida Itaparica</dd><dt>Situação</dt><dd>${{marcado:"Confirmada",atendido:"Realizada",faltou:"Não compareceu",cancelado:"Cancelada"}[a.status]}</dd></dl>`;
-  const link=SITE+"?conversa="+id,ativo=a.status==="marcado"&&a.data>=hojeISO();
-  $("#cvOkTxt").hidden=!ativo;$("#cvWa").hidden=!ativo;$("#cvIcs").hidden=!ativo;$("#cvCanc").hidden=!ativo;$("#cvCancBox").hidden=true;
+  $("#cvTicket").innerHTML=`<div class="tp"><small>CONVERSA PASTORAL</small><b>${esc(diaLongo(a.data))} · ${hhmm(a.hora)}</b></div><dl><dt>Com</dt><dd>${esc(COM[a.com])}</dd><dt>Local</dt><dd>Gabinete pastoral · AD Fonte de Vida Itaparica</dd><dt>Situação</dt><dd>${{marcado:"Marcada",confirmado:"Confirmada pelo gabinete",atendido:"Realizada",faltou:"Não compareceu",cancelado:"Cancelada"}[a.status]}</dd></dl>`;
+  const link=SITE+"?conversa="+id,ativo=(a.status==="marcado"||a.status==="confirmado")&&a.data>=hojeISO();
+  $("#cvOkTxt").hidden=!ativo;$("#cvWa").hidden=!ativo;$("#cvIcs").hidden=!ativo;$("#cvLembra").hidden=true;if(ativo&&(a.status==="marcado"||a.status==="confirmado"))botaoLembrete($("#cvLembra"),id);$("#cvCanc").hidden=!ativo;$("#cvCancBox").hidden=true;
   $("#cvWa").href="https://wa.me/?text="+encodeURIComponent(`Minha conversa pastoral na AD Fonte de Vida Itaparica:\n${diaLongo(a.data)} às ${hhmm(a.hora)}, com ${COM[a.com]}.\n\n${link}`);
   $("#cvIcs").onclick=()=>{const[y,m,d]=a.data.split("-"),[h,mi]=a.hora.split(":"),ini=`${y}${m}${d}T${h}${mi}00`,fimD=new Date(+y,+m-1,+d,+h,+mi+45),fim=`${fimD.getFullYear()}${z2(fimD.getMonth()+1)}${z2(fimD.getDate())}T${z2(fimD.getHours())}${z2(fimD.getMinutes())}00`;
     const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Fonte Itaparica//PT","BEGIN:VEVENT","UID:"+id+"@fonteitaparica","DTSTAMP:"+ini,"DTSTART;TZID=America/Sao_Paulo:"+ini,"DTEND;TZID=America/Sao_Paulo:"+fim,"SUMMARY:Conversa pastoral · Fonte Itaparica","DESCRIPTION:Com "+COM[a.com]+". "+link,"LOCATION:AD Fonte de Vida Itaparica - Av. Est. José Júlio de Souza\\, 3650 - Praia de Itaparica\\, Vila Velha","BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:Conversa pastoral","END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
