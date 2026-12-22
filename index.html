@@ -22,7 +22,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 
 <link rel="manifest" href="app.webmanifest"><link rel="icon" href="icone.png"><link rel="apple-touch-icon" href="icone-app-512.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://pplhwupjbrtzqdwzlcem.supabase.co" crossorigin><link rel="dns-prefetch" href="https://pplhwupjbrtzqdwzlcem.supabase.co"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fff;--surface:#fff;--ink:#1F2937;--ink2:#374151;--muted:#6B7280;--line:#E5E7EB;--soft:#F3F4F6;--azul:#0E9BD3;--azul2:#0A86B8;--azul-soft:#E3F4FB;--brand:#0E9BD3;--brand-soft:#E3F4FB;--navy:#0B2A5B;--ok:#15803D;--okbg:#E8F7EE;--warn:#B45309;--warnbg:#FEF4E6;--err:#DC2626;--r:12px;--r-card:18px;--sh:0 1px 3px rgba(17,24,39,.06),0 6px 18px rgba(17,24,39,.06);--f:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fm:"Montserrat","Figtree",system-ui,sans-serif}
@@ -697,10 +697,50 @@ body{background:var(--fundo)}
   #gbPrint .rod{margin-top:14px;color:#94A3B8;font-size:10px}
   @page{margin:14mm}
 }
+
+/* ===== padronização final (Shift Apps) ===== */
+#carregando{background:radial-gradient(120% 80% at 50% 35%,#FFFFFF 0%,#F2F7FC 60%,#E9F1FA 100%)}
+#carregando .abre2{display:grid;justify-items:center;gap:22px}
+#carregando .halo{position:relative;width:150px;height:150px;display:grid;place-items:center}
+#carregando .halo>i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(14,155,211,.35);opacity:0;animation:hOnda 2.4s cubic-bezier(.2,.7,.3,1) infinite}
+#carregando .halo>i:nth-child(2){animation-delay:.8s}#carregando .halo>i:nth-child(3){animation-delay:1.6s}
+#carregando .raios{position:absolute;inset:18px;border-radius:50%;background:conic-gradient(from 0deg,rgba(14,155,211,0),rgba(14,155,211,.22),rgba(14,155,211,0) 30%,rgba(11,42,91,0) 100%);animation:hGira 2.8s linear infinite;filter:blur(2px)}
+#carregando .halo .lg{position:relative;width:86px;height:86px;background:linear-gradient(110deg,#0B2A5B 35%,#38BDF8 50%,#0B2A5B 65%) 0 0/300% 100%;-webkit-mask:url(logo-mask.png) center/contain no-repeat;mask:url(logo-mask.png) center/contain no-repeat;animation:hEntra .7s cubic-bezier(.2,.9,.25,1.15) both,hBrilha 2.2s .6s ease-in-out infinite}
+#carregando .wm{text-align:center;color:#0B2A5B;line-height:1.05;animation:hTxt .7s .25s cubic-bezier(.2,.8,.2,1) both}
+#carregando .wm small{display:block;font:600 11.5px var(--fm);letter-spacing:.32em}
+#carregando .wm b{display:block;font:800 26px var(--fm);letter-spacing:.12em}
+#carregando .barrinha{animation:aFd .4s .45s both}
+@keyframes hOnda{0%{transform:scale(.55);opacity:0}25%{opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@keyframes hGira{to{transform:rotate(360deg)}}
+@keyframes hEntra{from{opacity:0;transform:scale(.7) translateY(6px)}}
+@keyframes hBrilha{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+@keyframes hTxt{from{opacity:0;letter-spacing:.5em;filter:blur(3px)}}
+.pwa #carregando .halo .lg{animation:hBrilha 2.2s ease-in-out infinite}
+/* carregamento interno */
+.giro{width:38px;height:38px;border:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(14,155,211,0) 0deg,var(--azul) 300deg,rgba(14,155,211,0) 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));animation:g .8s linear infinite}
+/* cards: todos iguais, dentro e fora */
+.opc,.minc,.evc,.box,.inf,.li,.gbit,.cvq,.mlid,.portbox,.kpi,.gbk,.ade,.cvticket,.resumo,.fam,.regra,.hero{border-radius:var(--r-card)!important}
+.opc,.minc,.evc,.box,.li,.gbit,.cvq,.mlid,.portbox,.kpi,.gbk,.ade,.cvticket{border:1px solid var(--line);background:#fff;box-shadow:var(--sh)}
+.opc,.minc,.evc,.cvq,.ade,a.ico,.mlwa,.send,.ghost,.mini,.fchip{transition:transform .16s var(--ease),box-shadow .2s,border-color .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.opc:active,.minc:active,.evc:active,.cvq:active,a.ico:active,.send:active,.ghost:active,.mini:active{transform:scale(.975)}
+.opc,.minc{min-height:84px;padding:16px 18px;gap:16px;margin-bottom:12px}
+.send,.ghost{min-height:56px;border-radius:16px;font-weight:700}
+.send{box-shadow:0 6px 18px rgba(14,155,211,.22)}
+.send:disabled{opacity:.7;box-shadow:none}
+.vazio{border-radius:var(--r-card)}
+/* entrada das telas */
+.pg:not([hidden]) .dentro>*,.escura:not([hidden]) .conteudo>*{animation:tEntra .42s var(--ease) both}
+.pg:not([hidden]) .dentro>*:nth-child(2),.escura:not([hidden]) .conteudo>*:nth-child(2){animation-delay:.04s}
+.pg:not([hidden]) .dentro>*:nth-child(3),.escura:not([hidden]) .conteudo>*:nth-child(3){animation-delay:.08s}
+.pg:not([hidden]) .dentro>*:nth-child(4),.escura:not([hidden]) .conteudo>*:nth-child(4){animation-delay:.12s}
+.pg:not([hidden]) .dentro>*:nth-child(n+5),.escura:not([hidden]) .conteudo>*:nth-child(n+5){animation-delay:.16s}
+#hubLista>*,#mvEventos>*,#admLista>*,#lLista>*,#minLista>*,#gbLista>*{animation:tEntra .38s var(--ease) both}
+@keyframes tEntra{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-10";window.FI_VER=V;
+(function(){var V="2026-12-22-11";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -709,7 +749,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
 </script><script>try{var H=document.documentElement;if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)H.classList.add("pwa");if(sessionStorage.getItem("fi_ab"))H.classList.add("ja");else sessionStorage.setItem("fi_ab","1")}catch(e){}</script></head>
 <body>
 <!-- ABERTURA -->
-<div id="carregando" aria-label="Carregando"><div class="abre" aria-hidden="true"><span class="lg"></span><span class="barrinha"><i></i></span></div><div class="pw">Tecnologia <span class="sa"><img src="shift-s.png" alt="">Shift <u>Apps</u></span></div></div>
+<div id="carregando" aria-label="Carregando"><div class="abre2" aria-hidden="true"><div class="halo"><i></i><i></i><i></i><span class="raios"></span><span class="lg"></span></div><div class="wm"><small>AD FONTE DE VIDA</small><b>ITAPARICA</b></div><span class="barrinha"><i></i></span></div><div class="pw">Tecnologia <span class="sa"><img src="shift-s.png" alt="">Shift <u>Apps</u></span></div></div>
 
 <!-- INÍCIO -->
 <section id="homeView" class="escura" hidden>
@@ -1265,7 +1305,7 @@ function mostra(id){
   document.querySelector('meta[name="theme-color"]').content="#F6F8FB";
   window.scrollTo(0,0);
   const c=$("#carregando");
-  if(c&&!c.classList.contains("sai"))setTimeout(()=>{c.classList.add("sai");setTimeout(()=>c.remove(),500)},Math.max(0,1400-(Date.now()-T0)));
+  if(c&&!c.classList.contains("sai"))setTimeout(()=>{c.classList.add("sai");setTimeout(()=>c.remove(),500)},Math.max(0,900-(Date.now()-T0)));
 }
 function falha(t,x){$("#erroTit").textContent=t;$("#erroTxt").textContent=x||"";mostra("erroView")}
 let toastT;function aviso(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),2200)}
@@ -1637,7 +1677,7 @@ async function admin(){
   const [{data:evs,error},{data:ins},{data:cfg}]=await Promise.all([
     sb.from("eventos").select("*").order("criado_em",{ascending:false}),
     sb.from("inscricoes").select("evento,valor_centavos,status,qtd").in("status",["pago","pendente"]).limit(20000),
-    sb.from("app_config").select("valor").eq("chave","safe2pay_key").maybeSingle()]);
+    sb.rpc("safe2pay_final").then(x=>({data:x.data?{valor:x.data}:null}))]);
   if(error){falha("Sem acesso","Só administradores do painel cuidam das inscrições.");return}
   eventos=evs||[];
   const tag=cfg&&cfg.valor||"";
