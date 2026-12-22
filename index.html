@@ -24,10 +24,10 @@
 <link rel="manifest" href="app.webmanifest"><link rel="icon" href="icone-v2-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://pplhwupjbrtzqdwzlcem.supabase.co" crossorigin><link rel="dns-prefetch" href="https://pplhwupjbrtzqdwzlcem.supabase.co"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=2026-12-22-1240">
+<link rel="stylesheet" href="app.css?v=2026-12-22-1409">
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-1240";window.FI_VER=V;
+(function(){var V="2026-12-22-1409";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -45,6 +45,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
   <div class="conteudo">
     <header class="topo"><div class="marca"><span class="fl" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span><span class="nm"><small>AD FONTE DE VIDA</small><b>ITAPARICA</b></span></div></header>
     <div class="saud"><span id="saud">Bem-vindo</span><h1>Seja bem-vindo à nossa casa</h1></div>
+    <section class="carr" id="carr" hidden aria-roledescription="carrossel" aria-label="Inscrições abertas"><div class="carrTrilho" id="carrTrilho"></div><div class="carrDots" id="carrDots" aria-hidden="true"></div></section>
     <p class="rot" id="rotPx" hidden>Próximo culto</p>
     <a class="proximo" id="proximo" href="?agenda" hidden><span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span class="tx"><small>PRÓXIMO CULTO</small><b id="pxTit"></b><em id="pxQuando"></em></span><span class="seta" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></a>
     <div id="mural" hidden><p class="rot">Avisos</p><div id="muralLista"></div></div>
@@ -356,16 +357,16 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
   <header class="pgh"><a href="?lider" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Mural de avisos</h1></header>
   <div class="folha"><div class="dentro">
     <p class="lead">Os avisos aparecem na tela inicial do app para todos.</p>
-    <form id="avForm" novalidate class="esf" style="padding:16px">
-      <div class="field"><label for="avTit">Título</label><input class="in" id="avTit" maxlength="70" placeholder="Ex.: Culto de Ano Novo"></div>
-      <div class="field"><label for="avTxt">Texto <small>(opcional)</small></label><textarea class="in" id="avTxt" rows="3" maxlength="300" placeholder="Ex.: Dia 31, às 22h. Traga a família!"></textarea></div>
-      <div class="field"><label for="avLink">Link <small>(opcional)</small></label><input class="in" id="avLink" placeholder="Ex.: ?inscricao=family-night"></div>
-      <div class="field"><label for="avAte">Mostrar até <small>(opcional)</small></label><input class="in" id="avAte" type="date"></div>
-      <p class="err" id="avErr" hidden></p>
-      <button class="send" type="submit" id="avSalvar">Publicar aviso</button>
+    <form id="muForm" novalidate class="esf" style="padding:16px">
+      <div class="field"><label for="muTit">Título</label><input class="in" id="muTit" maxlength="70" placeholder="Ex.: Culto de Ano Novo"></div>
+      <div class="field"><label for="muTxt">Texto <small>(opcional)</small></label><textarea class="in" id="muTxt" rows="3" maxlength="300" placeholder="Ex.: Dia 31, às 22h. Traga a família!"></textarea></div>
+      <div class="field"><label for="muLink">Link <small>(opcional)</small></label><input class="in" id="muLink" placeholder="Ex.: ?inscricao=family-night"></div>
+      <div class="field"><label for="muAte">Mostrar até <small>(opcional)</small></label><input class="in" id="muAte" type="date"></div>
+      <p class="err" id="muErr" hidden></p>
+      <button class="send" type="submit" id="muSalvar">Publicar aviso</button>
     </form>
     <h2 class="lgr" style="margin-top:20px">Publicados</h2>
-    <div id="avLista"></div>
+    <div id="muLista"></div>
   </div></div>
 </section>
 <section id="privView" class="pg" hidden>
@@ -786,7 +787,7 @@ const cartao=e=>{const q=quandoDe(e);return `<a class="evc" href="?inscricao=${e
 async function home(){
   mostra("homeView");
   const hr=new Date().getHours();$("#saud").textContent=hr<5?"Boa noite":hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite";
-  proximoCulto();mural();botaoAvisosGerais();
+  carrossel();proximoCulto();mural();botaoAvisosGerais();
   try{const l=await rest("eventos?select=slug&ativo=eq.true&teste=is.false&ministerio=neq.Teste"+FILTRO_DATA());if(l.length){$("#qtdEventos").textContent=l.length;$("#qtdEventos").hidden=false}}catch(e){}
 }
 
@@ -806,7 +807,8 @@ async function proximoCulto(){
     const agoraMesmo=k===0&&ini<=agora;
     $("#pxTit").textContent=a.titulo;
     $("#pxQuando").textContent=(agoraMesmo?"Acontecendo agora":(k===0?"Hoje":k===1?"Amanhã":DS[d.getDay()])+" · "+hh(a.hora_ini))+(a.local?" · "+a.local:"");
-    $("#proximo").classList.toggle("agora",agoraMesmo);
+    $("#proximo").classList.toggle("agora",agoraMesmo);$("#proximo").setAttribute("href",agoraMesmo?"?aovivo":"?agenda");
+    if(agoraMesmo){$("#rotPx").textContent="Ao vivo agora";$("#pxQuando").textContent="Toque para assistir à transmissão"}
     $("#proximo").querySelector("small").textContent=agoraMesmo?"AO VIVO NA IGREJA":"PRÓXIMO CULTO";
     $("#proximo").hidden=false;$("#rotPx").hidden=false;
   }catch(e){}
@@ -1196,11 +1198,11 @@ async function mural(){try{const l=await rest("avisos?select=id,titulo,texto,lin
 let avSB=null;
 async function avisosAdmin(){const sb=await conecta();if(!sb)return;avSB=sb;const eu=await meuPerfil(sb);if(eu&&!eu.geral){falha("Sem acesso","O mural é editado pela coordenação geral.");return}mostra("avisosView");avLista()}
 async function avLista(){const{data}=await avSB.from("avisos").select("*").order("criado_em",{ascending:false}).limit(30);const hj=hojeISO();
-  $("#avLista").innerHTML=(data||[]).length?data.map(a=>{const vis=a.ativo&&(!a.ate||a.ate>=hj);return `<div class="escard" data-av="${a.id}"><div class="estx"><b>${esc(a.titulo)}</b>${a.texto?`<small>${esc(a.texto)}</small>`:""}<span class="esst"><em class="${vis?"ok":"falta"}">${vis?"No ar":"Fora do ar"}</em>${a.ate?`<em>até ${esc(dm(a.ate))}</em>`:""}</span></div><span class="mlpb"><button type="button" class="mini" data-avt="${a.ativo?0:1}">${a.ativo?"Tirar do ar":"Pôr no ar"}</button><button type="button" class="mini rm" data-avx="1">Apagar</button></span></div>`}).join(""):`<div class="vazio">Nenhum aviso ainda.</div>`}
-$("#avForm").addEventListener("submit",async e=>{e.preventDefault();const er=m=>{$("#avErr").textContent=m;$("#avErr").hidden=false};$("#avErr").hidden=true;const t=$("#avTit").value.trim();if(!t)return er("Escreva o título.");
-  const b=$("#avSalvar");b.disabled=true;const{error}=await avSB.from("avisos").insert({titulo:t,texto:$("#avTxt").value.trim()||null,link:$("#avLink").value.trim()||null,ate:$("#avAte").value||null,criado_por:(meuPerfil.c||{}).email||null});b.disabled=false;
-  if(error)return er("Não foi possível publicar agora.");["#avTit","#avTxt","#avLink","#avAte"].forEach(x=>$(x).value="");aviso("Aviso publicado ✓");avLista()});
-$("#avLista").addEventListener("click",async e=>{const c=e.target.closest("[data-av]");if(!c)return;const id=c.dataset.av;
+  $("#muLista").innerHTML=(data||[]).length?data.map(a=>{const vis=a.ativo&&(!a.ate||a.ate>=hj);return `<div class="escard" data-av="${a.id}"><div class="estx"><b>${esc(a.titulo)}</b>${a.texto?`<small>${esc(a.texto)}</small>`:""}<span class="esst"><em class="${vis?"ok":"falta"}">${vis?"No ar":"Fora do ar"}</em>${a.ate?`<em>até ${esc(dm(a.ate))}</em>`:""}</span></div><span class="mlpb"><button type="button" class="mini" data-avt="${a.ativo?0:1}">${a.ativo?"Tirar do ar":"Pôr no ar"}</button><button type="button" class="mini rm" data-avx="1">Apagar</button></span></div>`}).join(""):`<div class="vazio">Nenhum aviso ainda.</div>`}
+$("#muForm").addEventListener("submit",async e=>{e.preventDefault();const er=m=>{$("#muErr").textContent=m;$("#muErr").hidden=false};$("#muErr").hidden=true;const t=$("#muTit").value.trim();if(!t)return er("Escreva o título.");
+  const b=$("#muSalvar");b.disabled=true;const{error}=await avSB.from("avisos").insert({titulo:t,texto:$("#muTxt").value.trim()||null,link:$("#muLink").value.trim()||null,ate:$("#muAte").value||null,criado_por:(meuPerfil.c||{}).email||null});b.disabled=false;
+  if(error)return er("Não foi possível publicar agora.");["#muTit","#muTxt","#muLink","#muAte"].forEach(x=>$(x).value="");aviso("Aviso publicado ✓");avLista()});
+$("#muLista").addEventListener("click",async e=>{const c=e.target.closest("[data-av]");if(!c)return;const id=c.dataset.av;
   if(e.target.closest("[data-avx]")){if(!confirm("Apagar este aviso?"))return;await avSB.from("avisos").delete().eq("id",id);avLista();return}
   const t=e.target.closest("[data-avt]");if(t){await avSB.from("avisos").update({ativo:t.dataset.avt==="1"}).eq("id",id);avLista()}});
 /* ---------- pedido de oração ---------- */
@@ -1330,6 +1332,37 @@ $("#aparBtn").addEventListener("click",()=>{aplicaApar();$("#aparBox").hidden=fa
 $("#aparTema").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;try{localStorage.setItem("fi_tema",b.dataset.t)}catch(x){}aplicaApar()});
 $("#aparLetra").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;try{localStorage.setItem("fi_letra",b.dataset.l)}catch(x){}aplicaApar()});
 $("#aparOk").addEventListener("click",()=>$("#aparBox").hidden=true);$("#aparBox").addEventListener("click",e=>{if(e.target.id==="aparBox")$("#aparBox").hidden=true});
+
+/* ---------- carrossel de inscrições abertas (tela inicial) ---------- */
+let carrTimer=null,carrPausa=0;
+async function carrossel(){
+  const ck=cacheLe("carr");if(ck)carrPinta(ck);
+  let l=[];try{l=await rest(`eventos?select=${CAMPOS_PUB},vagas,descricao&ativo=eq.true&ministerio=neq.Teste${FILTRO_DATA()}&order=data.asc.nullslast,criado_em.desc&limit=8`)}catch(e){return}
+  const vg=await Promise.all(l.map(e=>e.vagas?rpc("evento_vagas",{p_slug:e.slug}).catch(()=>null):Promise.resolve(null)));
+  l=l.map((e,i)=>Object.assign({},e,{restam:vg[i]}));cacheGrava("carr",l);
+  if(JSON.stringify(l)!==JSON.stringify(ck))carrPinta(l);
+}
+function carrFalta(e){if(!e.data)return"";const h=new Date(hojeISO()+"T12:00"),d=new Date(e.data+"T12:00"),n=Math.round((d-h)/864e5);return n<=0?"É hoje!":n===1?"É amanhã!":`Faltam ${n} dias`}
+function carrPinta(l){const box=$("#carr");if(!l||!l.length){box.hidden=true;return}
+  let meus={};try{meus=JSON.parse(localStorage.getItem("fi_ing")||"{}")}catch(e){}
+  $("#carrTrilho").innerHTML=l.map((e,i)=>{const ja=meus[e.slug],q=quandoDe(e),falta=carrFalta(e);
+    const urg=e.restam===0?`<em class="csurg esg">Esgotado</em>`:(e.restam!=null&&e.vagas&&e.restam<=Math.max(10,Math.round(e.vagas*.15)))?`<em class="csurg">Últimas ${e.restam} vagas</em>`:"";
+    return `<article class="cs" style="${cor(e.ministerio)}" aria-label="${i+1} de ${l.length}: ${esc(e.nome)}">
+      <button type="button" class="csimg" ${e.imagem_url?`data-full="${esc(e.imagem_url)}" aria-label="Ver a arte inteira de ${esc(e.nome)}"`:'tabindex="-1"'}>${e.imagem_url?`<img class="csbg" src="${esc(e.imagem_url)}" alt="" aria-hidden="true" ${i?'loading="lazy"':''} decoding="async"><img class="csfg" src="${esc(e.imagem_url)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async">`:`<span class="csfb">${logo(e.ministerio,"cl")}</span>`}</button>
+      <div class="csinfo"><div class="cstx"><b>${esc(e.nome)}</b><small>${esc([q,e.preco_centavos?reaisC(e.preco_centavos):"Gratuito"].filter(Boolean).join(" · "))}</small>${falta||urg?`<span class="cstags">${falta?`<em>${falta}</em>`:""}${urg}</span>`:""}</div>
+      <div class="csbts">${ja?`<a class="csbtn" href="?ingresso=${esc(ja)}">Ver meu ingresso</a>`:e.restam===0?`<span class="csbtn off">Esgotado</span>`:`<a class="csbtn" href="?inscricao=${esc(e.slug)}">Inscrever-se</a>`}<button type="button" class="csshare" data-share="${esc(e.slug)}" data-nome="${esc(e.nome)}" aria-label="Compartilhar ${esc(e.nome)}">${WA}</button></div></div></article>`}).join("");
+  $("#carrDots").innerHTML=l.length>1?l.map((_,i)=>`<i${i?"":' class="on"'}></i>`).join(""):"";
+  box.hidden=false;carrObserva();carrAuto(l.length)}
+function carrObserva(){const tr=$("#carrTrilho"),cards=[...tr.children],dots=[...$("#carrDots").children];
+  if(!("IntersectionObserver" in window)){cards.forEach(c=>c.classList.add("ativo"));return}
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting&&en.intersectionRatio>.6){const i=cards.indexOf(en.target);cards.forEach((c,k)=>c.classList.toggle("ativo",k===i));dots.forEach((d,k)=>d.classList.toggle("on",k===i))}}),{root:tr,threshold:[.6]});
+  cards.forEach(c=>io.observe(c))}
+function carrAuto(n){clearInterval(carrTimer);if(n<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const tr=$("#carrTrilho");["pointerdown","touchstart","wheel"].forEach(ev=>tr.addEventListener(ev,()=>{carrPausa=Date.now()+9000},{passive:true}));
+  carrTimer=setInterval(()=>{if(document.hidden||$("#homeView").hidden||Date.now()<carrPausa)return;const cards=[...tr.children];let i=cards.findIndex(c=>c.classList.contains("ativo"));i=(i+1)%cards.length;tr.scrollTo({left:cards[i].offsetLeft-(tr.clientWidth-cards[i].clientWidth)/2,behavior:"smooth"})},5000)}
+$("#carrTrilho").addEventListener("click",async e=>{const f=e.target.closest("[data-full]");if(f){abrePost(f.dataset.full);return}
+  const sh=e.target.closest("[data-share]");if(sh){const url=SITE+"?inscricao="+sh.dataset.share,txt=`${sh.dataset.nome} · AD Fonte de Vida Itaparica\nFaça sua inscrição: ${url}`;
+    if(navigator.share){try{await navigator.share({title:sh.dataset.nome,text:txt});return}catch(x){if(x&&x.name==="AbortError")return}}window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank")}});
 /* ---------- escala de servos ---------- */
 const ES_RAPIDO=["Recepção","Som","Mídia","Louvor","Kids","Estacionamento","Intercessão","Limpeza","Segurança","Santa Ceia"];
 let esSB=null,esTodas=[],esAtual=null,esFuncs=[];
@@ -1898,6 +1931,7 @@ async function ingresso(){
   if(d.status==="cancelado"){st.textContent="Inscrição cancelada";st.className="tkst pend";$("#tkQr").innerHTML="";$("#tkWa").hidden=true}
   else if(d.status!=="pago"){st.textContent="Pagamento ainda não confirmado";st.className="tkst pend";$("#tkQr").innerHTML=""}
   else{
+    try{const m=JSON.parse(localStorage.getItem("fi_ing")||"{}");m[d.evento]=INGRESSO;localStorage.setItem("fi_ing",JSON.stringify(m))}catch(e){}
     $("#tkQr").innerHTML=await qrSvg(linkIngresso(INGRESSO));
     if(!d.checkin_em&&!passou(d)&&d.data)botaoLembrete($("#tkLembra"),INGRESSO);
     if(d.checkin_em){st.textContent="Entrada registrada às "+new Date(d.checkin_em).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});st.className="tkst usado"}
