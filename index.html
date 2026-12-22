@@ -945,10 +945,15 @@ img,video,svg{max-width:100%}
 .ofadm{display:grid;gap:12px;margin-top:22px}.ofadm[hidden]{display:none}
 .privtx h3{margin:20px 0 6px;font:700 16px var(--fm);color:var(--navy)}.privtx p{margin:0 0 8px;color:#374151;line-height:1.6}
 .privlink{display:block;margin-bottom:6px;color:inherit;text-decoration:underline}
+.lrel{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:-4px 0 12px}.lrel svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.acp{flex-wrap:wrap}.acpode{display:block;margin-top:4px;font:600 12.5px var(--f);color:#0B5C99}
+.acsw{flex-basis:100%;display:grid;gap:8px;margin:8px 0 0 52px}.acsw label{display:flex;align-items:center;gap:8px;font:600 13.5px var(--f);color:#374151}.acsw input{width:20px;height:20px;accent-color:var(--azul,#0E9BD3);flex:none}
+.gbnota{background:#FFFBEB!important;border:1px solid #FDE68A;border-radius:12px;padding:10px 12px!important;color:#78350F!important}.gbnota b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+#blCom .fchip[aria-pressed="true"],#blDias .fchip[aria-pressed="true"]{background:var(--azul,#0E9BD3);border-color:var(--azul,#0E9BD3);color:#fff}
 </style>
 <script>
 /* sempre a versão mais nova: o GitHub guarda a página por até 10 min no celular */
-(function(){var V="2026-12-22-24";window.FI_VER=V;
+(function(){var V="2026-12-22-25";window.FI_VER=V;
 function confere(){try{if(sessionStorage.getItem("fi_rl")===V)return;}catch(e){}
 fetch(location.pathname+"?nv="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/var V="([^"]+)"/);if(m&&m[1]!==V){try{sessionStorage.setItem("fi_rl",m[1])}catch(e){}
@@ -1224,6 +1229,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
   </div></div>
 </section>
 <div id="sairBox" class="sairbox" hidden role="dialog" aria-modal="true" aria-labelledby="sairTit"><div class="sairfolha"><span class="sairlogo" aria-hidden="true"></span><h2 id="sairTit">Sair do app?</h2><p id="sairTxt">Você pode voltar quando quiser pelo ícone da Fonte.</p><button type="button" class="send" id="sairFica">Continuar no app</button><button type="button" class="sairsim" id="sairSim">Sair</button></div></div>
+<div id="blBox" class="sairbox" hidden role="dialog" aria-modal="true" aria-labelledby="blTit"><div class="sairfolha rmfolha"><h2 id="blTit">Bloquear um dia</h2><p>Nesse dia ninguém consegue marcar conversa pelo app.</p><span class="gblab">Com quem</span><div class="rmhoras" id="blCom"><button type="button" class="fchip" data-bc="emerson">Pr. Emerson</button><button type="button" class="fchip" data-bc="elyzabeth">Miss. Elyzabeth</button><button type="button" class="fchip" data-bc="ambos" style="grid-column:1/3">Os dois</button></div><span class="gblab">Dia</span><div class="rmdias" id="blDias"></div><div class="field"><label for="blMot">Motivo <small>(opcional, só a liderança vê)</small></label><input class="in" id="blMot" placeholder="Ex.: Viagem"></div><p class="err" id="blErr" hidden></p><button type="button" class="send" id="blOk" disabled>Bloquear</button><button type="button" class="sairsim" id="blFecha" style="color:var(--navy)">Voltar</button></div></div>
 <div id="rmBox" class="sairbox" hidden role="dialog" aria-modal="true" aria-labelledby="rmTit"><div class="sairfolha rmfolha"><h2 id="rmTit">Remarcar conversa</h2><p id="rmQuem"></p><span class="gblab">Novo dia</span><div class="rmdias" id="rmDias"></div><span class="gblab">Horário</span><div class="rmhoras" id="rmHoras"><p class="dica">Escolha o dia primeiro.</p></div><p class="err" id="rmErr" hidden></p><button type="button" class="send" id="rmOk" disabled>Remarcar</button><button type="button" class="sairsim" id="rmFecha" style="color:var(--navy)">Voltar</button></div></div>
 <div class="recorte" id="recorte" hidden role="dialog" aria-modal="true" aria-label="Ajustar a foto"><div class="rctop"><button type="button" id="rcCancela">Cancelar</button><b>Ajustar a foto</b><span style="width:70px"></span></div><div class="rcarea"><div class="rcjan" id="rcJan"><img id="rcImg" alt=""></div></div><div class="rcbase"><p>Arraste para posicionar. Use dois dedos ou a barra para aproximar.</p><input type="range" id="rcZoom" min="1" max="4" step="0.01" value="1" aria-label="Aproximar"><button type="button" class="send" id="rcOk">Usar esta foto</button></div></div>
 <!-- ORAÇÃO -->
@@ -1297,6 +1303,14 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <p class="dica">Atualizada em dezembro de 2026.</p>
   </div></div>
 </section>
+<section id="acessosView" class="pg" hidden>
+  <header class="pgh"><a href="?lider" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1>Pessoas e acessos</h1></header>
+  <div class="folha"><div class="dentro">
+    <p class="lead" style="text-align:left;margin-left:0">Todos que entram no app com login, e o que cada um pode fazer.</p>
+    <div id="acLista"></div>
+    <p class="dica" style="margin-top:14px">Para cadastrar líder de ministério, use <b>Líderes dos ministérios</b>. Para a equipe da Integração, use o Painel da Integração. O acesso geral só é dado pela Shift Apps, por segurança.</p>
+  </div></div>
+</section>
 <!-- ESCALA DE SERVOS -->
 <section id="escView" class="pg" hidden>
   <header class="pgh"><a href="./" id="escVolta" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><h1 id="escTit">Escala de servos</h1></header>
@@ -1336,6 +1350,9 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <span class="gblab">Com quem</span><div class="filtros gbseg" id="gbCom"><button type="button" class="fchip" data-c="" aria-pressed="true">Todos</button><button type="button" class="fchip" data-c="emerson" aria-pressed="false">Pr. Emerson</button><button type="button" class="fchip" data-c="elyzabeth" aria-pressed="false">Miss. Elyzabeth</button><button type="button" class="fchip" data-c="ambos" aria-pressed="false">Os dois</button></div>
     <div id="gbLista"></div>
     <p class="dica" style="margin-top:12px">Depois da conversa, toque em <b>Atendido</b> ou <b>Faltou</b>. Isso alimenta o relatório.</p>
+    <h2 class="lgr" style="margin-top:22px">Dias sem atendimento</h2>
+    <div id="gbBloqs"></div>
+    <button type="button" class="ghost esbtn" id="gbBloqNovo">Bloquear um dia na agenda</button>
     <h2 class="lgr" style="margin-top:22px">Relatório</h2>
     <div class="exp gbexp"><button type="button" id="gbPlan"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar planilha</button><button type="button" id="gbPdf"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>Imprimir / PDF</button></div>
   </div></div>
@@ -1363,7 +1380,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
       <h2 class="lgr">Eventos e cultos</h2><div class="lbox">
       <a class="lit" data-perm="inscricoes" href="?inscricoes&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h8M8 17h5"/></svg></span><span class="ltx"><b>Inscrições</b><small>Criar eventos, ver pagamentos e a lista</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="agenda" href="?agenda&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="1.6"/></svg></span><span class="ltx"><b>Agenda da semana</b><small>Cultos, encontros e o post de cada evento</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="inscricoes" href="?avisos&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="ltx"><b>Mural de avisos</b><small>Recados na tela inicial do app</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="inscricoes" href="?ofertas&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 9a3.8 3.8 0 0 1 7 2.5C19 16.6 12 21 12 21z"/></svg></span><span class="ltx"><b>Dízimos e ofertas</b><small>Chave Pix da igreja no app</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="aovivo" href="?aovivo&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><span class="ltx"><b>Ao vivo</b><small>Colocar o link da transmissão</small></span><i aria-hidden="true">›</i></a></div>
       <h2 class="lgr">Liderança</h2><div class="lbox">
-      <a class="lit" data-perm="ministerios" href="?lideres"><span class="lico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6.1 4.4 1.7 5 4.8"/></svg></span><span class="ltx"><b>Líderes dos ministérios</b><small>Foto do casal, texto e quem entra no painel</small></span><i aria-hidden="true">›</i></a>
+      <a class="lit" data-perm="inscricoes" href="?acessos&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="ltx"><b>Pessoas e acessos</b><small>Quem entra no app e o que cada um pode fazer</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="ministerios" href="?lideres"><span class="lico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.6.1 4.4 1.7 5 4.8"/></svg></span><span class="ltx"><b>Líderes dos ministérios</b><small>Foto do casal, texto e quem entra no painel</small></span><i aria-hidden="true">›</i></a>
       <a class="lit" data-perm="escala" href="?escalas&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8 14h3M8 17h6"/></svg></span><span class="ltx"><b>Escala de servos</b><small>Quem serve em cada culto, com confirmação</small></span><i aria-hidden="true">›</i></a></div>
       <h2 class="lgr">Pastoral</h2><div class="lbox">
       <a class="lit" data-perm="gabinete" href="?oracoes&amp;admin"><span class="lico"><svg viewBox="0 0 24 24"><path d="M12 3c-1 2-1 4 0 6M8 21l1.5-6L7 12.5 9 8h6l2 4.5-2.5 2.5L16 21"/></svg></span><span class="ltx"><b>Pedidos de oração</b><small>Pedidos que chegam pelo app, em sigilo</small></span><i aria-hidden="true">›</i></a><a class="lit" data-perm="gabinete" href="?gabinete"><span class="lico"><svg viewBox="0 0 24 24"><path d="M4 5.5h11a2 2 0 0 1 2 2V13a2 2 0 0 1-2 2H9l-4 3.5V15H4a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3.5-3H12"/></svg></span><span class="ltx"><b>Gabinete pastoral</b><small>Conversas marcadas com os pastores</small></span><i aria-hidden="true">›</i></a></div>
@@ -1431,6 +1448,7 @@ confere();addEventListener("pageshow",function(e){if(e.persisted)confere();});})
     <div class="kpis"><div class="kpi"><span>Pagos</span><b id="kPagos">0</b></div><div class="kpi"><span>Pendentes</span><b id="kPend">0</b></div><div class="kpi"><span>Arrecadado</span><b id="kTotal">R$ 0</b></div></div>
     <div class="portbox" id="lPort" hidden><div class="tx"><b>Portaria</b><small>Código para os servos da entrada</small></div><span class="pin" id="lPin"></span><button type="button" id="lPortEnv">Enviar</button></div>
     <div class="exp"><button type="button" id="lCopiar"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copiar lista</button><button type="button" id="lPlan"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar planilha</button></div>
+    <button type="button" class="ghost lrel" id="lRel"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg>Relatório financeiro (PDF)</button>
     <div class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg><input class="in" id="lBusca" type="search" placeholder="Buscar por nome ou WhatsApp" autocomplete="off"></div>
     <div class="filtros" id="lFiltros"><button type="button" class="fchip" data-f="pago" aria-pressed="true">Pagos</button><button type="button" class="fchip" data-f="pendente" aria-pressed="false">Pendentes</button><button type="button" class="fchip" data-f="" aria-pressed="false">Todos</button><button type="button" class="fchip" data-f="cancelado" aria-pressed="false">Cancelados</button></div>
     <div class="lista" id="lLista"></div>
@@ -1652,7 +1670,7 @@ const fechou=e=>passou(e)||!!(e.inscricoes_ate&&e.inscricoes_ate<hojeISO());
 const dm=iso=>iso?iso.slice(8,10)+"/"+iso.slice(5,7):"";
 const FILTRO_DATA=()=>`&and=(or(data.is.null,data.gte.${hojeISO()}),or(inscricoes_ate.is.null,inscricoes_ate.gte.${hojeISO()}))`;
 let ev=null;
-const VIEWS=["oracaoView","oracoesView","ofertasView","avisosView","privView","escView","servirView","mlView","conversaView","gabineteView","recView","pixView","erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
+const VIEWS=["acessosView","oracaoView","oracoesView","ofertasView","avisosView","privView","escView","servirView","mlView","conversaView","gabineteView","recView","pixView","erroView","formView","voltaView","listaView","hubView","adminView","homeView","loginView","liderView","igrejaView","ministeriosView","minView","integracaoView","editorView","agendaView","aovivoView","agAdminView","pregAdminView","ingressoView","portariaView","senhaView"];
 const T0=Date.now();
 function mostra(id){
   VIEWS.forEach(x=>{$("#"+x).hidden=x!==id});
@@ -2050,6 +2068,7 @@ function abreRemarca(id){rmA=gbTodas.find(x=>x.id===id);if(!rmA)return;rmDia="";
   $("#rmDias").innerHTML=dias.map(d=>`<button type="button" class="fchip" data-rd="${d}">${esc(diaLongo(d).replace(/-feira/,""))}</button>`).join("");
   $("#rmHoras").innerHTML='<p class="dica">Escolha o dia primeiro.</p>';$("#rmBox").hidden=false}
 function rmLivre(d,h){const agora=new Date(),hoje=hojeISO();if(d===hoje){const[hh,mm]=h.split(":").map(Number);if(hh*60+mm<=agora.getHours()*60+agora.getMinutes())return false}
+  if(gbBloq.some(b=>b.data===d&&(b.com===rmA.com||b.com==="ambos"||rmA.com==="ambos")))return false;
   return !gbTodas.some(x=>x.id!==rmA.id&&x.data===d&&x.hora===h&&x.status!=="cancelado"&&(x.com===rmA.com||x.com==="ambos"||rmA.com==="ambos"))}
 $("#rmDias").addEventListener("click",e=>{const b=e.target.closest("[data-rd]");if(!b)return;rmDia=b.dataset.rd;rmHora="";$("#rmOk").disabled=true;
   $("#rmDias").querySelectorAll(".fchip").forEach(x=>x.setAttribute("aria-pressed",x===b));
@@ -2126,6 +2145,62 @@ async function ofertas(){mostra("ofertasView");$("#ofBox").innerHTML=ESQ(1);let 
   try{$("#ofQr").innerHTML=await qrSvg(emv)}catch(e){}
   const copia=async(t,m)=>{try{await navigator.clipboard.writeText(t);aviso(m)}catch(x){prompt("Copie:",t)}};
   $("#ofCopia").onclick=()=>copia(c.pix_chave,"Chave copiada ✓");$("#ofCopiaCod").onclick=()=>copia(emv,"Código copiado ✓ Cole no app do banco.")}
+
+/* ---------- relatório financeiro do evento ---------- */
+$("#lRel").addEventListener("click",()=>{const e=evLista||{},hoje=new Date().toLocaleString("pt-BR");
+  const pagos=todas.filter(i=>i.status==="pago"),canc=todas.filter(i=>i.status==="cancelado"),pend=todas.filter(i=>i.status==="pendente");
+  const soma=l=>l.reduce((t,i)=>t+(i.valor_centavos||0),0),pes=l=>l.reduce((t,i)=>t+(i.qtd||1),0);
+  const por=m=>pagos.filter(i=>(i.metodo||"")===m);
+  const pix=por("pix"),cart=por("credit_card"),cup=pagos.filter(i=>i.metodo==="cupom"||!i.valor_centavos),outros=pagos.filter(i=>!["pix","credit_card","cupom"].includes(i.metodo||"")&&i.valor_centavos);
+  const desc=pagos.reduce((t,i)=>t+(i.desconto_centavos||0),0);
+  const reemP=canc.filter(i=>i.reembolso==="pendente"),reemF=canc.filter(i=>i.reembolso&&i.reembolso!=="pendente");
+  const lin=(a,b,c)=>`<tr><td>${a}</td><td class="n">${b}</td><td class="n">${c}</td></tr>`;
+  const met=i=>({pix:"Pix",credit_card:"Cartão"+(i.parcelas>1?` (${i.parcelas}x)`:""),cupom:"Cupom"})[i.metodo]||"Recebido na mão";
+  const html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relatório financeiro · ${esc(e.nome||"")}</title><style>
+  body{font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#111827;margin:24px;max-width:780px}h1{font-size:20px;margin:0}h2{font-size:14px;margin:22px 0 8px;text-transform:uppercase;letter-spacing:.08em;color:#374151}
+  .top{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #0B1240;padding-bottom:10px}.top small{color:#6B7280}
+  .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kp div{border:1px solid #E5E7EB;border-radius:10px;padding:10px}.kp span{display:block;color:#6B7280;font-size:12px}.kp b{font-size:18px}
+  table{width:100%;border-collapse:collapse}td,th{padding:7px 6px;border-bottom:1px solid #E5E7EB;text-align:left}th{font-size:12px;color:#6B7280;text-transform:uppercase}.n{text-align:right;white-space:nowrap}tfoot td{font-weight:700;border-top:2px solid #111827}
+  .ass{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px}.ass div{border-top:1px solid #111827;padding-top:6px;text-align:center;color:#374151}
+  @media print{body{margin:12mm}.np{display:none}}</style></head><body>
+  <div class="top"><div><h1>${esc(e.nome||"Evento")}</h1><small>AD Fonte de Vida Itaparica · Relatório financeiro das inscrições</small></div><small>Gerado em<br>${hoje}</small></div>
+  <h2>Resumo</h2><div class="kp"><div><span>Total recebido</span><b>${reais(soma(pagos))}</b></div><div><span>Inscrições pagas</span><b>${pagos.length} · ${pes(pagos)} pessoas</b></div><div><span>Descontos de cupom</span><b>${reais(desc)}</b></div></div>
+  <h2>Por forma de pagamento</h2><table><thead><tr><th>Forma</th><th class="n">Inscrições</th><th class="n">Valor</th></tr></thead><tbody>${lin("Pix",pix.length,reais(soma(pix)))}${lin("Cartão de crédito",cart.length,reais(soma(cart)))}${outros.length?lin("Recebido na mão",outros.length,reais(soma(outros))):""}${cup.length?lin("Cupom / cortesia",cup.length,reais(0)):""}</tbody><tfoot>${lin("Total",pagos.length,reais(soma(pagos)))}</tfoot></table>
+  <h2>Cancelamentos</h2><table><tbody>${lin("Inscrições canceladas",canc.length,"")}${lin("Devoluções a fazer",reemP.length,reais(soma(reemP)))}${lin("Devoluções feitas",reemF.length,reais(soma(reemF)))}${lin("Aguardando pagamento agora",pend.length,"")}</tbody></table>
+  <h2>Inscrições pagas</h2><table><thead><tr><th>Nome</th><th class="n">Pessoas</th><th>Forma</th><th>Data</th><th class="n">Valor</th></tr></thead><tbody>${pagos.slice().sort((a,b)=>String(a.nome).localeCompare(String(b.nome))).map(i=>`<tr><td>${esc(i.nome)}${i.cupom?` <small>(cupom ${esc(i.cupom)})</small>`:""}</td><td class="n">${i.qtd||1}</td><td>${met(i)}</td><td>${i.pago_em?new Date(i.pago_em).toLocaleDateString("pt-BR"):""}</td><td class="n">${reais(i.valor_centavos||0)}</td></tr>`).join("")}</tbody></table>
+  <div class="ass"><div>Responsável pelo evento</div><div>Tesouraria</div></div>
+  <p class="np" style="margin-top:24px"><button onclick="print()" style="padding:12px 18px;font:600 15px system-ui;border-radius:10px;border:0;background:#0B1240;color:#fff">Salvar em PDF / Imprimir</button></p>
+  </body></html>`;
+  const w=window.open("","_blank");if(!w){aviso("Permita abrir janelas para ver o relatório.");return}w.document.open();w.document.write(html);w.document.close()});
+
+/* ---------- pessoas e acessos (acesso geral) ---------- */
+let acSB=null,acTodos=[];
+const AC_PAPEL={admin_app:"Administrador do app",lider_integ:"Líder da Integração",integrante:"Integrante da Integração",departamento:"Líder de ministério"};
+async function acessos(){const sb=await conecta();if(!sb)return;acSB=sb;const eu=await meuPerfil(sb);if(eu&&!eu.geral){falha("Sem acesso","Esta tela é da coordenação geral.");return}
+  mostra("acessosView");$("#acLista").innerHTML=ESQ(3);const{data,error}=await sb.from("lideres").select("*").order("nome");if(error){$("#acLista").innerHTML='<div class="vazio">Sem conexão agora.</div>';return}acTodos=data||[];acPinta()}
+function acPinta(){const g=[["Acesso geral",l=>l.geral],["Pastores e gabinete",l=>!l.geral&&l.gabinete],["Integração",l=>!l.geral&&!l.gabinete&&(l.papel==="lider_integ"||l.papel==="integrante")],["Líderes de ministério",l=>!l.geral&&!l.gabinete&&l.papel!=="lider_integ"&&l.papel!=="integrante"]];
+  $("#acLista").innerHTML=g.map(([t,f])=>{const l=acTodos.filter(f);if(!l.length)return"";return `<h2 class="lgr">${t} · ${l.length}</h2><div class="lbox">`+l.map(x=>{const mins=(x.depts||[]).map(d=>MIN_DEPT[d]||d).join(", ");
+    const pode=[x.geral?"Tudo":"",x.papel==="lider_integ"?"Integração e equipe":x.papel==="integrante"?"Visitantes":"",mins?"Ministério: "+mins:"",x.gabinete&&!x.geral?"Agenda pastoral e oração":"",x.escala&&!x.geral?"Escala de servos":""].filter(Boolean).join(" · ");
+    return `<div class="mlp acp" data-e="${esc(x.email)}"><span class="lico">${esc(ini(x.nome||x.email))}</span><span class="ltx"><b>${esc(x.nome||x.email)}</b><small>${esc(AC_PAPEL[x.papel]||"Líder")} · ${esc(x.email)}</small><span class="acpode">${esc(pode||"Só o próprio painel")}</span></span>${x.geral?"":`<div class="acsw"><label><input type="checkbox" data-ac="gabinete" ${x.gabinete?"checked":""}> Agenda pastoral e pedidos de oração</label><label><input type="checkbox" data-ac="escala" ${x.escala?"checked":""}> Montar escala de servos</label></div>`}</div>`}).join("")+`</div>`}).join("")||`<div class="vazio">Ninguém cadastrado.</div>`}
+$("#acLista").addEventListener("change",async e=>{const c=e.target.closest("[data-ac]");if(!c)return;const email=c.closest(".acp").dataset.e,campo=c.dataset.ac,l=acTodos.find(x=>x.email===email);c.disabled=true;
+  const{error}=await acSB.from("lideres").update({[campo]:c.checked}).eq("email",email);c.disabled=false;if(error){c.checked=!c.checked;return aviso("Não foi possível agora.")}l[campo]=c.checked;aviso("Acesso atualizado ✓");setTimeout(acPinta,300)});
+
+/* ---------- bloqueio de dias na agenda pastoral ---------- */
+let gbBloq=[],blCom="",blDia="";
+async function gbCarregaBloq(){try{const{data}=await SB.from("agenda_bloqueios").select("*").gte("data",hojeISO()).order("data");gbBloq=data||[]}catch(e){gbBloq=[]}gbPintaBloq()}
+function gbPintaBloq(){$("#gbBloqs").innerHTML=gbBloq.length?`<div class="lbox">`+gbBloq.map(b=>`<div class="mlp"><span class="lico">${esc(String(new Date(b.data+"T12:00").getDate()))}</span><span class="ltx"><b>${esc(diaLongo(b.data))}</b><small>${esc(COM[b.com])}${b.motivo?" · "+esc(b.motivo):""}</small></span><span class="mlpb"><button type="button" class="mini rm" data-desbloq="${b.id}">Liberar</button></span></div>`).join("")+`</div>`:`<p class="dica">Nenhum dia bloqueado.</p>`}
+$("#gbBloqNovo").addEventListener("click",()=>{blCom="";blDia="";$("#blErr").hidden=true;$("#blOk").disabled=true;$("#blMot").value="";$("#blCom").querySelectorAll(".fchip").forEach(x=>x.setAttribute("aria-pressed","false"));
+  const dias=[],d0=new Date();for(let i=0;i<60&&dias.length<16;i++){const d=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i);if(HORAS_DIA[d.getDay()])dias.push(isoDe(d))}
+  $("#blDias").innerHTML=dias.map(d=>`<button type="button" class="fchip" data-bd="${d}">${esc(diaLongo(d).replace(/-feira/,""))}</button>`).join("");$("#blBox").hidden=false});
+const blPode=()=>{$("#blOk").disabled=!(blCom&&blDia)};
+$("#blCom").addEventListener("click",e=>{const b=e.target.closest("[data-bc]");if(!b)return;blCom=b.dataset.bc;$("#blCom").querySelectorAll(".fchip").forEach(x=>x.setAttribute("aria-pressed",x===b));blPode()});
+$("#blDias").addEventListener("click",e=>{const b=e.target.closest("[data-bd]");if(!b)return;blDia=b.dataset.bd;$("#blDias").querySelectorAll(".fchip").forEach(x=>x.setAttribute("aria-pressed",x===b));blPode()});
+$("#blFecha").addEventListener("click",()=>$("#blBox").hidden=true);$("#blBox").addEventListener("click",e=>{if(e.target.id==="blBox")$("#blBox").hidden=true});
+$("#blOk").addEventListener("click",async()=>{const temos=gbTodas.filter(a=>a.data===blDia&&(a.status==="marcado"||a.status==="confirmado")&&(a.com===blCom||a.com==="ambos"||blCom==="ambos"));
+  if(temos.length&&!confirm(`Já há ${temos.length} conversa(s) marcada(s) nesse dia. Elas continuam na lista: remarque ou cancele cada uma. Bloquear mesmo assim?`))return;
+  const b=$("#blOk");b.disabled=true;const{error}=await SB.from("agenda_bloqueios").insert({data:blDia,com:blCom,motivo:$("#blMot").value.trim()||null,criado_por:(meuPerfil.c||{}).email||null});b.disabled=false;
+  if(error){$("#blErr").textContent="Não foi possível bloquear agora.";$("#blErr").hidden=false;return}$("#blBox").hidden=true;aviso("Dia bloqueado ✓");gbCarregaBloq()});
+$("#gbBloqs").addEventListener("click",async e=>{const b=e.target.closest("[data-desbloq]");if(!b)return;if(!confirm("Liberar este dia para marcar conversas de novo?"))return;await SB.from("agenda_bloqueios").delete().eq("id",b.dataset.desbloq);aviso("Dia liberado");gbCarregaBloq()});
 /* ---------- escala de servos ---------- */
 const ES_RAPIDO=["Recepção","Som","Mídia","Louvor","Kids","Estacionamento","Intercessão","Limpeza","Segurança","Santa Ceia"];
 let esSB=null,esTodas=[],esAtual=null,esFuncs=[];
@@ -2277,7 +2352,7 @@ async function lista(){
   const [{data:e},{data,error}]=await Promise.all([
     sb.from("eventos").select("nome,preco_centavos,ministerio,vagas,data,hora_ini,hora_fim,quando,checkin_pin").eq("slug",SLUG).maybeSingle(),
     sb.from("inscricoes").select("id,nome,telefone,email,status,valor_centavos,metodo,parcelas,criado_em,pago_em,checkin_em,pessoas,qtd,cupom,desconto_centavos,cancelado_em,reembolso").eq("evento",SLUG).order("criado_em",{ascending:false}).limit(3000)]);
-  if(error||!e){falha("Sem acesso","Só administradores do painel veem a lista de inscritos.");return}
+  if(error||!e){falha("Sem acesso","Só a coordenação geral vê a lista de inscritos.");return}
   evLista=e;todas=(data||[]).filter(i=>i.status!=="cancelado"||i.cancelado_em);
   document.title="Inscritos · "+e.nome;$("#lTit").textContent=e.nome;
   $("#listaView").setAttribute("style",cor(e.ministerio));$("#lMin").textContent=e.ministerio||"Igreja toda";
@@ -2342,7 +2417,7 @@ async function admin(){
     sb.from("eventos").select("*").order("criado_em",{ascending:false}),
     sb.from("inscricoes").select("evento,valor_centavos,status,qtd").in("status",["pago","pendente"]).limit(20000),
     sb.rpc("safe2pay_final").then(x=>({data:x.data?{valor:x.data}:null}))]);
-  if(error){falha("Sem acesso","Só administradores do painel cuidam das inscrições.");return}
+  if(error){falha("Sem acesso","Só a coordenação geral cuida das inscrições.");return}
   eventos=evs||[];
   const tag=cfg&&cfg.valor||"";
   $("#cfgTag").value="";
@@ -2901,7 +2976,7 @@ async function gabinete(){
   let data=null,error=null;
   for(let t=0;t<3;t++){if(t)await espera(t*1500);const x=await sb.from("agendamentos").select("*").order("data").order("hora").limit(5000);data=x.data;error=x.error;if(!error)break;if(error.code==="42501"||/permission|JWT/i.test(error.message||""))break}
   if(error){if(/permission|42501|JWT/i.test((error.code||"")+(error.message||"")))falha("Sem acesso","Só quem tem acesso ao gabinete vê esta tela.");else if(!gbTodas.length)falha("Sem conexão","Confira a internet e toque em Tentar de novo.");return}
-  gbTodas=data||[];pintaGb();if($("#gabineteView").hidden)mostra("gabineteView");
+  gbTodas=data||[];pintaGb();if($("#gabineteView").hidden)mostra("gabineteView");gbCarregaBloq();
   if(!gabinete._ao){gabinete._ao=1;sb.channel("gab").on("postgres_changes",{event:"*",schema:"public",table:"agendamentos"},()=>gabinete()).subscribe()}
 }
 function pintaGb(){
@@ -2913,14 +2988,16 @@ function pintaGb(){
   const l=gbFiltra();let dia="",html="";
   l.forEach(a=>{if(a.data!==dia){dia=a.data;const n=l.filter(x=>x.data===dia).length;html+=`<div class="gbdia"><span>${esc(diaLongo(dia))}${dia===h?" · hoje":""}</span><span>${n} ${n===1?"conversa":"conversas"}</span></div>`}
     const st=a.status,w=a.telefone;
-    html+=`<div class="gbit" data-id="${esc(a.id)}"><div class="hr">${hhmm(a.hora)}<small>${st==="marcado"?"":({confirmado:"✓ confirmada",atendido:"✓ feito",faltou:"faltou",cancelado:"cancelada"})[st]}</small></div><div><b>${esc(a.nome)}</b><div class="sub"><span class="gbtag${a.com==="ambos"?" amb":""}">${esc(COM[a.com])}</span>${st!=="marcado"?`<span class="gbtag st-${st}">${({confirmado:"Confirmada",atendido:"Atendido",faltou:"Faltou",cancelado:"Cancelado"})[st]}</span>`:""}${a.obs?`<span class="gbtag obs">${esc(a.obs)}</span>`:""}${a.primeira_vez?`<span class="gbtag novo">1ª conversa</span>`:""}</div>${a.assunto?`<p>${esc(a.assunto)}</p>`:""}
-    <div class="gbac"><a class="wa" href="https://wa.me/55${esc(w)}?text=${encodeURIComponent(`Olá, ${a.nome.split(" ")[0]}! Aqui é do gabinete pastoral da AD Fonte de Vida Itaparica. Confirmando a sua conversa ${diaLongo(a.data)} às ${hhmm(a.hora)}, com ${COM[a.com]}. Até lá!`)}" target="_blank" rel="noopener">${WA}WhatsApp</a>${st==="marcado"||st==="confirmado"?`${st==="marcado"?`<button class="cfm" data-st="confirmado">Confirmar</button>`:""}<button class="rmc" data-remarca="1">Remarcar</button><button class="ok" data-st="atendido">Atendido</button><button class="fal" data-st="faltou">Faltou</button><button data-st="cancelado">Cancelar</button>`:`<button data-st="marcado">Desfazer</button>`}</div></div></div>`});
+    html+=`<div class="gbit" data-id="${esc(a.id)}"><div class="hr">${hhmm(a.hora)}<small>${st==="marcado"?"":({confirmado:"✓ confirmada",atendido:"✓ feito",faltou:"faltou",cancelado:"cancelada"})[st]}</small></div><div><b>${esc(a.nome)}</b><div class="sub"><span class="gbtag${a.com==="ambos"?" amb":""}">${esc(COM[a.com])}</span>${st!=="marcado"?`<span class="gbtag st-${st}">${({confirmado:"Confirmada",atendido:"Atendido",faltou:"Faltou",cancelado:"Cancelado"})[st]}</span>`:""}${a.obs?`<span class="gbtag obs">${esc(a.obs)}</span>`:""}${a.primeira_vez?`<span class="gbtag novo">1ª conversa</span>`:""}</div>${a.assunto?`<p>${esc(a.assunto)}</p>`:""}${a.nota?`<p class="gbnota"><b>Anotação reservada</b>${esc(a.nota)}</p>`:""}
+    <div class="gbac"><a class="wa" href="https://wa.me/55${esc(w)}?text=${encodeURIComponent(`Olá, ${a.nome.split(" ")[0]}! Aqui é do gabinete pastoral da AD Fonte de Vida Itaparica. Confirmando a sua conversa ${diaLongo(a.data)} às ${hhmm(a.hora)}, com ${COM[a.com]}. Até lá!`)}" target="_blank" rel="noopener">${WA}WhatsApp</a>${st==="marcado"||st==="confirmado"?`${st==="marcado"?`<button class="cfm" data-st="confirmado">Confirmar</button>`:""}<button class="rmc" data-remarca="1">Remarcar</button><button data-nota="1">Anotar</button><button class="ok" data-st="atendido">Atendido</button><button class="fal" data-st="faltou">Faltou</button><button data-st="cancelado">Cancelar</button>`:`<button data-nota="1">Anotar</button><button data-st="marcado">Desfazer</button>`}</div></div></div>`});
   $("#gbLista").innerHTML=html||`<div class="vazio gbvz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>${gbPer==="prox"?"<b>Nenhuma conversa marcada ainda</b>Quando alguém marcar pelo app, aparece aqui na hora.":"<b>Nada neste período</b>Escolha outro período acima."}</div>`;
 }
 document.addEventListener("click",async e=>{
   const pb=e.target.closest("#gbPer .fchip");if(pb){gbPer=pb.dataset.p;pintaGb();return}
   const cb=e.target.closest("#gbCom .fchip");if(cb){gbCom=cb.dataset.c;pintaGb();return}
   const rm=e.target.closest(".gbit [data-remarca]");if(rm){abreRemarca(rm.closest(".gbit").dataset.id);return}
+  const nt=e.target.closest(".gbit [data-nota]");if(nt){const a=gbTodas.find(x=>x.id===nt.closest(".gbit").dataset.id);if(!a)return;const t=prompt("Anotação reservada (só a agenda pastoral vê):",a.nota||"");if(t===null)return;
+    const{error}=await SB.from("agendamentos").update({nota:t.trim()||null}).eq("id",a.id);if(error)return aviso("Não foi possível salvar");a.nota=t.trim()||null;pintaGb();aviso("Anotação salva ✓");return}
   const sb=e.target.closest(".gbit [data-st]");if(!sb)return;
   const id=sb.closest(".gbit").dataset.id,st=sb.dataset.st;
   if(st==="cancelado"&&!sb.classList.contains("conf")){sb.classList.add("conf");sb.textContent="Confirmar?";setTimeout(()=>{if(sb.isConnected){sb.classList.remove("conf");sb.textContent="Cancelar"}},3000);return}
@@ -2966,6 +3043,7 @@ document.addEventListener("click",e=>{const a=e.target.closest(".pgh>a:first-chi
   if(P.has("ofertas")){ofertas().catch(erroRede);return}
   if(P.has("avisos")){avisosAdmin().catch(erroRede);return}
   if(P.has("privacidade")){mostra("privView");return}
+  if(P.has("acessos")){acessos().catch(erroRede);return}
   if(P.has("escalas")){escalas().catch(erroRede);return}
   if(P.has("conversa")){conversa();return}
   if(AGENDA&&ADMIN){agendaAdmin().catch(erroRede);return}
